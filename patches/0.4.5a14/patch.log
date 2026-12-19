@@ -1,0 +1,30 @@
+﻿[2026-11-13 07:50:38] [INFO] Patch 0.4.5a14 starting.
+[2026-11-13 07:50:38] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.5a14_20261113_075038
+[2026-11-13 07:50:38] [INFO] Backup: docs\HANDOFF.md
+[2026-11-13 07:50:38] [INFO] Backup: CHANGELOG.md
+[2026-11-13 07:50:38] [INFO] HANDOFF.md: inserted sections 14 and 15 before End of HANDOFF
+[2026-11-13 07:50:38] [INFO] updated: docs\HANDOFF.md
+[2026-11-13 07:50:38] [INFO] verify OK: version header 2.1
+[2026-11-13 07:50:38] [INFO] verify OK: section 14 present
+[2026-11-13 07:50:38] [INFO] verify OK: section 15 present
+[2026-11-13 07:50:38] [INFO] verify OK: known limitations
+[2026-11-13 07:50:38] [INFO] verify OK: End of HANDOFF retained
+[2026-11-13 07:50:38] [INFO] HANDOFF.md size: 23644 bytes, 457 lines
+[2026-11-13 07:50:38] [INFO] created: patches\0.4.5a14\README.md
+[2026-11-13 07:50:38] [INFO] CHANGELOG.md updated.
+[2026-11-13 07:50:38] [INFO] Patch 0.4.5a14 complete.
+[2026-11-13 07:50:43] [INFO] Patch 0.4.5a14 starting.
+[2026-11-13 07:50:43] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.5a14_20261113_075043
+[2026-11-13 07:50:43] [INFO] Backup: docs\HANDOFF.md
+[2026-11-13 07:50:43] [INFO] Backup: CHANGELOG.md
+[2026-11-13 07:50:43] [INFO] HANDOFF.md: inserted sections 14 and 15 before End of HANDOFF
+[2026-11-13 07:50:43] [INFO] updated: docs\HANDOFF.md
+[2026-11-13 07:50:43] [INFO] verify OK: version header 2.1
+[2026-11-13 07:50:43] [INFO] verify OK: section 14 present
+[2026-11-13 07:50:43] [INFO] verify OK: section 15 present
+[2026-11-13 07:50:43] [INFO] verify OK: known limitations
+[2026-11-13 07:50:43] [INFO] verify OK: End of HANDOFF retained
+[2026-11-13 07:50:43] [INFO] HANDOFF.md size: 28198 bytes, 545 lines
+[2026-11-13 07:50:43] [INFO] created: patches\0.4.5a14\README.md
+[2026-11-13 07:50:43] [INFO] CHANGELOG.md updated.
+[2026-11-13 07:50:43] [INFO] Patch 0.4.5a14 complete.

@@ -1,0 +1,30 @@
+[2026-12-07 12:39:34] projectRoot = D:\AI\MiniCodex
+[2026-12-07 12:39:34] target      = D:\AI\MiniCodex\docs\PATCH_FORMAT.md
+[2026-12-07 12:39:34] STEP 1: backup PATCH_FORMAT.md
+[2026-12-07 12:39:34]   backed up -> D:\AI\MiniCodex\patches\0.8.11-docs-r24-absolute-paths\backup\PATCH_FORMAT.md.bak_0.8.11-docs-r24-absolute-paths
+[2026-12-07 12:39:34] STEP 2: pre-flight checks
+[2026-12-07 12:39:34]   SHA256 prefix: 52E28C67E17FA2B7
+[2026-12-07 12:39:34]   gate1: R24 row count = 0 (must be 0)
+[2026-12-07 12:39:34]   gate2: R18 row count = 1 (must be 1)
+[2026-12-07 12:39:34]   line-ending: CRLF
+[2026-12-07 12:39:34] STEP 3: insert R24 after R18 row
+[2026-12-07 12:39:34]   inserted [R24 row]
+[2026-12-07 12:39:34]   wrote D:\AI\MiniCodex\docs\PATCH_FORMAT.md
+[2026-12-07 12:39:34] STEP 4: build gatekeeper (App.csproj, Debug; unchanged code, sanity)
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+  MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+  MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+  MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+  MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:01.43
+[2026-12-07 12:39:36]   build OK
+[2026-12-07 12:39:36] STEP 5: CHANGELOG prepend entry + marker
+[2026-12-07 12:39:36]   prepended entry + marker
+[2026-12-07 12:39:36] 
+[2026-12-07 12:39:36] === patch 0.8.11-docs-r24-absolute-paths DONE ===

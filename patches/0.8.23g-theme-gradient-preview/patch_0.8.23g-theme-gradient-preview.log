@@ -1,0 +1,33 @@
+﻿[2026-12-10 21:54:43] STEP 1: pre-flight
+[2026-12-10 21:54:43]   pre-flight OK
+[2026-12-10 21:54:43] STEP 2: backup
+[2026-12-10 21:54:43]   backed up
+[2026-12-10 21:54:43] STEP 3: Light block -- gradient colors
+[2026-12-10 21:54:43]   light added
+[2026-12-10 21:54:43] STEP 4: Dark block -- gradient colors
+[2026-12-10 21:54:43]   dark added
+[2026-12-10 21:54:43] STEP 5: Card.ImageBackground -> LinearGradientBrush
+[2026-12-10 21:54:43]   brush replaced
+[2026-12-10 21:54:43]   Theme.axaml written
+[2026-12-10 21:54:43] STEP 6: verify
+[2026-12-10 21:54:43]   verify OK
+[2026-12-10 21:54:43] STEP 7: build
+[2026-12-10 21:54:46] build output:
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+  MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+  MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+  MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+  MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:02.99
+
+[2026-12-10 21:54:46]   build OK
+[2026-12-10 21:54:46] STEP 8: CHANGELOG
+[2026-12-10 21:54:46]   CHANGELOG updated
+[2026-12-10 21:54:46] STEP 9: summary
+[2026-12-10 21:54:46]   files changed: Theme.axaml, CHANGELOG.md

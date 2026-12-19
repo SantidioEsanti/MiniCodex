@@ -1,0 +1,10 @@
+﻿[2026-11-12 10:49:20] [INFO] Patch 0.4.3b starting.
+[2026-11-12 10:49:20] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.3b_20261112_104920
+[2026-11-12 10:49:20] [INFO] Backup: src\MiniCodex.App\Program.cs
+[2026-11-12 10:49:20] [INFO] Backup: src\MiniCodex.App\App.axaml
+[2026-11-12 10:49:20] [INFO] Backup: CHANGELOG.md
+[2026-11-12 10:49:20] [INFO] updated: src\MiniCodex.App\Program.cs
+[2026-11-12 10:49:20] [INFO] updated: src\MiniCodex.App\App.axaml
+[2026-11-12 10:49:20] [INFO] created: patches\0.4.3b\README.md
+[2026-11-12 10:49:20] [INFO] CHANGELOG.md updated.
+[2026-11-12 10:49:20] [INFO] Patch 0.4.3b complete.

@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- R33-extended: skip NuGet vulnerability audit at build/run time.
+         Prevents ~150s timeouts + NU1900 warnings when api.nuget.org is unreachable. -->
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+</Project>

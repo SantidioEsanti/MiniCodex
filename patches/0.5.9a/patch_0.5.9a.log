@@ -1,0 +1,21 @@
+﻿[21:38:36] === MiniCodex patch 0.5.9a ===
+[21:38:36] STEP 1: Backup
+[21:38:36]   backup: tools/get-context.ps1
+[21:38:36]   loaded: 13453 chars
+[21:38:36] STEP 2: Fix 1 - rename $matches
+[21:38:36]   replace-exact OK: fix1a-init
+[21:38:36]   replace-exact OK: fix1b-append
+[21:38:36]   replace-exact OK: fix1c-return
+[21:38:36] STEP 3: Fix 2 - -AnchorsPipe parameter
+[21:38:36]   replace-exact OK: fix2-param
+[21:38:36]   replace-exact OK: fix2-body
+[21:38:36] STEP 4: Fix 3 - near-miss hints
+[21:38:36]   replace-exact OK: fix3-nearmiss
+[21:38:36] Writing file
+[21:38:36]   wrote: 14629 chars (was 13453)
+[21:38:36] Post-write verify
+[21:38:36]   all 3 fixes verified in written file
+[21:38:36] Final: CHANGELOG
+[21:38:36]   CHANGELOG appended
+[21:38:36] === Patch 0.5.9a applied ===
+[21:38:36] Backup: D:\AI\MiniCodex\backups\0.5.9a_20261117_213836

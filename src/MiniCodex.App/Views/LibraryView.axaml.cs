@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
+using System.Threading;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
@@ -27,9 +29,27 @@ public partial class LibraryView : UserControl
     private DateTime _lastClickTime = DateTime.MinValue;
     private ModelCardViewModel? _lastClickedCard;
 
+    // --- PERF baseline (0.8.1b) frame time ---
+    private readonly Stopwatch _perfLayoutSw = new();
+    private readonly List<long> _perfLayoutIntervals = new();
+    private bool _perfLayoutFirst = true;
+
+    // --- PERF profile (0.8.1.1) slow frames ---
+    private readonly List<long> _perfSlowFrames = new();
+    private int _perfSlowFrameLogCount = 0;
+    private int _perfLastGc2 = 0;
+
+    // --- PERF profile (0.8.1.2) idle gap classification ---
+    private readonly List<long> _perfIdleGaps = new();
+    private const long PerfSlowFrameThresholdMs = 500;
+    private const long PerfIdleGapThresholdMs = 5000;
+
     public LibraryView()
     {
         InitializeComponent();
+        LayoutUpdated += OnPerfLayoutUpdated;
+        _perfLayoutSw.Start();
+        _perfLastGc2 = GC.CollectionCount(2);
     }
 
     protected override void OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
@@ -41,6 +61,8 @@ public partial class LibraryView : UserControl
 
     protected override async void OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
     {
+        LayoutUpdated -= OnPerfLayoutUpdated;
+        LogPerfLayoutSummary();
         if (DataContext is LibraryViewModel vm)
         {
             vm.FocusSearchRequested -= OnFocusSearchRequested;
@@ -61,6 +83,98 @@ public partial class LibraryView : UserControl
         SearchBox?.Focus();
     }
 
+    private void OnPerfLayoutUpdated(object? sender, EventArgs e)
+    {
+        if (_perfLayoutFirst)
+        {
+            _perfLayoutFirst = false;
+            _perfLayoutSw.Restart();
+            return;
+        }
+        var elapsed = _perfLayoutSw.ElapsedMilliseconds;
+        _perfLayoutIntervals.Add(elapsed);
+        _perfLayoutSw.Restart();
+        if (elapsed >= PerfIdleGapThresholdMs)
+        {
+            _perfIdleGaps.Add(elapsed);
+        }
+        else if (elapsed >= PerfSlowFrameThresholdMs)
+        {
+            _perfSlowFrames.Add(elapsed);
+            if (_perfSlowFrameLogCount < 50)
+            {
+                _perfSlowFrameLogCount++;
+                LogPerfSlowFrame(elapsed);
+            }
+        }
+    }
+
+    private void LogPerfSlowFrame(long elapsedMs)
+    {
+        var vm = DataContext as LibraryViewModel;
+        var cards = vm != null ? vm.Cards.Count : 0;
+        var previewsDone = vm != null ? vm.PreviewsDone : 0;
+        var previewsTotal = vm != null ? vm.PreviewsTotal : 0;
+        var mem = Log.MemoryMb();
+        var gc0 = GC.CollectionCount(0);
+        var gc1 = GC.CollectionCount(1);
+        var gc2 = GC.CollectionCount(2);
+        var gc2Delta = gc2 - _perfLastGc2;
+        _perfLastGc2 = gc2;
+        var pending = ThreadPool.PendingWorkItemCount;
+        var threads = ThreadPool.ThreadCount;
+        Log.Info("[PERF] SlowFrame ms=" + elapsedMs + " cards=" + cards + " previews=" + previewsDone + "/" + previewsTotal + " mem=" + mem + "MB gc0=" + gc0 + " gc1=" + gc1 + " gc2=" + gc2 + " gc2_delta=" + gc2Delta + " threadpool_pending=" + pending + " threads=" + threads);
+    }
+
+    private void LogPerfLayoutSummary()
+    {
+        if (_perfLayoutIntervals.Count == 0)
+        {
+            Log.Info("[PERF] LayoutSummary count=0");
+            return;
+        }
+        var sorted = _perfLayoutIntervals.ToArray();
+        Array.Sort(sorted);
+        var p50 = sorted[(int)(sorted.Length * 0.50)];
+        var p95Idx = (int)(sorted.Length * 0.95);
+        if (p95Idx >= sorted.Length) p95Idx = sorted.Length - 1;
+        var p95 = sorted[p95Idx];
+        var maxVal = sorted[sorted.Length - 1];
+        var sum = 0L;
+        foreach (var v in sorted) sum += v;
+        var avg = sum / sorted.Length;
+        Log.Info("[PERF] LayoutSummary count=" + sorted.Length + " p50=" + p50 + "ms p95=" + p95 + "ms max=" + maxVal + "ms avg=" + avg + "ms");
+        LogPerfSlowFrameSummary();
+    }
+
+    private void LogPerfSlowFrameSummary()
+    {
+        if (_perfIdleGaps.Count > 0)
+        {
+            var idleMax = 0L;
+            var idleTotal = 0L;
+            foreach (var v in _perfIdleGaps) { if (v > idleMax) idleMax = v; idleTotal += v; }
+            Log.Info("[PERF] IdleGaps count=" + _perfIdleGaps.Count + " max=" + idleMax + "ms total=" + idleTotal + "ms");
+        }
+        else
+        {
+            Log.Info("[PERF] IdleGaps count=0");
+        }
+        if (_perfSlowFrames.Count == 0)
+        {
+            Log.Info("[PERF] SlowFrameSummary count=0");
+            return;
+        }
+        var sortedSlow = _perfSlowFrames.ToArray();
+        Array.Sort(sortedSlow);
+        var slowP50 = sortedSlow[(int)(sortedSlow.Length * 0.50)];
+        var slowP95Idx = (int)(sortedSlow.Length * 0.95);
+        if (slowP95Idx >= sortedSlow.Length) slowP95Idx = sortedSlow.Length - 1;
+        var slowP95 = sortedSlow[slowP95Idx];
+        var slowMax = sortedSlow[sortedSlow.Length - 1];
+        Log.Info("[PERF] SlowFrameSummary count=" + sortedSlow.Length + " p50=" + slowP50 + "ms p95=" + slowP95 + "ms max=" + slowMax + "ms logged=" + _perfSlowFrameLogCount);
+    }
+
     protected override async void OnLoaded(RoutedEventArgs e)
     {
         base.OnLoaded(e);
@@ -68,8 +182,10 @@ public partial class LibraryView : UserControl
         {
             if (DataContext is LibraryViewModel vm)
             {
+                var perfSw = Stopwatch.StartNew();
                 Log.Info("[LibraryView] OnLoaded -> vm.LoadAsync");
                 await vm.LoadAsync();
+                Log.Info("[PERF] OnLoaded vm.LoadAsync=" + perfSw.ElapsedMilliseconds + "ms");
             }
         }
         catch (Exception ex) { Log.Exception("[LibraryView] OnLoaded failed", ex); }
@@ -213,22 +329,17 @@ public partial class LibraryView : UserControl
 
     private void UpdateRubberSelection(LibraryViewModel vm, Rect rubberRect)
     {
-        if (CardsItemsControl == null || CardsHost == null) return;
-        var wrapPanel = FindVisualChild<WrapPanel>(CardsItemsControl);
-        if (wrapPanel == null) return;
+        if (CardsHost == null) return;
 
         var intersecting = new HashSet<ModelCardViewModel>();
-        foreach (var child in wrapPanel.Children)
+        foreach (var tile in CardsHost.GetVisualDescendants().OfType<ModelCardTile>())
         {
-            if (child is ContentPresenter cp && cp.Child is ModelCardTile tile
-                && tile.DataContext is ModelCardViewModel card)
-            {
-                var topLeft = tile.TranslatePoint(new Point(0, 0), CardsHost);
-                if (topLeft == null) continue;
-                var tileRect = new Rect(topLeft.Value, tile.Bounds.Size);
-                if (tileRect.Intersects(rubberRect))
-                    intersecting.Add(card);
-            }
+            if (tile.DataContext is not ModelCardViewModel card) continue;
+            var topLeft = tile.TranslatePoint(new Point(0, 0), CardsHost);
+            if (topLeft == null) continue;
+            var tileRect = new Rect(topLeft.Value, tile.Bounds.Size);
+            if (tileRect.Intersects(rubberRect))
+                intersecting.Add(card);
         }
 
         foreach (var card in vm.Cards)

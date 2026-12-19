@@ -1,0 +1,9 @@
+﻿[2026-11-13 15:14:35] Starting patch 0.5.1a14 - Revert virtualization, restore stable ItemsControl
+[2026-11-13 15:14:35] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml to D:\AI\MiniCodex\backups\0.5.1a14_20261113_151435\LibraryView.axaml
+[2026-11-13 15:14:35] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a14_20261113_151435\LibraryViewModel.cs
+[2026-11-13 15:14:35] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a14_20261113_151435\CHANGELOG.md
+[2026-11-13 15:14:35] Reverting ItemsRepeater to ItemsControl + WrapPanel...
+[2026-11-13 15:14:35] LibraryView.axaml updated to ItemsControl.
+[2026-11-13 15:14:35] LibraryViewModel.cs reverted to ObservableCollection and Clear/Add.
+[2026-11-13 15:14:35] CHANGELOG.md updated.
+[2026-11-13 15:14:35] Patch 0.5.1a14 completed successfully.

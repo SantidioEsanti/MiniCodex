@@ -1,4 +1,4 @@
-﻿{
+{
     "App":  {
                 "Name":  "MiniCodex",
                 "Version":  "0.0.0",
@@ -53,8 +53,10 @@
                                           "StatusAuto":  "Auto",
                                           "StatusManual":  "Manual",
                                           "StatusMissing":  "Not found",
+                                          "PathPlaceholder":  "Set path manually",
                                           "Browse":  "Browse…",
-                                          "Clear":  "Clear"
+                                          "Clear":  "Clear",
+                                          "ClearAll":  "Clear all"
                                       }
                  },
     "Library":  {
@@ -62,6 +64,7 @@
                     "SearchPlaceholder":  "Search by name, tag, author…",
                     "Empty":  "No models yet. Click “Scan folder”.",
                     "ScanButton":  "Scan folder",
+                    "FindDuplicates":  "Find duplicates",
                     "ScanFolderTitle":  "Select source folder",
                     "Loading":  "Loading library…",
                     "ModelsCount":  "Models: {0}",
@@ -72,7 +75,7 @@
                     "AllModels":  "All models",
                     "MoreActions":  "More...",
                     "Hover":  {
-                                  "PolygonsFormat":  "{0:N0} tris",
+                                  "PolygonsFormat":  "{0:N0} polygons",
                                   "FilesFormat":  "{0} files",
                                   "TotalSize":  "Total size",
                                   "Polygons":  "Polygons",
@@ -167,6 +170,12 @@
                               "Tags":  "Tags",
                               "Notes":  "Notes",
                               "Scale":  "Scale"
+                          },
+                 "Units":  {
+                              "B":  "B",
+                              "KB":  "KB",
+                              "MB":  "MB",
+                              "GB":  "GB"
                           },
                  "Actions":  {
                                  "Back":  "← Back",

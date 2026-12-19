@@ -1,0 +1,6 @@
+﻿[2026-11-13 17:41:35] Starting patch 0.5.1a35 - Register Migration_0004 in DatabaseInitializer
+[2026-11-13 17:41:35] Backed up D:\AI\MiniCodex\src\MiniCodex.Data\DatabaseInitializer.cs to D:\AI\MiniCodex\backups\0.5.1a35_20261113_174135\DatabaseInitializer.cs
+[2026-11-13 17:41:35] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a35_20261113_174135\CHANGELOG.md
+[2026-11-13 17:41:35] DatabaseInitializer.cs updated with Migration_0004.
+[2026-11-13 17:41:35] CHANGELOG.md updated.
+[2026-11-13 17:41:35] Patch 0.5.1a35 completed successfully.

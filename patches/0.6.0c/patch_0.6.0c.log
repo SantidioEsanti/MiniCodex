@@ -1,0 +1,12 @@
+﻿[16:22:41] STEP 1: Backup
+[16:22:41]   backup: D:\AI\MiniCodex\CHANGELOG.md
+[16:22:41]   backup: D:\AI\MiniCodex\docs\PATCH_FORMAT.md
+[16:22:41]   backup: D:\AI\MiniCodex\tools\Test-Patch.ps1
+[16:22:41] STEP 2: post-write regex
+[16:22:41]   replace-exact OK: D:\AI\MiniCodex\tools\Test-Patch.ps1
+[16:22:41] STEP 3: PATCH_FORMAT.md R13 note
+[16:22:41]   replace-exact OK: D:\AI\MiniCodex\docs\PATCH_FORMAT.md
+[16:22:41] STEP 4: CHANGELOG
+[16:22:41]   CHANGELOG updated
+[16:22:41] === Patch 0.6.0c applied ===
+[16:22:41] Backup: D:\AI\MiniCodex\backups\0.6.0c_20261122_162241

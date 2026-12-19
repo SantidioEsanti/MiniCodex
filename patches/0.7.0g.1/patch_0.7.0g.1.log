@@ -1,0 +1,10 @@
+﻿[20:24:25] STEP 1: Backup
+[20:24:25]   backup: 4 files
+[20:24:25] STEP 2: restore _notes + Notes
+[20:24:25]   replace-exact OK: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[20:24:25] STEP 3: restore BackButtonText
+[20:24:25]   replace-exact OK: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.Localization.cs
+[20:24:25] STEP 4: nameof audit
+[20:24:25]   scanning 8 files
+[20:24:25]   nameof targets: 81
+[20:24:26]   AUDIT FAIL: 1 nameof targets without declaration: SaveButtonText

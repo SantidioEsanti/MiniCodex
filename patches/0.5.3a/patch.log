@@ -1,0 +1,23 @@
+﻿[2026-11-14 17:40:49] Patch 0.5.3a started
+[2026-11-14 17:40:49] Backup dir: D:\AI\MiniCodex\backups\0.5.3a_20261114_174049
+[2026-11-14 17:40:49] Pre-flight OK.
+[2026-11-14 17:40:49] Backed up: src\MiniCodex.Core\Services\ITagService.cs
+[2026-11-14 17:40:49] Backed up: src\MiniCodex.Core\Services\TagService.cs
+[2026-11-14 17:40:49] Backed up: src\MiniCodex.Core\Repositories\IModelTagRepository.cs
+[2026-11-14 17:40:49] Backed up: src\MiniCodex.Data\Repositories\ModelTagRepository.cs
+[2026-11-14 17:40:49] Backed up: CHANGELOG.md
+[2026-11-14 17:40:49]   replaced: IModelTagRepository RemoveAllForTagAsync
+[2026-11-14 17:40:49] Updated: D:\AI\MiniCodex\src\MiniCodex.Core\Repositories\IModelTagRepository.cs
+[2026-11-14 17:40:49]   replaced: ModelTagRepository RemoveAllForTagAsync impl
+[2026-11-14 17:40:49] Updated: D:\AI\MiniCodex\src\MiniCodex.Data\Repositories\ModelTagRepository.cs
+[2026-11-14 17:40:49]   replaced: ITagService RenameAsync + DeleteAsync
+[2026-11-14 17:40:49] Updated: D:\AI\MiniCodex\src\MiniCodex.Core\Services\ITagService.cs
+[2026-11-14 17:40:49]   replaced: TagService RenameAsync + DeleteAsync
+[2026-11-14 17:40:49] Updated: D:\AI\MiniCodex\src\MiniCodex.Core\Services\TagService.cs
+[2026-11-14 17:40:49] Created: D:\AI\MiniCodex\src\MiniCodex.Tests\TagCrudTests.cs
+[2026-11-14 17:40:49] CHANGELOG.md updated.
+[2026-11-14 17:40:49] Patch 0.5.3a done.
+[2026-11-14 17:40:49] Backup at: D:\AI\MiniCodex\backups\0.5.3a_20261114_174049
+[2026-11-14 17:40:49] Next: build + test (expect 60 tests)
+[2026-11-14 17:40:49] Rollback:
+[2026-11-14 17:40:49]   Copy-Item -Path 'D:\AI\MiniCodex\backups\0.5.3a_20261114_174049\*' -Destination 'D:\AI\MiniCodex\' -Recurse -Force

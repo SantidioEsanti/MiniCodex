@@ -1,0 +1,21 @@
+﻿[2026-11-10 22:05:10] [INFO] Patch 0.4.1a starting.
+[2026-11-10 22:05:10] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.1a_20261110_220510
+[2026-11-10 22:05:10] [INFO] Backup: src\MiniCodex.App\ViewModels\ModelCardViewModel.cs
+[2026-11-10 22:05:10] [INFO] Backup: src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-11-10 22:05:10] [INFO] Backup: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-10 22:05:10] [INFO] Backup: src\MiniCodex.App\Views\LibraryView.axaml
+[2026-11-10 22:05:10] [INFO] Backup: lang\en.json
+[2026-11-10 22:05:10] [INFO] Backup: lang\ru.json
+[2026-11-10 22:05:10] [INFO] Backup: CHANGELOG.md
+[2026-11-10 22:05:10] [INFO] updated: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-10 22:05:10] [INFO] updated: src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-11-10 22:05:10] [INFO] created: src\MiniCodex.App\Views\ModelCardTile.axaml.cs
+[2026-11-10 22:05:10] [INFO] created: src\MiniCodex.App\Services\FileSystemHelper.cs
+[2026-11-10 22:05:10] [INFO] created: src\MiniCodex.App\Views\ModelCardTile.axaml
+[2026-11-10 22:05:10] [INFO] created: patches\0.4.1a\README.md
+[2026-11-10 22:05:10] [INFO] updated: src\MiniCodex.App\Views\LibraryView.axaml
+[2026-11-10 22:05:10] [INFO] updated: src\MiniCodex.App\ViewModels\ModelCardViewModel.cs
+[2026-11-10 22:05:10] [INFO] updated: lang\en.json
+[2026-11-10 22:05:10] [INFO] updated: lang\ru.json
+[2026-11-10 22:05:10] [INFO] CHANGELOG.md updated.
+[2026-11-10 22:05:10] [INFO] Patch 0.4.1a complete.

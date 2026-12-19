@@ -1,0 +1,112 @@
+﻿[2026-12-19 21:01:39] projectRoot = D:\AI\MiniCodex
+[2026-12-19 21:01:39] STEP 1: backup
+[2026-12-19 21:01:39]   backed up CHANGELOG.md
+[2026-12-19 21:01:39] STEP 2: read current state
+[2026-12-19 21:01:39]   BOM=False
+[2026-12-19 21:01:39]   nl=CRLF
+[2026-12-19 21:01:39]   total lines (ReadAllLines): 498
+[2026-12-19 21:01:39] STEP 3: locate anchors
+[2026-12-19 21:01:39]   unrelIdx    = 176
+[2026-12-19 21:01:39]   headerIdx   = 183
+[2026-12-19 21:01:39]   relStartIdx = 190
+[2026-12-19 21:01:39]   relEndIdx   = 259
+[2026-12-19 21:01:39]   anchors-found : OK
+[2026-12-19 21:01:39]   order : OK
+[2026-12-19 21:01:39] STEP 4: find bottom patches start
+[2026-12-19 21:01:39]   bottomPatchesStart = 272
+[2026-12-19 21:01:39] STEP 5: gate checks
+[2026-12-19 21:01:39]   gate1: '## [Unreleased]' count = 1 (must be 1)
+[2026-12-19 21:01:39]   gate1 : OK
+[2026-12-19 21:01:39]   gate2: '# Changelog' count = 1 (must be 1)
+[2026-12-19 21:01:39]   gate2 : OK
+[2026-12-19 21:01:39]   gate3: '## [0.3.5]' count = 1 (must be 1)
+[2026-12-19 21:01:39]   gate3 : OK
+[2026-12-19 21:01:39]   gate4: patch markers in release section (0.3.5..0.1.0) = 0 (must be 0)
+[2026-12-19 21:01:39]   gate4 : OK
+[2026-12-19 21:01:39]   gate5: '## [0.3.7]' count = 0 (must be 0)
+[2026-12-19 21:01:39]   gate5 : OK
+[2026-12-19 21:01:39]   gate6: '## [0.3.6]' count = 0 (must be 0)
+[2026-12-19 21:01:39]   gate6 : OK
+[2026-12-19 21:01:39]   gate7: '## [0.3.7]' not present = 0 (must be 0)
+[2026-12-19 21:01:39]   gate7 : OK
+[2026-12-19 21:01:39] STEP 6: extract blocks
+[2026-12-19 21:01:39]   headerBlock: 6 lines
+[2026-12-19 21:01:39]   bottomPatches: 226 lines
+[2026-12-19 21:01:39]   releaseOnly: 80 lines
+[2026-12-19 21:01:39]   topPatches: 175 lines
+[2026-12-19 21:01:39] STEP 7: compose 0.3.7 + 0.3.6 blocks
+[2026-12-19 21:01:39] STEP 8: write new CHANGELOG.md
+[2026-12-19 21:01:39]   wrote CHANGELOG.md (5009 bytes)
+[2026-12-19 21:01:39] STEP 9: write CHANGELOG.patches.md (archive)
+[2026-12-19 21:01:39]   wrote CHANGELOG.patches.md (22038 bytes)
+[2026-12-19 21:01:39] STEP 10: verify structure
+[2026-12-19 21:01:39]   '# Changelog' count = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-header : OK
+[2026-12-19 21:01:39]   '## [Unreleased]' count = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-unrel : OK
+[2026-12-19 21:01:39]   '0.3.7' count = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-0.3.7 : OK
+[2026-12-19 21:01:39]   '0.3.6' count = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-0.3.6 : OK
+[2026-12-19 21:01:39]   '0.3.5' count = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-0.3.5 : OK
+[2026-12-19 21:01:39]   '0.3.0' count = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-0.3.0 : OK
+[2026-12-19 21:01:39]   '0.2.0' count = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-0.2.0 : OK
+[2026-12-19 21:01:39]   '0.1.3' count = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-0.1.3 : OK
+[2026-12-19 21:01:39]   '0.1.2' count = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-0.1.2 : OK
+[2026-12-19 21:01:39]   '0.1.0' count = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-0.1.0 : OK
+[2026-12-19 21:01:39]   total '## [' headers = 9 (must be 9)
+[2026-12-19 21:01:39]   verify-total : OK
+[2026-12-19 21:01:39]   old '*-release-sync' headers = 0 (must be 0)
+[2026-12-19 21:01:39]   verify-no-old-sync : OK
+[2026-12-19 21:01:39]   total '<!-- patch ' markers = 1 (must be 1)
+[2026-12-19 21:01:39]   verify-markers : OK
+[2026-12-19 21:01:39]   first 25 lines:
+[2026-12-19 21:01:39]       1: <!-- patch 0.8.30a-changelog-rebuild.2 applied -->
+[2026-12-19 21:01:39]       2: 
+[2026-12-19 21:01:39]       3: # Changelog
+[2026-12-19 21:01:39]       4: 
+[2026-12-19 21:01:39]       5: All notable changes to this project will be documented in this file.
+[2026-12-19 21:01:39]       6: 
+[2026-12-19 21:01:39]       7: The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+[2026-12-19 21:01:39]       8: and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+[2026-12-19 21:01:39]       9: 
+[2026-12-19 21:01:39]      10: ## [Unreleased]
+[2026-12-19 21:01:39]      11: 
+[2026-12-19 21:01:39]      12: ## [0.3.7] - 2026-12-19
+[2026-12-19 21:01:39]      13: 
+[2026-12-19 21:01:39]      14: Settings UX polish and Lightbox navigation. Portable-only release (win-x64).
+[2026-12-19 21:01:39]      15: 
+[2026-12-19 21:01:39]      16: ### Added
+[2026-12-19 21:01:39]      17: - **Settings UX** (Iteration 2): colored status badges (Not found / Auto / Manual), path placeholder, short path with tooltip, primary Re-detect + Clear all.
+[2026-12-19 21:01:39]      18: - **Lightbox** (Iteration 3): Reference/Photo groups, arrow navigation, glassmorphism info panel, keyboard (arrows + Esc), auto-hide (3s + 250ms fade), wheel zoom to center (0.5x-5x) + double-click reset.
+[2026-12-19 21:01:39]      19: 
+[2026-12-19 21:01:39]      20: ### Fixed
+[2026-12-19 21:01:39]      21: - Hover thumbnails: empty on card hover (Bitmap created off UI thread).
+[2026-12-19 21:01:39]      22: - RU plural-forms: 1 файл / 2 файла / 5 файлов.
+[2026-12-19 21:01:39]      23: - EN plural-forms: 1 file / N files.
+[2026-12-19 21:01:39]      24: 
+[2026-12-19 21:01:39]      25: ## [0.3.6] - 2026-12-11
+[2026-12-19 21:01:39] STEP 11: build gatekeeper (App.csproj, Debug)
+[2026-12-19 21:01:42]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-19 21:01:42]     ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ D:\AI\MiniCodex\src\MiniCodex.Core\MiniCodex.Core.csproj (╨╖╨░ 165┬а╨╝╤Б).
+[2026-12-19 21:01:42]     ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ D:\AI\MiniCodex\src\MiniCodex.Data\MiniCodex.Data.csproj (╨╖╨░ 227┬а╨╝╤Б).
+[2026-12-19 21:01:42]     ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ D:\AI\MiniCodex\src\MiniCodex.Render\MiniCodex.Render.csproj (╨╖╨░ 286┬а╨╝╤Б).
+[2026-12-19 21:01:42]     ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ D:\AI\MiniCodex\src\MiniCodex.App\MiniCodex.App.csproj (╨╖╨░ 286┬а╨╝╤Б).
+[2026-12-19 21:01:42]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-19 21:01:42]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-19 21:01:42]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-19 21:01:42]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-19 21:01:42]   
+[2026-12-19 21:01:42]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-19 21:01:42]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-19 21:01:42]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-19 21:01:42]   
+[2026-12-19 21:01:42]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:03.06
+[2026-12-19 21:01:42]   build OK (exit 0)
+[2026-12-19 21:01:42] === patch 0.8.30a-changelog-rebuild.2 DONE ===

@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MiniCodex.App.Views.MainWindow"
+        Title="{Binding Title}" Icon="/Assets/icon.ico"
+        Width="900" Height="600">
+    <Grid RowDefinitions="Auto,*">
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="8">
+            <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding CurrentLanguage}" Width="120"/>
+            <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding CurrentTheme}" Width="120"/>
+        </StackPanel>
+        <TextBlock Grid.Row="1" Margin="8" Text="{Binding Greeting}" FontSize="18"/>
+    </Grid>
+</Window>

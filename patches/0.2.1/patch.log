@@ -1,0 +1,27 @@
+﻿[2026-11-10 20:13:52] [INFO] Патч 0.2.1 стартует.
+[2026-11-10 20:13:52] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.2.1_20261110_201352
+[2026-11-10 20:13:52] [INFO] Backup: src\MiniCodex.Core\Models\Entities.cs -> D:\AI\MiniCodex\backups\0.2.1_20261110_201352\src\MiniCodex.Core\Models\Entities.cs
+[2026-11-10 20:13:52] [INFO] Backup: src\MiniCodex.Core\Repositories\IRepositories.cs -> D:\AI\MiniCodex\backups\0.2.1_20261110_201352\src\MiniCodex.Core\Repositories\IRepositories.cs
+[2026-11-10 20:13:52] [INFO] Backup: src\MiniCodex.Data\DatabaseInitializer.cs -> D:\AI\MiniCodex\backups\0.2.1_20261110_201352\src\MiniCodex.Data\DatabaseInitializer.cs
+[2026-11-10 20:13:52] [INFO] Backup: src\MiniCodex.Data\Repositories\ModelFileRepository.cs -> D:\AI\MiniCodex\backups\0.2.1_20261110_201352\src\MiniCodex.Data\Repositories\ModelFileRepository.cs
+[2026-11-10 20:13:52] [INFO] Backup: src\MiniCodex.Render\Loaders\AssimpMeshLoader.cs -> D:\AI\MiniCodex\backups\0.2.1_20261110_201352\src\MiniCodex.Render\Loaders\AssimpMeshLoader.cs
+[2026-11-10 20:13:52] [INFO] Backup: src\MiniCodex.Tests\Render\MeshLoaderTests.cs -> D:\AI\MiniCodex\backups\0.2.1_20261110_201352\src\MiniCodex.Tests\Render\MeshLoaderTests.cs
+[2026-11-10 20:13:52] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.2.1_20261110_201352\CHANGELOG.md
+[2026-11-10 20:13:52] [INFO] deleted: src\MiniCodex.Render\Models\MeshInfo.cs (переехал в Core)
+[2026-11-10 20:13:52] [INFO] deleted: src\MiniCodex.Render\Loaders\IMeshLoader.cs (переехал в Core)
+[2026-11-10 20:13:52] [INFO] updated: src\MiniCodex.Core\Models\Entities.cs
+[2026-11-10 20:13:52] [INFO] updated: src\MiniCodex.Render\Loaders\AssimpMeshLoader.cs
+[2026-11-10 20:13:52] [INFO] updated: src\MiniCodex.Core\Repositories\IRepositories.cs
+[2026-11-10 20:13:52] [INFO] created: src\MiniCodex.Core\Services\ScanProgress.cs
+[2026-11-10 20:13:52] [INFO] created: src\MiniCodex.Data\Migrations\Migration_0002_ModelFile_LastWriteTime.cs
+[2026-11-10 20:13:52] [INFO] updated: src\MiniCodex.Data\DatabaseInitializer.cs
+[2026-11-10 20:13:52] [INFO] created: src\MiniCodex.Core\Services\IScannerService.cs
+[2026-11-10 20:13:52] [INFO] created: src\MiniCodex.Tests\Services\ScannerServiceTests.cs
+[2026-11-10 20:13:52] [INFO] updated: src\MiniCodex.Tests\Render\MeshLoaderTests.cs
+[2026-11-10 20:13:52] [INFO] created: patches\0.2.1\README.md
+[2026-11-10 20:13:52] [INFO] created: src\MiniCodex.Core\Services\ScannerService.cs
+[2026-11-10 20:13:52] [INFO] created: src\MiniCodex.Core\Models\MeshInfo.cs
+[2026-11-10 20:13:52] [INFO] updated: src\MiniCodex.Data\Repositories\ModelFileRepository.cs
+[2026-11-10 20:13:52] [INFO] created: src\MiniCodex.Core\Services\IMeshLoader.cs
+[2026-11-10 20:13:52] [INFO] CHANGELOG.md: добавлена запись 0.2.1.
+[2026-11-10 20:13:52] [INFO] Патч 0.2.1 успешно завершён.

@@ -1,0 +1,30 @@
+[2026-12-09 13:30:20] projectRoot = D:\AI\MiniCodex
+[2026-12-09 13:30:20] STEP 1: backup 2 files
+[2026-12-09 13:30:20]   backed up
+[2026-12-09 13:30:20] STEP 2: pre-flight checks
+[2026-12-09 13:30:20]   gate1: ax bg button count = 1 (must be 1)
+[2026-12-09 13:30:20]   gate2: lib IsLightboxOpen anchor count = 1 (must be 1)
+[2026-12-09 13:30:20] STEP 3: update LibraryViewModel.cs
+[2026-12-09 13:30:20]   step3: added hover reset
+[2026-12-09 13:30:20] STEP 4: update LibraryView.axaml
+[2026-12-09 13:30:20]   step4a: replaced bg button
+[2026-12-09 13:30:20]   step4b: removed IsHitTestVisible=False from Image
+[2026-12-09 13:30:20]   wrote LibraryView.axaml
+[2026-12-09 13:30:20] STEP 5: build gatekeeper (App.csproj, Debug)
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+  MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+  MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+  MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+  MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:08.23
+[2026-12-09 13:30:29]   build OK
+[2026-12-09 13:30:29] STEP 6: CHANGELOG
+[2026-12-09 13:30:29]   prepended entry + marker
+[2026-12-09 13:30:29] 
+[2026-12-09 13:30:29] === patch 0.8.17b.2-fix-lightbox-behavior DONE ===

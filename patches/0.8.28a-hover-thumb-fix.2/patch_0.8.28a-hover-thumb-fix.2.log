@@ -1,0 +1,52 @@
+﻿[2026-12-12 21:01:56] projectRoot = D:\AI\MiniCodex
+[2026-12-12 21:01:56] thumbPath   = D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\CardAssetThumbnail.cs
+[2026-12-12 21:01:56] STEP 1: backup
+[2026-12-12 21:01:56]   backed up 1 file
+[2026-12-12 21:01:56] STEP 2: read state
+[2026-12-12 21:01:56]   BOM=False
+[2026-12-12 21:01:56]   nl=CRLF
+[2026-12-12 21:01:56]   snippet around catch: [l) Thumbnail = bmp;\r\n        }\r\n        catch { }\r\n    }\r\n}]
+[2026-12-12 21:01:56] STEP 3: pre-flight checks
+[2026-12-12 21:01:56]   gate1: 'using System.ComponentModel;' count = 1 (must be 1)
+[2026-12-12 21:01:56]   gate1 : OK
+[2026-12-12 21:01:56]   gate2: 'catch { }' count = 1 (must be 1)
+[2026-12-12 21:01:56]   gate2 : OK
+[2026-12-12 21:01:56]   gate3: 'Dispatcher.UIThread.InvokeAsync' count = 0 (must be 0)
+[2026-12-12 21:01:56]   gate3 : OK
+[2026-12-12 21:01:56]   gate4: log-anchor count = 0 (must be 0)
+[2026-12-12 21:01:56]   gate4 : OK
+[2026-12-12 21:01:56]   gate5: 'DecodeToWidth(stream, 128)' count = 1 (must be 1)
+[2026-12-12 21:01:56]   gate5 : OK
+[2026-12-12 21:01:56] STEP 4: full rewrite CardAssetThumbnail.cs
+[2026-12-12 21:01:57]   wrote 1566 bytes (BOM=False)
+[2026-12-12 21:01:57]   post: Dispatcher.UIThread.InvokeAsync count = 1 (must be 1)
+[2026-12-12 21:01:57]   post: catch (Exception ex) count = 1 (must be 1)
+[2026-12-12 21:01:57] STEP 5: build gatekeeper (App.csproj, Debug)
+[2026-12-12 21:02:05]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-12 21:02:05]     ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+[2026-12-12 21:02:05]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-12 21:02:05]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-12 21:02:05]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-12 21:02:05]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-12 21:02:05]   
+[2026-12-12 21:02:05]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-12 21:02:05]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-12 21:02:05]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-12 21:02:05]   
+[2026-12-12 21:02:05]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:08.20
+[2026-12-12 21:02:05]   build OK (exit 0)
+[2026-12-12 21:02:05] STEP 6: prepend CHANGELOG
+[2026-12-12 21:02:05]   prepended CHANGELOG
+[2026-12-12 21:02:05] === patch 0.8.28a-hover-thumb-fix.2 DONE ===
+[2026-12-12 21:02:36] projectRoot = D:\AI\MiniCodex
+[2026-12-12 21:02:36] thumbPath   = D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\CardAssetThumbnail.cs
+[2026-12-12 21:02:36] STEP 1: backup
+[2026-12-12 21:02:36]   backed up 1 file
+[2026-12-12 21:02:36] STEP 2: read state
+[2026-12-12 21:02:36]   BOM=False
+[2026-12-12 21:02:36]   nl=CRLF
+[2026-12-12 21:02:36] STEP 3: pre-flight checks
+[2026-12-12 21:02:36]   gate1: 'using System.ComponentModel;' count = 1 (must be 1)
+[2026-12-12 21:02:36]   gate1 : OK
+[2026-12-12 21:02:36]   gate2: 'catch { }' count = 0 (must be 1)
+[2026-12-12 21:02:36]   gate2 : FAIL

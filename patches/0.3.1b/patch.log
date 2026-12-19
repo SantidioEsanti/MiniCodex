@@ -1,0 +1,8 @@
+﻿[2026-11-10 21:32:40] [INFO] Патч 0.3.1b стартует.
+[2026-11-10 21:32:40] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.3.1b_20261110_213240
+[2026-11-10 21:32:40] [INFO] created: patches\0.3.1b\README.md
+[2026-11-10 21:32:40] [INFO] Backup: src\MiniCodex.Tests\Services\AssetServiceTests.cs -> D:\AI\MiniCodex\backups\0.3.1b_20261110_213240\src\MiniCodex.Tests\Services\AssetServiceTests.cs
+[2026-11-10 21:32:40] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.3.1b_20261110_213240\CHANGELOG.md
+[2026-11-10 21:32:40] [INFO] updated: src\MiniCodex.Tests\Services\AssetServiceTests.cs (using MiniCodex.Core.Repositories)
+[2026-11-10 21:32:40] [INFO] CHANGELOG.md: добавлена запись 0.3.1b.
+[2026-11-10 21:32:40] [INFO] Патч 0.3.1b успешно завершён.

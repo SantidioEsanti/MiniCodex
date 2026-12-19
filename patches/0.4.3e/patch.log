@@ -1,0 +1,18 @@
+﻿[2026-11-12 11:44:13] [INFO] Patch 0.4.3e starting.
+[2026-11-12 11:44:13] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.3e_20261112_114413
+[2026-11-12 11:44:13] [INFO] Backup: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-12 11:44:13] [INFO] Backup: src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-12 11:44:13] [INFO] Backup: src\MiniCodex.App\App.axaml
+[2026-11-12 11:44:13] [INFO] Backup: CHANGELOG.md
+[2026-11-12 11:44:13] [INFO] VM: added difficulty value + computed properties
+[2026-11-12 11:44:13] [INFO] VM: added SetStatusCommand/SetDifficultyCommand declarations
+[2026-11-12 11:44:13] [INFO] VM: added SetStatus/SetDifficulty command init
+[2026-11-12 11:44:13] [INFO] VM: initialized _difficultyValue from model
+[2026-11-12 11:44:13] [INFO] VM: added SetStatus/SetDifficulty handlers
+[2026-11-12 11:44:13] [INFO] VM: Save uses _difficultyValue
+[2026-11-12 11:44:13] [INFO] VM: RefreshLocalized includes Status labels
+[2026-11-12 11:44:13] [INFO] XAML: replaced Status/Difficulty with buttons+stars
+[2026-11-12 11:44:13] [INFO] App.axaml: added Button.statusActive / Button.star styles
+[2026-11-12 11:44:13] [INFO] created: patches\0.4.3e\README.md
+[2026-11-12 11:44:13] [INFO] CHANGELOG.md updated.
+[2026-11-12 11:44:13] [INFO] Patch 0.4.3e complete.

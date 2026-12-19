@@ -41,6 +41,15 @@ public class LocalizationService
         return key;
     }
 
+    public System.Globalization.CultureInfo GetCulture()
+    {
+        return Current switch
+        {
+            "ru" => System.Globalization.CultureInfo.GetCultureInfo("ru-RU"),
+            _    => System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+        };
+    }
+
     private Dictionary<string, string> Load(string lang)
     {
         var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

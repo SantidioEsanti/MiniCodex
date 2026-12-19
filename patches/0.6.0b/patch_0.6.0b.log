@@ -1,0 +1,16 @@
+﻿[17:29:23] STEP 1: Backup
+[17:29:23]   backup: D:\AI\MiniCodex\CHANGELOG.md
+[17:29:23]   backup: D:\AI\MiniCodex\docs\PATCH_FORMAT.md
+[17:29:23]   backup: D:\AI\MiniCodex\docs\HANDOFF.md
+[17:29:23] STEP 2: PATCH_FORMAT.md R18
+[17:29:23]   replace-exact OK: D:\AI\MiniCodex\docs\PATCH_FORMAT.md
+[17:29:23] STEP 3: PATCH_FORMAT.md tool status
+[17:29:23]   replace-exact OK: D:\AI\MiniCodex\docs\PATCH_FORMAT.md
+[17:29:23] STEP 4: PATCH_FORMAT.md section 12
+[17:29:23]   replace-exact OK: D:\AI\MiniCodex\docs\PATCH_FORMAT.md
+[17:29:23] STEP 5: HANDOFF.md workflow
+[17:29:23]   replace-exact OK: D:\AI\MiniCodex\docs\HANDOFF.md
+[17:29:23] STEP 6: CHANGELOG
+[17:29:23]   CHANGELOG updated
+[17:29:23] === Patch 0.6.0b applied ===
+[17:29:23] Backup: D:\AI\MiniCodex\backups\0.6.0b_20261121_172923

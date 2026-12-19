@@ -1,0 +1,13 @@
+﻿[20:40:32] === MiniCodex patch 0.5.6c.1b ===
+[20:40:32] STEP 0: Verify 0.5.6c.1 STEP 2-6
+[20:40:32]   0.5.6c.1 STEP 2-6 verified OK (not re-touched)
+[20:40:32] STEP 1: Backup
+[20:40:32]   backup: lang/ru.json
+[20:40:32]   backup: CHANGELOG.md
+[20:40:32] STEP 2: ru.json DeleteTagDialog.Message
+[20:40:32]   line preview:                         "Message":  "Удалить тег {0}? Связан...
+[20:40:32]   ru.json written and parses OK
+[20:40:32] STEP 3: CHANGELOG.md
+[20:40:32]   CHANGELOG.md appended
+[20:40:32] === Patch 0.5.6c.1b applied ===
+[20:40:32] Backup: D:\AI\MiniCodex\backups\0.5.6c.1b_20261115_204032

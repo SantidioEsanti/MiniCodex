@@ -1,0 +1,8 @@
+﻿[2026-11-12 13:30:33] [INFO] Patch 0.4.3z3.1 starting.
+[2026-11-12 13:30:33] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.3z3.1_20261112_133033
+[2026-11-12 13:30:33] [INFO] Backup: src\MiniCodex.App\ViewModels\AboutViewModel.cs
+[2026-11-12 13:30:33] [INFO] Backup: CHANGELOG.md
+[2026-11-12 13:30:33] [INFO] updated: src\MiniCodex.App\ViewModels\AboutViewModel.cs (Loc.Get single-arg + ?? fallback)
+[2026-11-12 13:30:33] [INFO] created: patches\0.4.3z3.1\README.md
+[2026-11-12 13:30:33] [INFO] CHANGELOG.md updated.
+[2026-11-12 13:30:33] [INFO] Patch 0.4.3z3.1 complete.

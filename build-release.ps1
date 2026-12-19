@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
     Builds portable self-contained single-file zip for MiniCodex.
@@ -6,14 +6,15 @@
     Runs dotnet publish, removes *.pdb, removes data/ if present, packs into
     dist/MiniCodex-v{Version}-win-x64.zip, prints size and SHA-256.
 .PARAMETER Version
-    Version string used in output zip filename. Default: 0.1.0-alpha.
+    Version string used in output zip filename. If omitted, read from
+    MiniCodex.App.csproj <Version> tag.
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File ".\build-release.ps1"
     powershell -ExecutionPolicy Bypass -File ".\build-release.ps1" -Version 0.1.1-alpha
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = "0.1.0-alpha"
+    [string]$Version = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -25,6 +26,24 @@ if (-not $PSScriptRoot) {
 
 $root = $PSScriptRoot
 $appCsproj = Join-Path $root "src\MiniCodex.App\MiniCodex.App.csproj"
+
+# 0.5.8b: if -Version not provided, read <Version> from the app csproj.
+# Explicit -Version on the command line still wins.
+if ([string]::IsNullOrWhiteSpace($Version)) {
+    if (-not (Test-Path -LiteralPath $appCsproj)) {
+        Write-Host "ERROR: App csproj not found (needed for Version): $appCsproj"
+        exit 1
+    }
+    $csprojContent = Get-Content -LiteralPath $appCsproj -Raw -Encoding UTF8
+    $m = [regex]::Match($csprojContent, '<Version>\s*([^<]+?)\s*</Version>')
+    if (-not $m.Success) {
+        Write-Host "ERROR: could not read <Version> from csproj. Pass -Version explicitly."
+        exit 1
+    }
+    $Version = $m.Groups[1].Value.Trim()
+    Write-Host ("== Version from csproj: " + $Version + " ==")
+}
+
 $dist = Join-Path $root "dist"
 $publishDir = Join-Path $dist ("MiniCodex-v" + $Version + "-win-x64")
 $zipPath = Join-Path $dist ("MiniCodex-v" + $Version + "-win-x64.zip")

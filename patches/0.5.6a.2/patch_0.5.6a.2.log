@@ -1,0 +1,18 @@
+﻿[19:17:42] === MiniCodex patch 0.5.6a.2 ===
+[19:17:43] STEP 1: Backup
+[19:17:43]   backup: src\MiniCodex.App\ViewModels\AssetRowViewModel.cs
+[19:17:43]   backup: src\MiniCodex.App\Views\ModelCardView.axaml.cs
+[19:17:43]   backup: src\MiniCodex.App\Views\ModelCardView.axaml
+[19:17:43]   backup: CHANGELOG.md
+[19:17:43] STEP 2: AssetRowViewModel - context menu labels
+[19:17:43]   replace-exact OK: AssetRowViewModel: context labels
+[19:17:43]   AssetRowViewModel.cs written (6841 chars)
+[19:17:43] STEP 3: ModelCardView.axaml.cs
+[19:17:43]   ModelCardView.axaml.cs written (4772 chars)
+[19:17:43] STEP 4: ModelCardView.axaml
+[19:17:43]   ModelCardView.axaml written (39686 chars)
+[19:17:43]   post-write verify OK
+[19:17:43] STEP 5: CHANGELOG.md
+[19:17:43]   CHANGELOG.md appended
+[19:17:43] === Patch 0.5.6a.2 applied ===
+[19:17:43] Backup: D:\AI\MiniCodex\backups\0.5.6a.2_20261115_191742

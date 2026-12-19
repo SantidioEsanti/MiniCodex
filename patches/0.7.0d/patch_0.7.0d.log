@@ -1,0 +1,20 @@
+﻿[20:07:34] STEP 1: Backup
+[20:07:34]   backup: D:\AI\MiniCodex\CHANGELOG.md
+[20:07:34]   backup: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[20:07:34]   main file lines before: 579
+[20:07:34] STEP 2: Create ModelCardPageViewModel.ThreeDViewer.cs
+[20:07:35]   written: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.ThreeDViewer.cs (4822 chars)
+[20:07:35] STEP 3: remove 3D viewer state
+[20:07:35]   removed: 2622 chars, ~74 lines
+[20:07:35] STEP 4: remove 3D viewer methods
+[20:07:35]   removed: 1820 chars, ~52 lines
+[20:07:35] STEP 5: verify main clean
+[20:07:35]   main clean; cross-boundary calls remain: SaveOrientation=1, ResetOrientation=0, RegeneratePreviews=1
+[20:07:35]   main: 579 -> 453 lines (removed 126)
+[20:07:35] STEP 6: dotnet build Tests.csproj
+[20:07:38]   build OK (0 errors)
+[20:07:38] STEP 7: CHANGELOG
+[20:07:38]   CHANGELOG updated
+[20:07:38] === Patch 0.7.0d applied ===
+[20:07:38] Backup: D:\AI\MiniCodex\backups\0.7.0d_20261123_200734
+[20:07:38] NEXT: dotnet test --no-build -c Debug src\MiniCodex.Tests\MiniCodex.Tests.csproj (expect 60/60)

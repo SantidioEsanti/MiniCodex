@@ -1,0 +1,8 @@
+﻿[2026-11-13 15:23:06] Starting patch 0.5.1a18 - Force direct reload with verbose logging
+[2026-11-13 15:23:06] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a18_20261113_152306\LibraryViewModel.cs
+[2026-11-13 15:23:06] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\MainWindowViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a18_20261113_152306\MainWindowViewModel.cs
+[2026-11-13 15:23:06] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a18_20261113_152306\CHANGELOG.md
+[2026-11-13 15:23:06] Added ForceShowAllAsync to LibraryViewModel.
+[2026-11-13 15:23:06] Updated MainWindowViewModel navigation methods.
+[2026-11-13 15:23:06] CHANGELOG.md updated.
+[2026-11-13 15:23:06] Patch 0.5.1a18 completed successfully.

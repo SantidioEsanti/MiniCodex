@@ -1,0 +1,7 @@
+﻿[2026-11-14 19:50:47] Patch 0.5.5 started
+[2026-11-14 19:50:47] Backed up: docs\HANDOFF.md
+[2026-11-14 19:50:47] Rewrote: D:\AI\MiniCodex\docs\HANDOFF.md
+[2026-11-14 19:50:47] Patch 0.5.5 done.
+[2026-11-14 19:50:47] Backup at: D:\AI\MiniCodex\backups\0.5.5_20261114_195047
+[2026-11-14 19:50:47] Rollback:
+[2026-11-14 19:50:47]   Copy-Item -Path 'D:\AI\MiniCodex\backups\0.5.5_20261114_195047\HANDOFF.md' -Destination 'D:\AI\MiniCodex\docs\HANDOFF.md' -Force

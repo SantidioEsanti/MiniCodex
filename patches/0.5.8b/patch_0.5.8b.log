@@ -1,0 +1,21 @@
+﻿[21:13:15] === MiniCodex patch 0.5.8b ===
+[21:13:15] STEP 1: Backup
+[21:13:15]   backup: build-release.ps1
+[21:13:15]   backup: CHANGELOG.md
+[21:13:15] STEP 2: build-release.ps1
+[21:13:15]   replace-exact OK: build-release.ps1: param default
+[21:13:15]   replace-exact OK: build-release.ps1: csproj-version resolution
+[21:13:15]   replace-exact OK: build-release.ps1: header docs
+[21:13:15]   written (4284 chars)
+[21:13:15]   post-write verify OK
+[21:13:15] STEP 3: CHANGELOG marker 0.5.8b
+[21:13:15]   CHANGELOG appended
+[21:13:15] STEP 4: Report mislabeled dist artifacts
+[21:13:15]   WARN: 2 mislabeled artifact(s) in dist/:
+[21:13:15]     MiniCodex-v0.1.0-alpha-win-x64
+[21:13:15]     MiniCodex-v0.1.0-alpha-win-x64.zip
+[21:13:15]   To clean (recommended before rebuild):
+[21:13:15]     Remove-Item "D:\AI\MiniCodex\dist\MiniCodex-v0.1.0-alpha-win-x64.zip" -Force -ErrorAction SilentlyContinue
+[21:13:15]     Remove-Item "D:\AI\MiniCodex\dist\MiniCodex-v0.1.0-alpha-win-x64" -Recurse -Force -ErrorAction SilentlyContinue
+[21:13:15] === Patch 0.5.8b applied ===
+[21:13:15] Backup: D:\AI\MiniCodex\backups\0.5.8b_20261115_211315

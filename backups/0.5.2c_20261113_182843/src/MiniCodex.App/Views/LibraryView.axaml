@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MiniCodex.App.ViewModels"
+             xmlns:views="clr-namespace:MiniCodex.App.Views"
+             x:Class="MiniCodex.App.Views.LibraryView"
+             x:DataType="vm:LibraryViewModel">
+    <!-- patch 0.5.0a3 applied -->
+    <Panel Background="Transparent">
+        <Grid ColumnDefinitions="200,*" Background="Transparent">
+            <Border Grid.Column="0" Background="{DynamicResource GlassPanelBackgroundBrush}" BorderBrush="{DynamicResource GlassPanelBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource CornerRadiusLarge}" Margin="8,8,4,8" Padding="8" BoxShadow="{DynamicResource GlassPanelShadow}">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Grid.Row="0" Text="{Binding TagsHeader}" FontWeight="Bold" Margin="6,4,6,8"/>
+                    <TreeView x:Name="TagTreeView" Grid.Row="1" ItemsSource="{Binding Tags}" SelectedItem="{Binding SelectedTag, Mode=TwoWay}" Background="Transparent" BorderThickness="0">
+                        <TreeView.ItemTemplate>
+                            <TreeDataTemplate ItemsSource="{Binding Children}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding UsageCount}"
+                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                               FontSize="11" Margin="6,0,0,0"/>
+                                </Grid>
+                            </TreeDataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1" RowDefinitions="Auto,*" Background="Transparent">
+                <Border Grid.Row="0" Background="{DynamicResource GlassPanelBackgroundBrush}" BorderBrush="{DynamicResource GlassPanelBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource CornerRadiusLarge}" Margin="8,8,8,4" Padding="8" BoxShadow="{DynamicResource GlassPanelShadow}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBox x:Name="SearchBox" Text="{Binding SearchQuery}"
+                             Watermark="{Binding SearchPlaceholder}" Width="300" VerticalAlignment="Center"/>
+                    <Button Content="{Binding ScanButtonText}" Click="OnScanClick"/>
+                    <Button Content="{Binding DuplicatesButtonText}" Command="{Binding ToggleDuplicatesCommand}"/>
+                    <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center"
+                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                    <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}"
+                                 Width="120" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer Grid.Row="1" Background="Transparent" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl ItemsSource="{Binding Cards}" Margin="4">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="vm:ModelCardViewModel">
+                            <views:ModelCardTile/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                </ScrollViewer>
+
+                <TextBlock Grid.Row="1" Text="{Binding EmptyStateText}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                           IsVisible="{Binding IsEmpty}"/>
+            </Grid>
+        </Grid>
+
+        <Border IsVisible="{Binding ShowScanWarning}" Background="#80000000">
+            <Border Background="{DynamicResource CardBackgroundBrush}"
+                    CornerRadius="8" Padding="24" MaxWidth="520"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    BoxShadow="0 8 24 0 #50000000">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="{Binding ScanWarningTitle}" FontSize="18" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding ScanWarningMessage}" TextWrapping="Wrap" MaxWidth="470"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                        <Button Content="{Binding ScanWarningCancelText}" Command="{Binding CancelScanCommand}" Padding="14,8"/>
+                        <Button Content="{Binding ScanWarningContinueText}" Command="{Binding ConfirmScanCommand}"
+                                Background="#E67E22" Foreground="White" Padding="14,8"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Panel>
+</UserControl>

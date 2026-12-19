@@ -1,0 +1,29 @@
+﻿[2026-12-19 18:00:14] projectRoot = D:\AI\MiniCodex
+[2026-12-19 18:00:14] xamlPath    = D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml
+[2026-12-19 18:00:14] STEP 1: backup
+[2026-12-19 18:00:14]   backed up 1 file
+[2026-12-19 18:00:14]   nl=CRLF
+[2026-12-19 18:00:14] STEP 2: pre-flight checks
+[2026-12-19 18:00:14]   gate1: old Image-block anchor = 1 (must be 1)
+[2026-12-19 18:00:14]   gate1 : OK
+[2026-12-19 18:00:14]   gate2: centered wrapper Border count = 0 (must be 0)
+[2026-12-19 18:00:14]   gate2 : OK
+[2026-12-19 18:00:14] STEP 3: replace with centered wrapper Border
+[2026-12-19 18:00:14]   replaced in LibraryView.axaml (1 occurrence(s))
+[2026-12-19 18:00:14] STEP 4: build gatekeeper (App.csproj, Debug)
+[2026-12-19 18:00:19]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-19 18:00:19]     ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+[2026-12-19 18:00:19]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-19 18:00:19]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-19 18:00:19]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-19 18:00:19]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-19 18:00:19]   
+[2026-12-19 18:00:19]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-19 18:00:19]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-19 18:00:19]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-19 18:00:19]   
+[2026-12-19 18:00:19]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:04.79
+[2026-12-19 18:00:19]   build OK (exit 0)
+[2026-12-19 18:00:19] STEP 5: prepend CHANGELOG
+[2026-12-19 18:00:19]   prepended CHANGELOG
+[2026-12-19 18:00:19] === patch 0.8.28f-lightbox-zoom.1 DONE ===

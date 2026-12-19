@@ -1,75 +1,134 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:MiniCodex.App.ViewModels"
              x:Class="MiniCodex.App.Views.ModelCardTile"
-             x:DataType="vm:ModelCardViewModel" Margin="6,6,6,20" ClipToBounds="False">
+             x:DataType="vm:ModelCardViewModel" Margin="0" ClipToBounds="False">
     <!-- patch 0.5.0a2 applied -->
     <!-- patch 0.5.6b.2 applied -->
+    <!-- patch 0.8.16a2.2-fix-popup-xaml applied -->
     <UserControl.Styles>
         <Style Selector="Border.card">
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Border.ThinBrush}"/>
+            <Setter Property="BorderThickness" Value="{DynamicResource Border.Thickness.Thin}"/>
         </Style>
         <Style Selector="Border.card.selected">
             <Setter Property="BorderBrush" Value="#E67E22"/>
+            <Setter Property="BorderThickness" Value="2"/>
         </Style>
     </UserControl.Styles>
-    <Border Classes="card" Classes.selected="{Binding IsSelected}" Width="220" Height="260" Margin="6" Padding="6" CornerRadius="{DynamicResource CornerRadiusLarge}" BoxShadow="{DynamicResource CardShadow}" ClipToBounds="False">
-        <Border.ContextMenu>
-            <ContextMenu>
-                <MenuItem Header="{Binding ContextMenuOpenCard}" Command="{Binding OpenCommand}"/>
-                <MenuItem Header="{Binding ContextMenuCopyPath}" Command="{Binding CopyPathCommand}"/>
-                <MenuItem Header="{Binding ContextMenuAddTag}" Command="{Binding AddTagCommand}"/>
-                <MenuItem Header="{Binding QuickActionShowInFolder}" Command="{Binding ShowInFolderCommand}"/>
-                <Separator/>
-                <MenuItem Header="{Binding QuickActionToSlicer}" Command="{Binding ToSlicerCommand}" IsEnabled="{Binding CanOpenInSlicer}"/>
-                <MenuItem Header="{Binding QuickActionToEditor}" Command="{Binding ToEditorCommand}" IsEnabled="{Binding CanOpenInEditor}"/>
-                <Separator/>
-                <MenuItem Header="{Binding ContextMenuRemoveFromLibrary}" Command="{Binding RemoveFromLibraryCommand}"/>
-            </ContextMenu>
-        </Border.ContextMenu>
-        <Grid RowDefinitions="180,*,Auto">
-            <Border Grid.Row="0" Margin="4" Background="Transparent" CornerRadius="6" ClipToBounds="True">
-                <Image Source="{Binding PreviewImage}" Stretch="Uniform"/>
-            </Border>
+    <Grid>
+        <Border x:Name="CardRoot" Classes="card" Classes.selected="{Binding IsSelected}" Width="220" Height="270" CornerRadius="{DynamicResource Radius.Lg}" BoxShadow="{DynamicResource Shadow.Card}" Background="{DynamicResource Brush.Surface}" ClipToBounds="False">
+            <Border.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="{Binding ContextMenuOpenCard}" Command="{Binding OpenCommand}"/>
+                    <MenuItem Header="{Binding ContextMenuCopyPath}" Command="{Binding CopyPathCommand}"/>
+                    <MenuItem Header="{Binding ContextMenuAddTag}" Command="{Binding AddTagCommand}"/>
+                    <MenuItem Header="{Binding QuickActionShowInFolder}" Command="{Binding ShowInFolderCommand}"/>
+                    <Separator/>
+                    <MenuItem Header="{Binding QuickActionToSlicer}" Command="{Binding ToSlicerCommand}" IsEnabled="{Binding CanOpenInSlicer}"/>
+                    <MenuItem Header="{Binding QuickActionToEditor}" Command="{Binding ToEditorCommand}" IsEnabled="{Binding CanOpenInEditor}"/>
+                    <Separator/>
+                    <MenuItem Header="{Binding ContextMenuRemoveFromLibrary}" Command="{Binding RemoveFromLibraryCommand}"/>
+                </ContextMenu>
+            </Border.ContextMenu>
+            <Grid RowDefinitions="*,Auto">
+                <Grid Grid.Row="0">
+                    <Border Background="{DynamicResource Card.ImageBackground}" CornerRadius="11,11,0,0" ClipToBounds="True">
+                        <Grid>
+                            <!-- Cyclorama floor: colors and offsets driven by theme.json -->
+                            <Border IsHitTestVisible="False" VerticalAlignment="Stretch">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                        <GradientStop Color="{DynamicResource Color.FloorStop1}" Offset="{DynamicResource Floor.Offset1}" />
+                                        <GradientStop Color="{DynamicResource Color.FloorStop2}" Offset="{DynamicResource Floor.Offset2}" />
+                                        <GradientStop Color="{DynamicResource Color.FloorStop3}" Offset="{DynamicResource Floor.Offset3}" />
+                                        <GradientStop Color="{DynamicResource Color.FloorStop4}" Offset="{DynamicResource Floor.Offset4}" />
+                                        <GradientStop Color="{DynamicResource Color.FloorStop5}" Offset="{DynamicResource Floor.Offset5}" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <Image Source="{Binding PreviewImage}" Stretch="Uniform"/>
+                        </Grid>
+                    </Border>
 
-            <Border Grid.Row="0" VerticalAlignment="Bottom" IsVisible="{Binding IsHovered}"
-                    Background="#A0000000" CornerRadius="0,0,6,6" Padding="6,3" Margin="4,0,4,4">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="{Binding TotalSizeText}" Foreground="White" FontSize="10"/>
-                    <TextBlock Text="{Binding PolygonsText}" Foreground="White" FontSize="10"/>
-                    <TextBlock Text="{Binding FileCountText}" Foreground="#D0D0D0" FontSize="10"
-                               IsVisible="{Binding HasMultipleFiles}"/>
-                </StackPanel>
-            </Border>
+                    <Button HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Margin="8" Padding="6,0" MinWidth="26" MinHeight="26"
+                            Content="&#x22EF;"
+                            ToolTip.Tip="{Binding MoreActionsTooltip}"
+                            IsVisible="{Binding IsHovered}">
+                        <Button.Flyout>
+                            <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                <MenuItem Header="{Binding ContextMenuOpenCard}" Command="{Binding OpenCommand}"/>
+                                <MenuItem Header="{Binding ContextMenuCopyPath}" Command="{Binding CopyPathCommand}"/>
+                                <MenuItem Header="{Binding ContextMenuAddTag}" Command="{Binding AddTagCommand}"/>
+                                <MenuItem Header="{Binding QuickActionShowInFolder}" Command="{Binding ShowInFolderCommand}"/>
+                                <Separator/>
+                                <MenuItem Header="{Binding QuickActionToSlicer}" Command="{Binding ToSlicerCommand}" IsEnabled="{Binding CanOpenInSlicer}"/>
+                                <MenuItem Header="{Binding QuickActionToEditor}" Command="{Binding ToEditorCommand}" IsEnabled="{Binding CanOpenInEditor}"/>
+                                <Separator/>
+                                <MenuItem Header="{Binding ContextMenuRemoveFromLibrary}" Command="{Binding RemoveFromLibraryCommand}"/>
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+                </Grid>
 
-            <Button Grid.Row="0"
-                    HorizontalAlignment="Right" VerticalAlignment="Top"
-                    Margin="8" Padding="6,0" MinWidth="26" MinHeight="26"
-                    Content="&#x22EF;"
-                    ToolTip.Tip="{Binding MoreActionsTooltip}"
-                    IsVisible="{Binding IsHovered}">
-                <Button.Flyout>
-                    <MenuFlyout Placement="BottomEdgeAlignedRight">
-                        <MenuItem Header="{Binding ContextMenuOpenCard}" Command="{Binding OpenCommand}"/>
-                        <MenuItem Header="{Binding ContextMenuCopyPath}" Command="{Binding CopyPathCommand}"/>
-                        <MenuItem Header="{Binding ContextMenuAddTag}" Command="{Binding AddTagCommand}"/>
-                        <MenuItem Header="{Binding QuickActionShowInFolder}" Command="{Binding ShowInFolderCommand}"/>
-                        <Separator/>
-                        <MenuItem Header="{Binding QuickActionToSlicer}" Command="{Binding ToSlicerCommand}" IsEnabled="{Binding CanOpenInSlicer}"/>
-                        <MenuItem Header="{Binding QuickActionToEditor}" Command="{Binding ToEditorCommand}" IsEnabled="{Binding CanOpenInEditor}"/>
-                        <Separator/>
-                        <MenuItem Header="{Binding ContextMenuRemoveFromLibrary}" Command="{Binding RemoveFromLibraryCommand}"/>
-                    </MenuFlyout>
-                </Button.Flyout>
-            </Button>
+                <Border Grid.Row="1" Background="{DynamicResource Card.InfoBackground}" CornerRadius="0,0,11,11"
+                        BorderBrush="{DynamicResource Border.ThinBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="{DynamicResource Padding.CardInfo}">
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding Title}"
+                                   FontWeight="Bold" TextTrimming="CharacterEllipsis"
+                                   FontSize="{DynamicResource FontSize.Sm}"
+                                   Foreground="{DynamicResource Card.TitleForeground}"/>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="{Binding TotalSizeText}" FontSize="{DynamicResource FontSize.Xs}" Foreground="{DynamicResource Card.MetaForeground}"/>
+                                <TextBlock Text="&#x2022;" FontSize="{DynamicResource FontSize.Xs}" Foreground="{DynamicResource Card.MetaForeground}"/>
+                                <TextBlock Text="{Binding PolygonsText}" FontSize="{DynamicResource FontSize.Xs}" Foreground="{DynamicResource Card.MetaForeground}"/>
+                                <TextBlock Text="&#x2022;" FontSize="{DynamicResource FontSize.Xs}" Foreground="{DynamicResource Card.MetaForeground}" IsVisible="{Binding HasMultipleFiles}"/>
+                                <TextBlock Text="{Binding FileCountText}" FontSize="{DynamicResource FontSize.Xs}" Foreground="{DynamicResource Card.MetaForeground}" IsVisible="{Binding HasMultipleFiles}"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Text="{Binding StatusText}" FontSize="{DynamicResource FontSize.Xs}" Foreground="{DynamicResource Card.MetaForeground}"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
 
-            <TextBlock Grid.Row="1" Text="{Binding Title}"
-                       FontWeight="Bold" TextTrimming="CharacterEllipsis"
-                       Margin="0,6,0,0"/>
-            <TextBlock Grid.Row="2" FontSize="11"
-                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
-                       Text="{Binding StatusText}"/>
-        </Grid>
-    </Border>
+        <!-- 0.8.16a2.2: hover overlay via Popup, single root Grid above -->
+        <Popup x:Name="CardPopup" IsOpen="{Binding IsHovered, Mode=OneWay}"
+               IsLightDismissEnabled="False"
+               Focusable="False"
+               PlacementTarget="{Binding #CardRoot}"
+               Placement="Bottom"
+               HorizontalOffset="0"
+               VerticalOffset="-12">
+            <Popup.Child>
+                <Border IsVisible="{Binding HasHoverAssets}"
+                        PointerEntered="OnPopupPointerEntered"
+                        PointerExited="OnPopupPointerExited"
+                        Width="220" Padding="8"
+                        Background="{DynamicResource Card.InfoBackground}"
+                        CornerRadius="0,0,11,11"
+                        BorderBrush="{DynamicResource Border.ThinBrush}"
+                        BorderThickness="0,0,1,1">
+                    <ItemsControl ItemsSource="{Binding HoverAssets}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Command="{Binding OpenCommand}" Margin="0,0,4,4" Padding="0" CornerRadius="4" ClipToBounds="True" Background="Transparent" Width="46" Height="46" ToolTip.Tip="{Binding Asset.AbsolutePath}">
+                                    <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" Width="46" Height="46"/>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+            </Popup.Child>
+        </Popup>
+    </Grid>
 </UserControl>

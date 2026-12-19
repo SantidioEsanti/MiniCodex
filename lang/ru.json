@@ -1,4 +1,4 @@
-﻿{
+{
     "App":  {
                 "Name":  "MiniCodex",
                 "Version":  "0.0.0",
@@ -53,8 +53,10 @@
                                           "StatusAuto":  "Авто",
                                           "StatusManual":  "Вручную",
                                           "StatusMissing":  "Не найден",
+                                          "PathPlaceholder":  "Задать путь вручную",
                                           "Browse":  "Обзор…",
-                                          "Clear":  "Очистить"
+                                          "Clear":  "Очистить",
+                                          "ClearAll":  "Очистить всё"
                                       }
                  },
     "Library":  {
@@ -62,6 +64,7 @@
                     "SearchPlaceholder":  "Поиск по имени, тегу, автору…",
                     "Empty":  "Пока нет моделей. Нажмите «Сканировать папку».",
                     "ScanButton":  "Сканировать папку",
+                    "FindDuplicates":  "Найти дубликаты",
                     "ScanFolderTitle":  "Выберите папку-источник",
                     "Loading":  "Загрузка библиотеки…",
                     "ModelsCount":  "Моделей: {0}",
@@ -167,6 +170,12 @@
                               "Tags":  "Теги",
                               "Notes":  "Заметки",
                               "Scale":  "Масштаб"
+                          },
+                 "Units":  {
+                              "B":  "Б",
+                              "KB":  "КБ",
+                              "MB":  "МБ",
+                              "GB":  "ГБ"
                           },
                  "Actions":  {
                                  "Back":  "← Назад",

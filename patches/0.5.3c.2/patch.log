@@ -1,0 +1,12 @@
+﻿[2026-11-14 18:16:26] Patch 0.5.3c.2 started
+[2026-11-14 18:16:26] Pre-flight OK.
+[2026-11-14 18:16:26] Backed up: lang\ru.json
+[2026-11-14 18:16:26] Backed up: CHANGELOG.md
+[2026-11-14 18:16:26] ru.json fixed and valid: CustomColor + ColorPickerDialog inserted.
+[2026-11-14 18:16:26] en.json verified (already OK from 0.5.3c.1).
+[2026-11-14 18:16:26] CHANGELOG.md updated (marker 0.5.3c applied).
+[2026-11-14 18:16:26] Patch 0.5.3c.2 done.
+[2026-11-14 18:16:26] Backup at: D:\AI\MiniCodex\backups\0.5.3c.2_20261114_181626
+[2026-11-14 18:16:26] Next: build + test + run (expect 60/60, 0/0)
+[2026-11-14 18:16:26] Rollback:
+[2026-11-14 18:16:26]   Copy-Item -Path 'D:\AI\MiniCodex\backups\0.5.3c.2_20261114_181626\*' -Destination 'D:\AI\MiniCodex\' -Recurse -Force

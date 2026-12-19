@@ -1,0 +1,12 @@
+﻿[2026-11-12 12:15:04] [INFO] Patch 0.4.3g.1 starting.
+[2026-11-12 12:15:04] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.3g.1_20261112_121504
+[2026-11-12 12:15:04] [INFO] cleaned 6 old thumbs in D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\data\cache\asset-thumbs
+[2026-11-12 12:15:04] [INFO] Backup: CHANGELOG.md
+[2026-11-12 12:15:04] [INFO] CHANGELOG.md: added 0.4.3g entry
+[2026-11-12 12:15:04] [INFO] verify OK: TabAssociationsHeader first tab
+[2026-11-12 12:15:04] [INFO] verify OK: HasReferenceAssets in XAML
+[2026-11-12 12:15:04] [INFO] verify OK: 256x256 tile
+[2026-11-12 12:15:04] [INFO] verify OK: _selectedTabIndex = 0
+[2026-11-12 12:15:04] [INFO] verify OK: AssetService _256.png
+[2026-11-12 12:15:04] [INFO] created: patches\0.4.3g.1\README.md
+[2026-11-12 12:15:04] [INFO] Patch 0.4.3g.1 complete.

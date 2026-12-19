@@ -1,0 +1,12 @@
+﻿[2026-11-13 13:44:28] Starting patch 0.5.0a17 - Restore and widen shadows, remove clipping
+[2026-11-13 13:44:28] Backed up D:\AI\MiniCodex\src\MiniCodex.App\App.axaml to D:\AI\MiniCodex\backups\0.5.0a17_20261113_134428\App.axaml
+[2026-11-13 13:44:28] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\ModelCardTile.axaml to D:\AI\MiniCodex\backups\0.5.0a17_20261113_134428\ModelCardTile.axaml
+[2026-11-13 13:44:28] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml to D:\AI\MiniCodex\backups\0.5.0a17_20261113_134428\LibraryView.axaml
+[2026-11-13 13:44:28] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\MainWindow.axaml to D:\AI\MiniCodex\backups\0.5.0a17_20261113_134428\MainWindow.axaml
+[2026-11-13 13:44:28] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.0a17_20261113_134428\CHANGELOG.md
+[2026-11-13 13:44:28] App.axaml updated with wider shadows.
+[2026-11-13 13:44:28] Updated shadow settings in ModelCardTile.axaml
+[2026-11-13 13:44:28] Updated shadow settings in LibraryView.axaml
+[2026-11-13 13:44:28] Updated shadow settings in MainWindow.axaml
+[2026-11-13 13:44:28] CHANGELOG.md updated.
+[2026-11-13 13:44:28] Patch 0.5.0a17 completed successfully.

@@ -1,0 +1,43 @@
+[2026-12-09 20:30:45] projectRoot = D:\AI\MiniCodex
+[2026-12-09 20:30:45] STEP 1: backup 3 files
+[2026-12-09 20:30:45]   backed up 3 files
+[2026-12-09 20:30:45] STEP 2: pre-flight checks
+[2026-12-09 20:30:45]   gate1: AssemblyVersion=0.2.0.0 count = 1 (must be 1)
+[2026-12-09 20:30:45]   gate2: FileVersion=0.2.0.0 count = 1 (must be 1)
+[2026-12-09 20:30:45]   gate3: InformationalVersion=0.2.0 count = 1 (must be 1)
+[2026-12-09 20:30:45]   gate4: CHANGELOG starts with '## 0.8.18...' = True (must be True)
+[2026-12-09 20:30:45]   gate5: [0.3.0] release section count = 0 (must be 0)
+[2026-12-09 20:30:45]   gate6: Cleanup section count = 1 (must be 1)
+[2026-12-09 20:30:45]   gate7: Known issues section count = 0 (must be 0)
+[2026-12-09 20:30:46] STEP 3: .csproj version sync
+[2026-12-09 20:30:46]   step3a: AssemblyVersion 0.2.0.0 -> 0.3.0.0
+[2026-12-09 20:30:46]   step3b: FileVersion 0.2.0.0 -> 0.3.0.0
+[2026-12-09 20:30:46]   step3c: InformationalVersion 0.2.0 -> 0.3.0
+[2026-12-09 20:30:46]   wrote D:\AI\MiniCodex\src\MiniCodex.App\MiniCodex.App.csproj
+[2026-12-09 20:30:46] STEP 4: CHANGELOG prepend (release section + patch entry)
+[2026-12-09 20:30:46]   wrote CHANGELOG.md
+[2026-12-09 20:30:46] STEP 5: HANDOFF.md known issues section
+[2026-12-09 20:30:46]   wrote HANDOFF.md
+[2026-12-09 20:30:46] STEP 6: build gatekeeper (App.csproj, Debug)
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+  MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+  MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+  MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+  MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:06.30
+[2026-12-09 20:30:52]   build OK
+[2026-12-09 20:30:52] STEP 7: verify built binary version
+[2026-12-09 20:30:52]   FileVersion          = 0.3.0.0
+[2026-12-09 20:30:52]   ProductVersion       = 0.3.0+fa63c00366682bd3def27317631d021ab80f9e15
+[2026-12-09 20:30:52]   InformationalVersion = 0.3.0+fa63c00366682bd3def27317631d021ab80f9e15
+[2026-12-09 20:30:53]   file version check: True
+[2026-12-09 20:30:53]   product version check: True
+[2026-12-09 20:30:53]   binary version verified
+[2026-12-09 20:30:53] 
+[2026-12-09 20:30:53] === patch 0.8.19-release-v030-sync DONE ===

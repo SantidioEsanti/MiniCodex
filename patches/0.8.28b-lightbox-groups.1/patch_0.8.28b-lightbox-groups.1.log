@@ -1,0 +1,35 @@
+﻿[2026-12-12 21:15:25] projectRoot = D:\AI\MiniCodex
+[2026-12-12 21:15:25] vmPath      = D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-12-12 21:15:25] STEP 1: backup
+[2026-12-12 21:15:25]   backed up 1 file
+[2026-12-12 21:15:25]   nl=CRLF
+[2026-12-12 21:15:25] STEP 2: pre-flight checks
+[2026-12-12 21:15:25]   gate1: Loc(Reference) count = 1 (must be 1)
+[2026-12-12 21:15:25]   gate1 : OK
+[2026-12-12 21:15:25]   gate2: Loc(Photo) count = 1 (must be 1)
+[2026-12-12 21:15:25]   gate2 : OK
+[2026-12-12 21:15:25]   gate3: App.Loc(Reference) count = 0 (must be 0)
+[2026-12-12 21:15:25]   gate3 : OK
+[2026-12-12 21:15:25]   gate4: App.Loc(Photo) count = 0 (must be 0)
+[2026-12-12 21:15:25]   gate4 : OK
+[2026-12-12 21:15:25] STEP 3: replace Loc(Reference)
+[2026-12-12 21:15:25]   replaced in LibraryViewModel.cs (1 occurrence(s))
+[2026-12-12 21:15:25] STEP 4: replace Loc(Photo)
+[2026-12-12 21:15:25]   replaced in LibraryViewModel.cs (1 occurrence(s))
+[2026-12-12 21:15:25] STEP 5: build gatekeeper (App.csproj, Debug)
+[2026-12-12 21:15:30]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-12 21:15:30]     ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+[2026-12-12 21:15:30]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-12 21:15:30]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-12 21:15:30]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-12 21:15:30]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-12 21:15:30]   
+[2026-12-12 21:15:30]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-12 21:15:30]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-12 21:15:30]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-12 21:15:30]   
+[2026-12-12 21:15:30]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:04.51
+[2026-12-12 21:15:30]   build OK (exit 0)
+[2026-12-12 21:15:30] STEP 6: prepend CHANGELOG
+[2026-12-12 21:15:30]   prepended CHANGELOG
+[2026-12-12 21:15:30] === patch 0.8.28b-lightbox-groups.1 DONE ===

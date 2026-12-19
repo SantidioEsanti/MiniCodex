@@ -1,0 +1,116 @@
+\# Changelog
+
+
+
+Р В¤Р С•РЎР‚Р СР В°РЎвЂљ РІР‚вЂќ \[Keep a Changelog](https://keepachangelog.com/ru/1.1.0/).
+
+Р вЂ™Р ВµРЎР‚РЎРѓР С‘Р С•Р Р…Р С‘РЎР‚Р С•Р Р†Р В°Р Р…Р С‘Р Вµ РІР‚вЂќ \[SemVer](https://semver.org/lang/ru/), pre-release Р Т‘Р С• v1.0.0.
+
+
+
+\## \[Unreleased]
+
+
+
+\### Added
+
+\- Р вЂР В°Р В·Р С•Р Р†Р В°РЎРЏ РЎРѓРЎвЂљРЎР‚РЎС“Р С”РЎвЂљРЎС“РЎР‚Р В° РЎР‚Р ВµР С—Р С•Р В·Р С‘РЎвЂљР С•РЎР‚Р С‘РЎРЏ (docs, lang, patches, src, .github).
+
+\- `docs/ROADMAP.md` РІР‚вЂќ Р Т‘Р С•РЎР‚Р С•Р В¶Р Р…Р В°РЎРЏ Р С”Р В°РЎР‚РЎвЂљР В° MVP (Р С—Р В°РЎвЂљРЎвЂЎР С‘ 0.1.0РІР‚вЂњ0.4.4).
+
+
+
+\## \[0.1.0] РІР‚вЂќ Р С—Р В»Р В°Р Р…Р С‘РЎР‚РЎС“Р ВµРЎвЂљРЎРѓРЎРЏ
+
+
+
+\### Added
+
+\- Р ВР Р…Р С‘РЎвЂ Р С‘Р В°Р В»Р С‘Р В·Р В°РЎвЂ Р С‘РЎРЏ РЎР‚Р ВµР С—Р С•Р В·Р С‘РЎвЂљР С•РЎР‚Р С‘РЎРЏ, РЎРѓР С”Р ВµР В»Р ВµРЎвЂљ Avalonia-Р С—РЎР‚Р С‘Р В»Р С•Р В¶Р ВµР Р…Р С‘РЎРЏ, РЎвЂљР ВµР СРЎвЂ№, Р В»Р С•Р С”Р В°Р В»Р С‘Р В·Р В°РЎвЂ Р С‘РЎРЏ.
+
+\- SQLite-РЎРѓРЎвЂ¦Р ВµР СР В° Р С‘ РЎР‚Р ВµР С—Р С•Р В·Р С‘РЎвЂљР С•РЎР‚Р С‘Р С‘.
+
+\- Portable-РЎР‚Р ВµР В¶Р С‘Р С Р С‘ Р С”Р В°РЎР‚Р С”Р В°РЎРѓ РЎРЊР С”РЎР‚Р В°Р Р…Р В° Р’В«Р СњР В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р С‘Р’В».
+
+
+## 0.5.0a1
+- UI: Added design tokens for Soft Glass theme (backgrounds, shadows, corner radii).
+<!-- patch 0.5.0a1 applied -->
+## 0.5.0a2
+- UI: Applied Soft Glass tokens (shadows, radii, background) to ModelCardTile.
+<!-- patch 0.5.0a2 applied -->
+## 0.5.0a3
+- UI: Applied Soft Glass tokens to sidebars and toolbars. Added App background.
+<!-- patch 0.5.0a3 applied -->
+## 0.5.0a4
+- UI: Added global styles for Buttons, TextBoxes, ComboBoxes, and ListBoxItems.
+<!-- patch 0.5.0a4 applied -->
+## 0.5.0a6
+- UI: Fixed theme dictionary crashes by sanitizing and properly placing theme-aware design tokens.
+<!-- patch 0.5.0a6 applied -->
+## 0.5.0a7
+- UI: Fixed unreadable button text in Dark theme by adding theme-aware hover and pressed states.
+<!-- patch 0.5.0a7 applied -->
+## 0.5.0a8
+- UI: Added gradient background for Light/Dark themes.
+- UI: Fixed Button text readability in Dark theme and for checked states.
+<!-- patch 0.5.0a8 applied -->
+## 0.5.0a11
+- UI: Safely applied warm sunlight gradient and tinted shadows using line-by-line replacement.
+<!-- patch 0.5.0a11 applied -->
+## 0.5.0a12
+- UI: Reversed gradient direction to top-right to bottom-left.
+- UI: Deepened lavender color in Light theme and adjusted Dark theme to graphite-purple.
+<!-- patch 0.5.0a12 applied -->
+## 0.5.0a13
+- UI: Fixed background overrides by setting inner containers to Transparent.
+- UI: Enhanced gradient depth and contrast for both Light and Dark themes.
+<!-- patch 0.5.0a13 applied -->
+## 0.5.0a14
+- UI: Fixed ScrollViewer blocking the window background gradient.
+- UI: Deepened lavender (Light) and graphite (Dark) gradient colors.
+<!-- patch 0.5.0a14 applied -->
+## 0.5.0a15
+- UI: Moved shadows into ThemeDictionaries for theme-specific depth.
+- UI: Reverted Light theme gradient to soft lavender.
+- UI: Lightened dark theme card background and added deep black shadows.
+<!-- patch 0.5.0a15 applied -->
+## 0.5.0a16
+- UI: Ensured elements with BoxShadow have CornerRadius and ClipToBounds to prevent rectangular "tile" shadows.
+<!-- patch 0.5.0a16 applied -->
+## 0.5.0a17
+- UI: Removed ClipToBounds from shadowed elements to restore visibility.
+- UI: Increased shadow blur radius for softer, more natural depth.
+<!-- patch 0.5.0a17 applied -->
+## 0.5.0a18
+- UI: Added Margin to ModelCardTile and disabled ClipToBounds on ItemsControl/WrapPanel so shadows are no longer cut off.
+<!-- patch 0.5.0a18 applied -->
+## 0.5.1a1
+- Render: Added spatial deduplication (MeshNormalSmoother) for high-poly models (>500K tris) to fix layer-line artifacts on 3D-scanned STL files.
+- Tests: Added unit tests for MeshNormalSmoother.
+<!-- patch 0.5.1a1 applied -->
+## 0.5.1a2
+- Docs: Updated HANDOFF.md with Soft Glass UI and Spatial Deduplication details.
+<!-- patch 0.5.1a2 applied -->
+## 0.5.1a3
+- App: Added single-instance lock (Mutex) to prevent SQLite database race conditions.
+- App: Added native MessageBox to warn user if another instance is already running.
+<!-- patch 0.5.1a3 applied -->
+## 0.5.1a4
+- App: Replaced WrapPanel with virtualized ItemsRepeater (UniformGridLayout).
+- App: Added Avalonia.Controls.ItemsRepeater package.
+- Perf: Library grid now only renders visible cards, dramatically reducing memory and startup time for 1000+ models.
+<!-- patch 0.5.1a4 applied -->
+## 0.5.1a5
+- App: Fixed ItemsRepeater package version to 11.1.5 and corrected XAML namespace.
+- Perf: Library grid now uses virtualized ItemsRepeater with UniformGridLayout.
+<!-- patch 0.5.1a5 applied -->
+## 0.5.1a6
+- UI: Replaced flat ListBox with TreeView for tag hierarchy.
+- UI: Added TagNodeViewModel and recursive tree building in LibraryViewModel.
+- Note: Filtering by parent tag passes comma-separated IDs to SearchAsync. ModelRepository may need updating to handle this.
+<!-- patch 0.5.1a6 applied -->
+## 0.5.1a7
+- UI: Fixed ItemsRepeater bug by replacing the Cards collection instead of Clear/Add.
+- UI: Added Equals/GetHashCode to TagNodeViewModel to keep TreeView selection stable.
+<!-- patch 0.5.1a7 applied -->

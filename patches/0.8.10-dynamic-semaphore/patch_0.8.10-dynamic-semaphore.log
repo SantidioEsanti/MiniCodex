@@ -1,0 +1,35 @@
+[2026-12-07 12:21:44] projectRoot = D:\AI\MiniCodex
+[2026-12-07 12:21:44] target      = D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-12-07 12:21:44] STEP 1: backup LibraryViewModel.cs
+[2026-12-07 12:21:44]   backed up -> D:\AI\MiniCodex\patches\0.8.10-dynamic-semaphore\backup\LibraryViewModel.cs.bak_0.8.10-dynamic-semaphore
+[2026-12-07 12:21:44] STEP 2: pre-flight checks
+[2026-12-07 12:21:44]   SHA256 prefix: D94F4FC65BFF75B1 (PACK expected: D94F4FC65BFF75B1)
+[2026-12-07 12:21:44]   gate1: semaphore-init anchor count = 1 (must be 1)
+[2026-12-07 12:21:44]   gate2: ComputePreviewConcurrency count = 0 (must be 0)
+[2026-12-07 12:21:44]   gate3: static LibraryViewModel() count = 0 (must be 0)
+[2026-12-07 12:21:44] STEP 3: replace preview semaphore init
+[2026-12-07 12:21:44]   replaced [dynamic preview concurrency]
+[2026-12-07 12:21:44] STEP 4: insert static ctor + ComputePreviewConcurrency helper
+[2026-12-07 12:21:44]   inserted [static ctor + helper]
+[2026-12-07 12:21:44]   wrote D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-12-07 12:21:44] STEP 5: build gatekeeper (App.csproj, Debug)
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ D:\AI\MiniCodex\src\MiniCodex.Core\MiniCodex.Core.csproj (╨╖╨░ 5,09┬а╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ D:\AI\MiniCodex\src\MiniCodex.Data\MiniCodex.Data.csproj (╨╖╨░ 5,12┬а╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ D:\AI\MiniCodex\src\MiniCodex.Render\MiniCodex.Render.csproj (╨╖╨░ 5,17┬а╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ D:\AI\MiniCodex\src\MiniCodex.App\MiniCodex.App.csproj (╨╖╨░ 5,17┬а╤Б).
+  MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+  MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+  MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+  MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:15.30
+[2026-12-07 12:22:00]   build OK
+[2026-12-07 12:22:00] STEP 6: CHANGELOG prepend entry + marker
+[2026-12-07 12:22:00]   prepended entry + marker
+[2026-12-07 12:22:00] 
+[2026-12-07 12:22:00] === patch 0.8.10-dynamic-semaphore DONE ===

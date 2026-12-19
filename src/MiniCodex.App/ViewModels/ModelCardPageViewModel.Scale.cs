@@ -1,0 +1,144 @@
+// ModelCardPageViewModel.Scale.cs - Scale domain (partial class)
+using System.Collections.ObjectModel;
+using System.Globalization;
+using MiniCodex.Core.Models;
+using MiniCodex.Core.Services;
+
+namespace MiniCodex.App.ViewModels;
+
+public partial class ModelCardPageViewModel
+{
+    // ---------- Scale ----------
+    private string _prototypeType = "any";
+    public string PrototypeType
+    {
+        get => _prototypeType;
+        set { if (_prototypeType != value) { _prototypeType = value; Raise(); RefreshScaleChoices(); } }
+    }
+
+    public ObservableCollection<string> PrototypeTypeChoices { get; } = new() { "any", "figure", "vehicle", "building", "ship" };
+    public ObservableCollection<ScalePreset> ScaleChoices { get; } = new();
+
+    private ScalePreset? _selectedScale;
+    public ScalePreset? SelectedScale
+    {
+        get => _selectedScale;
+        set
+        {
+            if (Equals(_selectedScale, value)) return;
+            _selectedScale = value;
+            Raise();
+            Raise(nameof(SelectedScaleLabel));
+            OnScaleChanged();
+        }
+    }
+
+    public string SelectedScaleLabel => _selectedScale?.Label ?? "";
+
+    private string _manualScaleText = string.Empty;
+    public string ManualScaleText
+    {
+        get => _manualScaleText;
+        set { if (_manualScaleText != value) { _manualScaleText = value; Raise(); } }
+    }
+
+    private string _realHeightMmText = string.Empty;
+    public string RealHeightMmText
+    {
+        get => _realHeightMmText;
+        set
+        {
+            if (_realHeightMmText == value) return;
+            _realHeightMmText = value;
+            Raise();
+            if (_updatingHeights) return;
+            if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var mm)
+                && mm > 0 && TryGetDenom(out var d))
+            {
+                var mh = ScaleCatalog.CalculateModelHeightMm(mm, d);
+                if (mh != null) SetHeightsInternal(null, mh.Value);
+            }
+            ScheduleSave();
+        }
+    }
+
+    private string _modelHeightMmText = string.Empty;
+    public string ModelHeightMmText
+    {
+        get => _modelHeightMmText;
+        set
+        {
+            if (_modelHeightMmText == value) return;
+            _modelHeightMmText = value;
+            Raise();
+            if (_updatingHeights) return;
+            if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var mm)
+                && mm > 0 && TryGetDenom(out var d))
+            {
+                var ph = ScaleCatalog.CalculatePrototypeHeightMm(mm, d);
+                if (ph != null) SetHeightsInternal(ph.Value, null);
+            }
+        }
+    }
+
+    private bool _updatingHeights;
+
+    private string _scaleStatus = string.Empty;
+    public string ScaleStatus { get => _scaleStatus; private set { _scaleStatus = value; Raise(); } }
+
+    // ---------- Scale methods ----------
+
+    private void RefreshScaleChoices()
+    {
+        var current = _selectedScale?.Label;
+        ScaleChoices.Clear();
+        foreach (var s in ScaleCatalog.ForPrototype(_prototypeType)) ScaleChoices.Add(s);
+        _selectedScale = current != null
+            ? ScaleChoices.FirstOrDefault(s => s.Label == current)
+            : ScaleChoices.FirstOrDefault();
+        Raise(nameof(SelectedScale));
+        Raise(nameof(SelectedScaleLabel));
+    }
+
+    private void OnScaleChanged()
+    {
+        if (_updatingHeights) return;
+        if (float.TryParse(_realHeightMmText, NumberStyles.Float, CultureInfo.InvariantCulture, out var realMm)
+            && realMm > 0 && TryGetDenom(out var d))
+        {
+            var mh = ScaleCatalog.CalculateModelHeightMm(realMm, d);
+            if (mh != null) SetHeightsInternal(null, mh.Value);
+        }
+        ScheduleSave();
+    }
+
+    private void ApplyManualScale()
+    {
+        var m = ScaleCatalog.ParseManual(_manualScaleText);
+        if (!m.HasValue) { ScaleStatus = Loc("Card.Scale.InvalidManual", "Invalid scale format"); return; }
+        _selectedScale = null;
+        Raise(nameof(SelectedScale));
+        Raise(nameof(SelectedScaleLabel));
+        ScaleStatus = string.Format(Loc("Card.Scale.AppliedFormat", "Applied: 1:{0}"), m.Value.ToString("0.##", CultureInfo.InvariantCulture));
+        OnScaleChanged();
+    }
+
+    private bool TryGetDenom(out float denom)
+    {
+        if (_selectedScale != null) { denom = _selectedScale.Denominator; return true; }
+        var m = ScaleCatalog.ParseManual(_manualScaleText);
+        if (m.HasValue) { denom = m.Value; return true; }
+        denom = 0; return false;
+    }
+
+    private void SetHeightsInternal(float? realMm, float? modelMm)
+    {
+        _updatingHeights = true;
+        try
+        {
+            if (realMm.HasValue) RealHeightMmText = realMm.Value.ToString("F2", CultureInfo.InvariantCulture);
+            if (modelMm.HasValue) ModelHeightMmText = modelMm.Value.ToString("F2", CultureInfo.InvariantCulture);
+        }
+        finally { _updatingHeights = false; }
+    }
+}

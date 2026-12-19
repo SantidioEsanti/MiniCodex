@@ -1,0 +1,23 @@
+﻿[2026-11-10 22:15:48] [INFO] Patch 0.4.2 starting.
+[2026-11-10 22:15:48] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.2_20261110_221548
+[2026-11-10 22:15:48] [INFO] Backup: src\MiniCodex.Data\DatabaseInitializer.cs
+[2026-11-10 22:15:48] [INFO] Backup: src\MiniCodex.Core\Models\Entities.cs
+[2026-11-10 22:15:48] [INFO] Backup: src\MiniCodex.Data\Repositories\ModelRepository.cs
+[2026-11-10 22:15:48] [INFO] Backup: src\MiniCodex.App\Views\ThreeDViewer.axaml.cs
+[2026-11-10 22:15:48] [INFO] Backup: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-10 22:15:48] [INFO] Backup: src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-10 22:15:48] [INFO] Backup: lang\ru.json
+[2026-11-10 22:15:48] [INFO] Backup: CHANGELOG.md
+[2026-11-10 22:15:48] [INFO] updated: src\MiniCodex.Data\Repositories\ModelRepository.cs
+[2026-11-10 22:15:48] [INFO] updated: src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-10 22:15:48] [INFO] updated: src\MiniCodex.Data\DatabaseInitializer.cs
+[2026-11-10 22:15:48] [INFO] created: patches\0.4.2\README.md
+[2026-11-10 22:15:48] [INFO] updated: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-10 22:15:48] [INFO] updated: src\MiniCodex.App\Views\ThreeDViewer.axaml.cs
+[2026-11-10 22:15:48] [INFO] created: src\MiniCodex.Core\Models\ModelOrientation.cs
+[2026-11-10 22:15:48] [INFO] updated: src\MiniCodex.Core\Models\Entities.cs
+[2026-11-10 22:15:48] [INFO] created: src\MiniCodex.Data\Migrations\Migration_0003_ModelOrientation.cs
+[2026-11-10 22:15:48] [INFO] updated: lang\ru.json
+[2026-11-10 22:15:48] [INFO] updated: lang\en.json
+[2026-11-10 22:15:48] [INFO] CHANGELOG.md updated.
+[2026-11-10 22:15:48] [INFO] Patch 0.4.2 complete.

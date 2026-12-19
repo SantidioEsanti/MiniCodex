@@ -1,0 +1,22 @@
+﻿[18:30:15] === MiniCodex patch 0.5.6a.1 ===
+[18:30:15] Backup to D:\AI\MiniCodex\backups\0.5.6a.1_20261115_183015
+[18:30:15]   backup: src\MiniCodex.App\ViewModels\AssetRowViewModel.cs
+[18:30:15]   backup: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[18:30:15]   backup: src\MiniCodex.Core\Services\AssetService.cs
+[18:30:15]   backup: lang\en.json
+[18:30:15]   backup: lang\ru.json
+[18:30:15]   backup: CHANGELOG.md
+[18:30:15] Writing AssetRowViewModel.cs
+[18:30:15]   AssetRowViewModel.cs written
+[18:30:15] Writing ModelCardPageViewModel.cs
+[18:30:15]   ModelCardPageViewModel.cs written
+[18:30:15] Patching AssetService.cs
+[18:30:15]   replace-exact OK: AssetService: using
+[18:30:15]   replace-exact OK: _\ + origBase, StringComparison.OrdinalIgnoreCase))
+            {
+                Log.Info(\[AssetService]
+[18:30:15]   AssetService.cs patched
+[18:30:15] Patching lang/en.json
+[18:30:15]   replace-exact OK: en.json: Card.Asset block
+[18:30:15]   en.json patched
+[18:30:15] Patching lang/ru.json

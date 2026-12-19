@@ -1,0 +1,126 @@
+{
+  "App": {
+    "Name": "MiniCodex",
+    "Version": "0.0.0",
+    "Tagline": "Portable-библиотека 3D-моделей"
+  },
+  "Menu": {
+    "Library": "Библиотека",
+    "Settings": "Настройки",
+    "About": "О программе"
+  },
+  "Common": {
+    "Ok": "ОК",
+    "Cancel": "Отмена",
+    "Save": "Сохранить",
+    "Delete": "Удалить",
+    "Close": "Закрыть",
+    "Browse": "Обзор…",
+    "Loading": "Загрузка…",
+    "Error": "Ошибка",
+    "Warning": "Предупреждение"
+  },
+  "Settings": {
+    "Title": "Настройки",
+    "Section": {
+      "Sources": "Папки-источники",
+      "AssetsRoot": "Корень ассоциаций",
+      "Integrations": "Слайсеры и редакторы",
+      "Appearance": "Внешний вид",
+      "Database": "База данных"
+    },
+    "Theme": {
+      "Label": "Тема",
+      "Light": "Светлая",
+      "Dark": "Тёмная",
+      "Auto": "Авто"
+    },
+    "Language": {
+      "Label": "Язык",
+      "Ru": "Русский",
+      "En": "English"
+    },
+    "LowDiskSpace": "Свободно менее 500 МБ на диске с данными."
+  },
+  "Library": {
+    "Title": "Библиотека",
+    "SearchPlaceholder": "Поиск по имени, тегу, автору, источнику…",
+    "Empty": "Пока нет моделей. Добавьте папку-источник в настройках.",
+    "Hover": {
+      "TotalSize": "Общий размер",
+      "Polygons": "Полигоны",
+      "Files": "Файлы",
+      "Status": "Статус"
+    },
+    "Status": {
+      "Planned": "В планах",
+      "Printed": "Напечатано",
+      "Painted": "Покрашено"
+    },
+    "QuickActions": {
+      "ToSlicer": "В слайсер",
+      "ToEditor": "В редактор",
+      "ShowInFolder": "В папке"
+    },
+    "ContextMenu": {
+      "CopyPath": "Копировать путь",
+      "RemoveFromLibrary": "Удалить из библиотеки",
+      "AddTag": "Добавить тег",
+      "OpenCard": "Открыть карточку"
+    }
+  },
+  "Card": {
+    "Tabs": {
+      "Info": "Инфо",
+      "Files": "Файлы",
+      "Associations": "Ассоциации",
+      "Tags": "Теги",
+      "Notes": "Заметки",
+      "Scale": "Масштаб"
+    },
+    "Actions": {
+      "Orient": "Ориентировать",
+      "RegeneratePreviews": "Перегенерировать превью",
+      "OpenInSlicer": "Открыть в слайсере",
+      "OpenInEditor": "Открыть в редакторе",
+      "ShowInFolder": "Показать в папке"
+    },
+    "Fields": {
+      "Title": "Название",
+      "Author": "Автор",
+      "SourceUrl": "Источник (URL)",
+      "Status": "Статус",
+      "Difficulty": "Сложность покраса",
+      "Notes": "Заметки",
+      "RealHeightMm": "Реальная высота прототипа (мм)",
+      "ModelHeightMm": "Высота модели (мм)",
+      "Scale": "Целевой масштаб",
+      "PrototypeType": "Тип прототипа"
+    },
+    "FileRole": {
+      "Main": "Основной",
+      "Part": "Часть",
+      "Presupported": "Pre-supported",
+      "Hollowed": "Полый",
+      "Variant": "Вариант",
+      "Accessory": "Аксессуар"
+    },
+    "AssetType": {
+      "Reference": "Референс",
+      "Render": "Рендер",
+      "Photo": "Фото готовой работы",
+      "Document": "Документ",
+      "Profile": "Профиль печати"
+    },
+    "RemoveFromCard": "Убрать из карточки"
+  },
+  "About": {
+    "Title": "О программе",
+    "License": "Лицензия MIT.",
+    "Support": "Поддержать автора"
+  },
+  "Error": {
+    "ParseFailed": "Не удалось разобрать файл модели",
+    "FolderUnavailable": "Папка-источник недоступна"
+  }
+}

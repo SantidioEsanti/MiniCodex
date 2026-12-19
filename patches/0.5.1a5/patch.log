@@ -1,0 +1,9 @@
+﻿[2026-11-13 14:14:28] Starting patch 0.5.1a5 - Grid Virtualization (fixed version and XAML)
+[2026-11-13 14:14:28] Backed up D:\AI\MiniCodex\src\MiniCodex.App\MiniCodex.App.csproj to D:\AI\MiniCodex\backups\0.5.1a5_20261113_141428\MiniCodex.App.csproj
+[2026-11-13 14:14:28] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml to D:\AI\MiniCodex\backups\0.5.1a5_20261113_141428\LibraryView.axaml
+[2026-11-13 14:14:28] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a5_20261113_141428\CHANGELOG.md
+[2026-11-13 14:14:28] Added Avalonia.Controls.ItemsRepeater 11.1.5 to csproj.
+[2026-11-13 14:14:28] Replacing ItemsControl with ItemsRepeater...
+[2026-11-13 14:14:28] LibraryView.axaml updated with ItemsRepeater (no prefix).
+[2026-11-13 14:14:28] CHANGELOG.md updated.
+[2026-11-13 14:14:28] Patch 0.5.1a5 completed successfully.

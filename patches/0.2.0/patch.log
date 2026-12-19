@@ -1,0 +1,13 @@
+﻿[2026-11-10 20:07:32] [INFO] Патч 0.2.0 стартует.
+[2026-11-10 20:07:32] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.2.0_20261110_200732
+[2026-11-10 20:07:32] [INFO] Backup: src\MiniCodex.Render\MiniCodex.Render.csproj -> D:\AI\MiniCodex\backups\0.2.0_20261110_200732\src\MiniCodex.Render\MiniCodex.Render.csproj
+[2026-11-10 20:07:32] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.2.0_20261110_200732\CHANGELOG.md
+[2026-11-10 20:07:32] [INFO] updated: src\MiniCodex.Render\MiniCodex.Render.csproj (AssimpNet 4.1.0)
+[2026-11-10 20:07:32] [INFO] created: src\MiniCodex.Render\Loaders\AssimpMeshLoader.cs
+[2026-11-10 20:07:32] [INFO] created: src\MiniCodex.Render\Models\MeshInfo.cs
+[2026-11-10 20:07:32] [INFO] created: src\MiniCodex.Render\Loaders\IMeshLoader.cs
+[2026-11-10 20:07:32] [INFO] created: patches\0.2.0\README.md
+[2026-11-10 20:07:32] [INFO] created: src\MiniCodex.Tests\Render\MeshLoaderTests.cs
+[2026-11-10 20:07:32] [INFO] CHANGELOG.md: добавлена запись 0.2.0.
+[2026-11-10 20:07:32] [INFO] Патч 0.2.0 успешно завершён.
+[2026-11-10 20:07:32] [INFO] Следующий шаг: dotnet build + dotnet test

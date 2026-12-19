@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:MiniCodex.App.ViewModels"
              xmlns:views="clr-namespace:MiniCodex.App.Views"
@@ -7,6 +7,7 @@
     <!-- patch 0.5.0a3 applied -->
     <Panel Background="Transparent">
         <Panel.KeyBindings>
+            <KeyBinding Gesture="Escape" Command="{Binding CloseLightboxCommand}" />
             <KeyBinding Gesture="Enter" Command="{Binding ConfirmRenameTagCommand}" />
             <KeyBinding Gesture="Escape" Command="{Binding CancelRenameTagCommand}" />
             <KeyBinding Gesture="Enter" Command="{Binding ConfirmColorPickerCommand}" />
@@ -139,17 +140,17 @@
 
             <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*" Background="Transparent">
                 <Border Grid.Row="0" Background="{DynamicResource GlassPanelBackgroundBrush}" BorderBrush="{DynamicResource GlassPanelBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource CornerRadiusLarge}" Margin="8,8,8,4" Padding="8" BoxShadow="{DynamicResource GlassPanelShadow}">
-            <StackPanel Orientation="Horizontal" Spacing="8">
+            <WrapPanel Orientation="Horizontal">
                     <TextBox x:Name="SearchBox" Text="{Binding SearchQuery}"
-                             Watermark="{Binding SearchPlaceholder}" Width="300" VerticalAlignment="Center"/>
-                    <Button Content="{Binding ScanButtonText}" Click="OnScanClick"/>
-                    <Button Content="{Binding DuplicatesButtonText}" Command="{Binding ToggleDuplicatesCommand}"/>
-                        <Button Content="{Binding SaveFilterButtonText}" Command="{Binding SaveCurrentFilterAsCollectionCommand}"/>
-                    <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center"
+                             Watermark="{Binding SearchPlaceholder}" Width="250" VerticalAlignment="Center" Margin="0,0,8,8"/>
+                    <Button Content="{Binding ScanButtonText}" Click="OnScanClick" Margin="0,0,8,8"/>
+                    <Button Content="{Binding DuplicatesButtonText}" Command="{Binding ToggleDuplicatesCommand}" Margin="0,0,8,8"/>
+                    <Button Content="{Binding SaveFilterButtonText}" Command="{Binding SaveCurrentFilterAsCollectionCommand}" Margin="0,0,8,8"/>
+                    <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="250" Margin="0,0,8,8"
                                Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
                     <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}"
-                                 Width="120" VerticalAlignment="Center"/>
-                </StackPanel>
+                                 Width="120" VerticalAlignment="Center" Margin="0,0,8,8"/>
+            </WrapPanel>
             </Border>
 
             <Border Grid.Row="1" IsVisible="{Binding IsMultiSelection}"
@@ -175,18 +176,20 @@
                       PointerPressed="OnCardsPointerPressed"
                       PointerMoved="OnCardsPointerMoved"
                       PointerReleased="OnCardsPointerReleased">
-                    <ItemsControl x:Name="CardsItemsControl" ItemsSource="{Binding Cards}" Margin="4">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel Orientation="Horizontal" />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
+                    <ItemsRepeater x:Name="CardsItemsControl" ItemsSource="{Binding Cards}" Margin="4">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout MinItemWidth="232" MinItemHeight="272"
+                                               MinColumnSpacing="16" MinRowSpacing="16"
+                                               ItemsStretch="None"
+                                               ItemsJustification="Center"
+                                               Orientation="Horizontal" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
                             <DataTemplate DataType="vm:ModelCardViewModel">
                                 <views:ModelCardTile/>
                             </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
                     <Canvas x:Name="SelectionCanvas" IsHitTestVisible="False">
                         <Rectangle x:Name="SelectionRect" IsVisible="False"
                                    Stroke="#E67E22" StrokeThickness="1"
@@ -335,6 +338,126 @@
                     </StackPanel>
                 </StackPanel>
             </Border>
+        </Border>
+        <!-- 0.8.17b.1: lightbox fixed (single Border child) -->
+        <Border x:Name="LightboxBorder" Focusable="True" PropertyChanged="OnLightboxPropertyChanged" PointerMoved="OnLightboxPointerMoved" IsVisible="{Binding IsLightboxOpen}" Background="{DynamicResource Brush.OverlayBackdrop}" ZIndex="100">
+            <Border.KeyBindings>
+                <KeyBinding Gesture="Escape" Command="{Binding CloseLightboxCommand}" />
+                <KeyBinding Gesture="Left" Command="{Binding PrevImageCommand}" />
+                <KeyBinding Gesture="Right" Command="{Binding NextImageCommand}" />
+                <KeyBinding Gesture="Up" Command="{Binding PrevGroupCommand}" />
+                <KeyBinding Gesture="Down" Command="{Binding NextGroupCommand}" />
+            </Border.KeyBindings>
+            <Grid>
+                <Button Command="{Binding CloseLightboxCommand}" Background="Transparent" BorderThickness="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="Transparent" />
+                        </Style>
+                        <Style Selector="Button:pressed /template/ ContentPresenter">
+                            <Setter Property="Background" Value="Transparent" />
+                        </Style>
+                    </Button.Styles>
+                </Button>
+                                <Border x:Name="LightboxSlot" ClipToBounds="True" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="80,60,80,120"
+                                        PointerWheelChanged="OnLightboxPointerWheel"
+                                        DoubleTapped="OnLightboxDoubleTapped">
+                                    <Image x:Name="LightboxImageControl" Source="{Binding LightboxImage}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+
+                <Panel Opacity="{Binding LightboxControlsOpacity}" IsHitTestVisible="{Binding LightboxControlsVisible}">
+                    <Panel.Transitions>
+                        <Transitions>
+                            <DoubleTransition Property="Opacity" Duration="0:0:0.25"/>
+                        </Transitions>
+                    </Panel.Transitions>
+                <Button Command="{Binding PrevImageCommand}"
+                        IsVisible="{Binding LightboxHasMultipleItems}"
+                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0,0,0"
+                        Width="48" Height="48" Padding="0" CornerRadius="24"
+                        Background="#80202020" BorderBrush="#40FFFFFF" BorderThickness="1"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="Left">
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#B0303030" />
+                        </Style>
+                    </Button.Styles>
+                    <TextBlock Text="&#x2039;" Foreground="White" FontSize="28" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,-3,0,0"/>
+                </Button>
+
+                <Button Command="{Binding NextImageCommand}"
+                        IsVisible="{Binding LightboxHasMultipleItems}"
+                        HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0"
+                        Width="48" Height="48" Padding="0" CornerRadius="24"
+                        Background="#80202020" BorderBrush="#40FFFFFF" BorderThickness="1"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="Right">
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#B0303030" />
+                        </Style>
+                    </Button.Styles>
+                    <TextBlock Text="&#x203A;" Foreground="White" FontSize="28" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,-3,0,0"/>
+                </Button>
+
+                <Button Command="{Binding PrevGroupCommand}"
+                        IsVisible="{Binding LightboxHasMultipleGroups}"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,20,0,0"
+                        Width="40" Height="40" Padding="0" CornerRadius="20"
+                        Background="#80202020" BorderBrush="#40FFFFFF" BorderThickness="1"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="Previous group">
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#B0303030" />
+                        </Style>
+                    </Button.Styles>
+                    <TextBlock Text="&#x2191;" Foreground="White" FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,-2,0,0"/>
+                </Button>
+
+                <Button Command="{Binding NextGroupCommand}"
+                        IsVisible="{Binding LightboxHasMultipleGroups}"
+                        HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="20,0,0,100"
+                        Width="40" Height="40" Padding="0" CornerRadius="20"
+                        Background="#80202020" BorderBrush="#40FFFFFF" BorderThickness="1"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="Next group">
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#B0303030" />
+                        </Style>
+                    </Button.Styles>
+                    <TextBlock Text="&#x2193;" Foreground="White" FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,-2,0,0"/>
+                </Button>
+
+                <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20"
+                        Background="#80202020" BorderBrush="#40FFFFFF" BorderThickness="1"
+                        CornerRadius="12" Padding="20,10">
+                    <StackPanel Spacing="2">
+                        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding LightboxGroupText}" Foreground="#CCFFFFFF" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding LightboxCounterText}" Foreground="#CCFFFFFF" FontSize="11"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding LightboxFileNameText}" Foreground="White" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="600"/>
+                        <TextBlock Text="{Binding LightboxFileSizeText}" Foreground="#AAFFFFFF" FontSize="11" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+                <Button Command="{Binding CloseLightboxCommand}"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Margin="20" Width="36" Height="36"
+                        Padding="0"
+                        CornerRadius="18"
+                        Background="#80000000"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Content="&#x00D7;"
+                        Foreground="White"
+                        FontSize="20"
+                        FontWeight="Bold"/>
+                </Panel>
+            </Grid>
         </Border>
     </Panel>
 </UserControl>

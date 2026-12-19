@@ -1,0 +1,13 @@
+﻿[21:49:11] === MiniCodex patch 0.5.9b ===
+[21:49:11] STEP 1: Backup
+[21:49:11]   backup: tools/get-context.ps1 (14818 bytes)
+[21:49:11] STEP 2: Parse-check
+[21:49:11]   new content parses OK (13523 chars)
+[21:49:11] STEP 3: Write file (atomic)
+[21:49:11]   wrote: 13523 bytes
+[21:49:11] STEP 4: Verify param binding
+[21:49:11]   Get-Command OK: Exact=[string], Probe=[switch], no -Anchor/-Anchors
+[21:49:11] Final: CHANGELOG
+[21:49:11]   CHANGELOG appended
+[21:49:11] === Patch 0.5.9b applied ===
+[21:49:11] Backup: D:\AI\MiniCodex\backups\0.5.9b_20261119_214911

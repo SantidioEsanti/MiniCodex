@@ -1,0 +1,6 @@
+﻿[2026-11-13 15:15:38] Starting patch 0.5.1a15 - Hotfix for Cards read-only assignment
+[2026-11-13 15:15:38] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a15_20261113_151538\LibraryViewModel.cs
+[2026-11-13 15:15:38] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a15_20261113_151538\CHANGELOG.md
+[2026-11-13 15:15:38] Cleaned up read-only Cards assignments in LibraryViewModel.
+[2026-11-13 15:15:38] CHANGELOG.md updated.
+[2026-11-13 15:15:38] Patch 0.5.1a15 completed successfully.

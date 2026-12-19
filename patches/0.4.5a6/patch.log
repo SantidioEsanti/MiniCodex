@@ -1,0 +1,19 @@
+﻿[2026-11-12 22:54:46] [INFO] Patch 0.4.5a6 starting.
+[2026-11-12 22:54:46] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.5a6_20261112_225446
+[2026-11-12 22:54:46] [INFO] Backup: src\MiniCodex.Render\Rendering\SkiaPreviewRenderer.cs
+[2026-11-12 22:54:46] [INFO] Backup: src\MiniCodex.Core\Services\PreviewGeneratorOptions.cs
+[2026-11-12 22:54:46] [INFO] Backup: src\MiniCodex.Core\Services\PreviewGenerator.cs
+[2026-11-12 22:54:46] [INFO] Backup: src\MiniCodex.App\Views\ThreeDViewer.axaml.cs
+[2026-11-12 22:54:46] [INFO] Backup: CHANGELOG.md
+[2026-11-12 22:54:46] [INFO] updated: SkiaPreviewRenderer.cs (bbox fill + degenerate draw + scale safety)
+[2026-11-12 22:54:46] [INFO] updated: PreviewGeneratorOptions.cs (Supersample = 3)
+[2026-11-12 22:54:46] [INFO] updated: PreviewGenerator.cs (Supersample passed, RendererVersion=0.4.5a6)
+[2026-11-12 22:54:46] [INFO] updated: ThreeDViewer.axaml.cs (High SS=3, Medium SS=2, Low SS=1)
+[2026-11-12 22:54:46] [INFO] created: patches\0.4.5a6\README.md
+[2026-11-12 22:54:46] [INFO] verify OK: spanX * spanY sub-pixel
+[2026-11-12 22:54:46] [INFO] verify OK: degenerate draw (no continue)
+[2026-11-12 22:54:46] [INFO] verify OK: MinLambert for degenerate
+[2026-11-12 22:54:46] [INFO] verify OK: RendererVersion = 0.4.5a6
+[2026-11-12 22:54:46] [INFO] verify OK: PreviewGeneratorOptions.Supersample = 3
+[2026-11-12 22:54:46] [INFO] CHANGELOG.md updated.
+[2026-11-12 22:54:46] [INFO] Patch 0.4.5a6 complete.

@@ -1,0 +1,20 @@
+﻿[16:52:13] STEP 1: Backup
+[16:52:13]   backup: D:\AI\MiniCodex\CHANGELOG.md
+[16:52:13]   backup: D:\AI\MiniCodex\docs\HANDOFF.md
+[16:52:13]   backup: D:\AI\MiniCodex\docs\PATCH_FORMAT.md
+[16:52:13] STEP 2: docs/OPTIMIZATION_BACKLOG.md
+[16:52:13]   written: D:\AI\MiniCodex\docs\OPTIMIZATION_BACKLOG.md (4855 chars)
+[16:52:13] STEP 3: HANDOFF section 5 rewrite
+[16:52:13]   HANDOFF section 5 rewritten
+[16:52:13] STEP 4: HANDOFF section 2.1 insert
+[16:52:13]   HANDOFF section 2.1 inserted
+[16:52:13] STEP 5: HANDOFF section 4 Step 1
+[16:52:13]   replace-exact OK: D:\AI\MiniCodex\docs\HANDOFF.md
+[16:52:13] STEP 6: HANDOFF section 6 p.4
+[16:52:13]   replace-exact OK: D:\AI\MiniCodex\docs\HANDOFF.md
+[16:52:13] STEP 7: PATCH_FORMAT section 11
+[16:52:13]   replace-exact OK: D:\AI\MiniCodex\docs\PATCH_FORMAT.md
+[16:52:13] STEP 8: CHANGELOG
+[16:52:13]   CHANGELOG updated
+[16:52:13] === Patch 0.6.1 applied ===
+[16:52:13] Backup: D:\AI\MiniCodex\backups\0.6.1_20261122_165213

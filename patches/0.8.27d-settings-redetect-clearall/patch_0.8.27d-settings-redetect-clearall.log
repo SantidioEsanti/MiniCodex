@@ -1,0 +1,63 @@
+﻿[2026-12-12 20:32:34] projectRoot = D:\AI\MiniCodex
+[2026-12-12 20:32:34] vmPath      = D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\SettingsViewModel.cs
+[2026-12-12 20:32:34] xamlPath    = D:\AI\MiniCodex\src\MiniCodex.App\Views\SettingsView.axaml
+[2026-12-12 20:32:34] enText      = Clear all
+[2026-12-12 20:32:34] ruText      = Очистить всё
+[2026-12-12 20:32:34] STEP 1: backup
+[2026-12-12 20:32:34]   backed up 4 files
+[2026-12-12 20:32:34]   vmNl=CRLF
+[2026-12-12 20:32:34]   xamlNl=CRLF
+[2026-12-12 20:32:34] STEP 2: pre-flight checks
+[2026-12-12 20:32:34]   gate1: VM DetectCommand anchor = 1 (must be 1)
+[2026-12-12 20:32:34]   gate1 : OK
+[2026-12-12 20:32:34]   gate2: VM ClearAllCommand count = 0 (must be 0)
+[2026-12-12 20:32:34]   gate2 : OK
+[2026-12-12 20:32:34]   gate3: VM ClearAllAsync count = 0 (must be 0)
+[2026-12-12 20:32:34]   gate3 : OK
+[2026-12-12 20:32:34]   gate4: VM ClearAllButtonText count = 0 (must be 0)
+[2026-12-12 20:32:34]   gate4 : OK
+[2026-12-12 20:32:34]   gate5: VM BrowseRequested anchor = 1 (must be 1)
+[2026-12-12 20:32:34]   gate5 : OK
+[2026-12-12 20:32:34]   gate6: XAML Detect button anchor = 1 (must be 1)
+[2026-12-12 20:32:34]   gate6 : OK
+[2026-12-12 20:32:34]   gate7: XAML ClearAllButtonText count = 0 (must be 0)
+[2026-12-12 20:32:34]   gate7 : OK
+[2026-12-12 20:32:34]   gate8: en.json Clear key lines = 1 (must be 1)
+[2026-12-12 20:32:34]   gate8 : OK
+[2026-12-12 20:32:34]   gate9: en.json ClearAll count = 0 (must be 0)
+[2026-12-12 20:32:34]   gate9 : OK
+[2026-12-12 20:32:34]   gate10: ru.json Clear key lines = 1 (must be 1)
+[2026-12-12 20:32:34]   gate10 : OK
+[2026-12-12 20:32:34]   gate11: ru.json ClearAll count = 0 (must be 0)
+[2026-12-12 20:32:34]   gate11 : OK
+[2026-12-12 20:32:34] STEP 3: VM ClearAllButtonText
+[2026-12-12 20:32:34]   replaced in SettingsViewModel.cs (1 occurrence(s))
+[2026-12-12 20:32:34] STEP 4: VM constructor
+[2026-12-12 20:32:34]   replaced in SettingsViewModel.cs (1 occurrence(s))
+[2026-12-12 20:32:34] STEP 5: VM ClearAllAsync
+[2026-12-12 20:32:34]   replaced in SettingsViewModel.cs (1 occurrence(s))
+[2026-12-12 20:32:34] STEP 6: VM RefreshLocalized
+[2026-12-12 20:32:34]   replaced in SettingsViewModel.cs (1 occurrence(s))
+[2026-12-12 20:32:34] STEP 7: XAML buttons
+[2026-12-12 20:32:34]   replaced in SettingsView.axaml (1 occurrence(s))
+[2026-12-12 20:32:34] STEP 8: en.json insert ClearAll
+[2026-12-12 20:32:34]   inserted ClearAll in en.json (BOM=False)
+[2026-12-12 20:32:34] STEP 9: ru.json insert ClearAll
+[2026-12-12 20:32:34]   inserted ClearAll in ru.json (BOM=False)
+[2026-12-12 20:32:34] STEP 10: build gatekeeper (App.csproj, Debug)
+[2026-12-12 20:32:38]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-12 20:32:38]     ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+[2026-12-12 20:32:38]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-12 20:32:38]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-12 20:32:38]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-12 20:32:38]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-12 20:32:38]   
+[2026-12-12 20:32:38]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-12 20:32:38]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-12 20:32:38]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-12 20:32:38]   
+[2026-12-12 20:32:38]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:03.24
+[2026-12-12 20:32:38]   build OK (exit 0)
+[2026-12-12 20:32:38] STEP 11: prepend CHANGELOG
+[2026-12-12 20:32:38]   prepended CHANGELOG
+[2026-12-12 20:32:38] === patch 0.8.27d-settings-redetect-clearall DONE ===

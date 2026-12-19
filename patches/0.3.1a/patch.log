@@ -1,0 +1,8 @@
+﻿[2026-11-10 21:31:31] [INFO] Патч 0.3.1a стартует.
+[2026-11-10 21:31:31] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.3.1a_20261110_213131
+[2026-11-10 21:31:31] [INFO] created: patches\0.3.1a\README.md
+[2026-11-10 21:31:31] [INFO] Backup: src\MiniCodex.Render\Rendering\SkiaThumbnailGenerator.cs -> D:\AI\MiniCodex\backups\0.3.1a_20261110_213131\src\MiniCodex.Render\Rendering\SkiaThumbnailGenerator.cs
+[2026-11-10 21:31:31] [INFO] updated: src\MiniCodex.Render\Rendering\SkiaThumbnailGenerator.cs (SKAlphaPremul -> SKAlphaType.Premul)
+[2026-11-10 21:31:31] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.3.1a_20261110_213131\CHANGELOG.md
+[2026-11-10 21:31:31] [INFO] CHANGELOG.md: добавлена запись 0.3.1a.
+[2026-11-10 21:31:31] [INFO] Патч 0.3.1a успешно завершён.

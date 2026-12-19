@@ -1,0 +1,14 @@
+﻿[2026-11-10 22:41:06] [INFO] Patch 0.4.3a starting.
+[2026-11-10 22:41:06] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.3a_20261110_224106
+[2026-11-10 22:41:06] [INFO] Backup: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-10 22:41:06] [INFO] Backup: src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-10 22:41:06] [INFO] Backup: lang\en.json
+[2026-11-10 22:41:06] [INFO] Backup: lang\ru.json
+[2026-11-10 22:41:06] [INFO] Backup: CHANGELOG.md
+[2026-11-10 22:41:06] [INFO] created: patches\0.4.3a\README.md
+[2026-11-10 22:41:06] [INFO] updated: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-10 22:41:06] [INFO] updated: src\MiniCodex.App\Views\ModelCardView.axaml (Scale TabItem)
+[2026-11-10 22:41:07] [INFO] updated: lang\en.json
+[2026-11-10 22:41:07] [INFO] updated: lang\ru.json
+[2026-11-10 22:41:07] [INFO] CHANGELOG.md updated.
+[2026-11-10 22:41:07] [INFO] Patch 0.4.3a complete.

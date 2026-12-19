@@ -1,0 +1,12 @@
+﻿[2026-11-12 11:21:11] [INFO] Patch 0.4.3c starting.
+[2026-11-12 11:21:11] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.3c_20261112_112111
+[2026-11-12 11:21:11] [INFO] Backup: src\MiniCodex.App\App.axaml
+[2026-11-12 11:21:11] [INFO] Backup: src\MiniCodex.App\Views\ModelCardTile.axaml
+[2026-11-12 11:21:11] [INFO] Backup: src\MiniCodex.App\Views\ModelCardTile.axaml.cs
+[2026-11-12 11:21:11] [INFO] Backup: CHANGELOG.md
+[2026-11-12 11:21:11] [INFO] updated: src\MiniCodex.App\Views\ModelCardTile.axaml.cs
+[2026-11-12 11:21:11] [INFO] updated: src\MiniCodex.App\Views\ModelCardTile.axaml
+[2026-11-12 11:21:11] [INFO] updated: src\MiniCodex.App\App.axaml
+[2026-11-12 11:21:11] [INFO] created: patches\0.4.3c\README.md
+[2026-11-12 11:21:11] [INFO] CHANGELOG.md updated.
+[2026-11-12 11:21:11] [INFO] Patch 0.4.3c complete.

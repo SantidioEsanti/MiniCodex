@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using Avalonia.Media;
 using MiniCodex.Core.Models;
 
 namespace MiniCodex.App.ViewModels;
@@ -16,6 +17,20 @@ public class IntegrationAppRowViewModel : INotifyPropertyChanged
     public string DisplayName => App.DisplayName;
     public string CurrentPath => App.Path ?? string.Empty;
 
+    private static readonly IBrush BrushAuto = new SolidColorBrush(Color.Parse("#30A46C"));
+    private static readonly IBrush BrushManual = new SolidColorBrush(Color.Parse("#5B5BD6"));
+    private static readonly IBrush BrushMissing = new SolidColorBrush(Color.Parse("#E5484D"));
+
+    public IBrush StatusBrush
+    {
+        get
+        {
+            if (App.IsUserOverride) return BrushManual;
+            if (App.IsDetected) return BrushAuto;
+            return BrushMissing;
+        }
+    }
+
     public string StatusText
     {
         get
@@ -28,6 +43,17 @@ public class IntegrationAppRowViewModel : INotifyPropertyChanged
 
     public string BrowseText => Loc("Settings.Integrations.Browse", "Browse…");
     public string ClearText => Loc("Settings.Integrations.Clear", "Clear");
+    public string PathPlaceholder => Loc("Settings.Integrations.PathPlaceholder", "Set path manually");
+    public string PathDisplayName
+    {
+        get
+        {
+            var p = App.Path;
+            if (string.IsNullOrEmpty(p)) return string.Empty;
+            var name = System.IO.Path.GetFileName(p);
+            return string.IsNullOrEmpty(name) ? p : name;
+        }
+    }
 
     public ICommand BrowseCommand { get; }
     public ICommand ClearCommand { get; }
@@ -47,6 +73,8 @@ public class IntegrationAppRowViewModel : INotifyPropertyChanged
         Raise(nameof(StatusText));
         Raise(nameof(BrowseText));
         Raise(nameof(ClearText));
+        Raise(nameof(PathPlaceholder));
+        Raise(nameof(PathDisplayName));
     }
 
     // Полностью квалифицированное обращение, чтобы не конфликтовать со свойством App.

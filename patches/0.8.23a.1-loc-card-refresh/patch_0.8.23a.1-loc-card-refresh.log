@@ -1,0 +1,35 @@
+﻿[2026-12-10 21:30:26] STEP 1: pre-flight
+[2026-12-10 21:30:26]   ModelCardViewModel.cs SHA16 = EA3D283368688359
+[2026-12-10 21:30:26]   pre-flight OK
+[2026-12-10 21:30:26] STEP 2: backup
+[2026-12-10 21:30:26]   backed up ModelCardViewModel.cs
+[2026-12-10 21:30:26]   backed up CHANGELOG.md
+[2026-12-10 21:30:26] STEP 3: ModelCardViewModel.cs -- raw fields + RecomputeDisplayTexts()
+[2026-12-10 21:30:26]   fields inserted
+[2026-12-10 21:30:26] STEP 4: ModelCardViewModel.cs -- LoadDetailsAsync
+[2026-12-10 21:30:26]   LoadDetailsAsync body replaced
+[2026-12-10 21:30:26] STEP 5: ModelCardViewModel.cs -- RefreshLocalized
+[2026-12-10 21:30:26]   RefreshLocalized updated
+[2026-12-10 21:30:27]   ModelCardViewModel.cs written
+[2026-12-10 21:30:27] STEP 6: build
+[2026-12-10 21:30:31] build output:
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+  MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+  MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+  MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+  MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:03.84
+
+[2026-12-10 21:30:31]   build OK (no NU1900)
+[2026-12-10 21:30:31] STEP 7: CHANGELOG
+[2026-12-10 21:30:31]   CHANGELOG updated
+[2026-12-10 21:30:31] STEP 8: summary
+[2026-12-10 21:30:31]   files changed:
+[2026-12-10 21:30:31]     src/MiniCodex.App/ViewModels/ModelCardViewModel.cs
+[2026-12-10 21:30:31]     CHANGELOG.md

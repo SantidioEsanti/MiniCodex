@@ -1,0 +1,24 @@
+﻿[20:15:05] STEP 1: Backup
+[20:15:05]   backup: D:\AI\MiniCodex\CHANGELOG.md
+[20:15:05]   backup: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[20:15:05]   main file lines before: 398
+[20:15:05] STEP 2: Create ModelCardPageViewModel.Save.cs
+[20:15:05]   written: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.Save.cs (3125 chars)
+[20:15:05] STEP 3: remove _saveDebounceCts
+[20:15:05]   removed: 58 chars, ~2 lines
+[20:15:05] STEP 4: remove SaveState block
+[20:15:05]   removed: 771 chars, ~22 lines
+[20:15:05] STEP 5: remove ScheduleSave + DebouncedSaveAsync
+[20:15:05]   removed: 535 chars, ~18 lines
+[20:15:05] STEP 6: remove SaveAsync
+[20:15:05]   removed: 1457 chars, ~34 lines
+[20:15:05] STEP 7: verify main clean
+[20:15:05]   main clean; cross-boundary calls remain: ScheduleSave=4, SaveAsync=1
+[20:15:05]   main: 398 -> 322 lines (removed 76)
+[20:15:05] STEP 8: dotnet build Tests.csproj
+[20:15:07]   build OK (0 errors)
+[20:15:07] STEP 9: CHANGELOG
+[20:15:07]   CHANGELOG updated
+[20:15:07] === Patch 0.7.0f applied ===
+[20:15:07] Backup: D:\AI\MiniCodex\backups\0.7.0f_20261123_201505
+[20:15:07] NEXT: dotnet test --no-build -c Debug src\MiniCodex.Tests\MiniCodex.Tests.csproj (expect 60/60)

@@ -1,0 +1,60 @@
+﻿[2026-12-10 21:09:49] STEP 1: backup
+[2026-12-10 21:09:49]   backed up src\MiniCodex.App\Services\LocalizationService.cs
+[2026-12-10 21:09:49]   backed up src\MiniCodex.App\ViewModels\ModelFileRowViewModel.cs
+[2026-12-10 21:09:49]   backed up src\MiniCodex.App\ViewModels\ModelCardViewModel.cs
+[2026-12-10 21:09:49]   backed up lang\en.json
+[2026-12-10 21:09:49]   backed up lang\ru.json
+[2026-12-10 21:09:49]   backed up CHANGELOG.md
+[2026-12-10 21:09:49] STEP 2: pre-flight
+[2026-12-10 21:09:50]   LocalizationService.cs SHA16 = B516339E45B247F7
+[2026-12-10 21:09:50]   ModelFileRowViewModel.cs SHA16 = 69C8E3699CAAB3B5
+[2026-12-10 21:09:50]   ModelCardViewModel.cs SHA16 = BE3B95CB9E6DB61D
+[2026-12-10 21:09:50]   en.json PolygonsFormat = "PolygonsFormat":  "{0:N0} tris",
+[2026-12-10 21:09:50]   en.json FilesFormat = "FilesFormat":  "{0} files",
+[2026-12-10 21:09:50]   ru.json PolygonsFormat = "PolygonsFormat":  "{0:N0} полигонов",
+[2026-12-10 21:09:50]   ru.json FilesFormat = "FilesFormat":  "{0} файлов"
+[2026-12-10 21:09:50] en.json (pre): Cyrillic codepoints = 7
+[2026-12-10 21:09:50]   pre-flight OK
+[2026-12-10 21:09:50] STEP 3: LocalizationService.cs + GetCulture()
+[2026-12-10 21:09:50]   LocalizationService.cs written
+[2026-12-10 21:09:50] STEP 4: ModelFileRowViewModel.cs
+[2026-12-10 21:09:50]   ModelFileRowViewModel.cs written
+[2026-12-10 21:09:50] STEP 5: ModelCardViewModel.cs
+[2026-12-10 21:09:50]   ModelCardViewModel.cs written
+[2026-12-10 21:09:50] STEP 6: lang/en.json + lang/ru.json
+[2026-12-10 21:09:50]   en: Card.Units inserted
+[2026-12-10 21:09:50]   en.PolygonsFormat set to {0:N0} polygons
+[2026-12-10 21:09:50]   en.FilesFormat already = {0} files
+[2026-12-10 21:09:50]   ru: Card.Units inserted
+[2026-12-10 21:09:50]   ru.PolygonsFormat already = {0:N0} полигонов
+[2026-12-10 21:09:50]   ru.FilesFormat already = {0} файлов
+[2026-12-10 21:09:50] en.json (post): Cyrillic codepoints = 7
+[2026-12-10 21:09:50]   lang files written
+[2026-12-10 21:09:50]   en.json parses OK
+[2026-12-10 21:09:50]   ru.json parses OK
+[2026-12-10 21:09:50] STEP 7: build
+[2026-12-10 21:09:59] build output:
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+  MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+  MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+  MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+  MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:08.45
+
+[2026-12-10 21:09:59]   build OK
+[2026-12-10 21:09:59] STEP 8: CHANGELOG
+[2026-12-10 21:09:59]   CHANGELOG updated
+[2026-12-10 21:09:59] STEP 9: summary
+[2026-12-10 21:09:59]   files changed:
+[2026-12-10 21:09:59]     src/MiniCodex.App/Services/LocalizationService.cs
+[2026-12-10 21:09:59]     src/MiniCodex.App/ViewModels/ModelFileRowViewModel.cs
+[2026-12-10 21:09:59]     src/MiniCodex.App/ViewModels/ModelCardViewModel.cs
+[2026-12-10 21:09:59]     lang/en.json
+[2026-12-10 21:09:59]     lang/ru.json
+[2026-12-10 21:09:59]     CHANGELOG.md

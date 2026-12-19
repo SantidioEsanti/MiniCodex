@@ -1,0 +1,15 @@
+﻿[2026-11-12 13:44:13] [INFO] Patch 0.4.4b starting.
+[2026-11-12 13:44:13] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.4b_20261112_134413
+[2026-11-12 13:44:13] [INFO] Backup: README.md
+[2026-11-12 13:44:13] [INFO] Backup: CHANGELOG.md
+[2026-11-12 13:44:13] [INFO] updated: README.md
+[2026-11-12 13:44:13] [INFO] verify OK: screenshot 01
+[2026-11-12 13:44:13] [INFO] verify OK: screenshot 05
+[2026-11-12 13:44:13] [INFO] verify OK: GitHub releases link
+[2026-11-12 13:44:13] [INFO] verify OK: Boosty link
+[2026-11-12 13:44:13] [INFO] verify OK: portable section
+[2026-11-12 13:44:13] [INFO] verify OK: MIT license
+[2026-11-12 13:44:13] [INFO] README.md size: 5001 bytes, 140 lines
+[2026-11-12 13:44:13] [INFO] created: patches\0.4.4b\README.md
+[2026-11-12 13:44:14] [INFO] CHANGELOG.md updated (0.1.0-alpha entry).
+[2026-11-12 13:44:14] [INFO] Patch 0.4.4b complete.

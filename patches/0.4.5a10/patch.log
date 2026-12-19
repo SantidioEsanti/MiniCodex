@@ -1,0 +1,25 @@
+﻿[2026-11-12 23:35:39] [INFO] Patch 0.4.5a10 starting.
+[2026-11-12 23:35:39] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.5a10_20261112_233539
+[2026-11-12 23:35:39] [INFO] Backup: src\MiniCodex.Core\Models\MeshGeometry.cs
+[2026-11-12 23:35:39] [INFO] Backup: src\MiniCodex.Render\Loaders\AssimpMeshLoader.cs
+[2026-11-12 23:35:39] [INFO] Backup: src\MiniCodex.Render\Rendering\SkiaPreviewRenderer.cs
+[2026-11-12 23:35:39] [INFO] Backup: src\MiniCodex.Core\Services\PreviewGeneratorOptions.cs
+[2026-11-12 23:35:39] [INFO] Backup: src\MiniCodex.Core\Services\RenderStyle.cs
+[2026-11-12 23:35:39] [INFO] Backup: src\MiniCodex.Core\Services\PreviewGenerator.cs
+[2026-11-12 23:35:39] [INFO] Backup: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-12 23:35:39] [INFO] Backup: CHANGELOG.md
+[2026-11-12 23:35:39] [INFO] updated: MeshGeometry.cs (VertexNormals)
+[2026-11-12 23:35:39] [INFO] updated: AssimpMeshLoader.cs (file normals)
+[2026-11-12 23:35:39] [INFO] updated: SkiaPreviewRenderer.cs (Gouraud + file normals)
+[2026-11-12 23:35:39] [INFO] updated: PreviewGeneratorOptions.cs (SS=2 fixed, 384x384)
+[2026-11-12 23:35:39] [INFO] updated: RenderStyle.cs (MinLambert 0.45)
+[2026-11-12 23:35:39] [INFO] updated: PreviewGenerator.cs (RendererVersion=0.4.5a10, fixed SS)
+[2026-11-12 23:35:39] [INFO] updated: ModelCardPageViewModel.cs (_minLambert = 0.45f)
+[2026-11-12 23:35:39] [INFO] created: patches\0.4.5a10\README.md
+[2026-11-12 23:35:39] [INFO] verify OK: MeshGeometry has VertexNormals
+[2026-11-12 23:35:39] [INFO] verify OK: loader reads mesh.Normals
+[2026-11-12 23:35:39] [INFO] verify OK: Gouraud rasterizer
+[2026-11-12 23:35:39] [INFO] verify OK: per-vertex lambert
+[2026-11-12 23:35:39] [INFO] verify OK: RendererVersion = 0.4.5a10
+[2026-11-12 23:35:39] [INFO] CHANGELOG.md updated.
+[2026-11-12 23:35:39] [INFO] Patch 0.4.5a10 complete.

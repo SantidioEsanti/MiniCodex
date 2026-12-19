@@ -1,0 +1,8 @@
+﻿[2026-11-13 17:01:10] Starting patch 0.5.1a26 - Force collection replacement and fix initial load
+[2026-11-13 17:01:10] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a26_20261113_170110\LibraryViewModel.cs
+[2026-11-13 17:01:10] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a26_20261113_170110\ModelCardViewModel.cs
+[2026-11-13 17:01:10] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a26_20261113_170110\CHANGELOG.md
+[2026-11-13 17:01:10] LibraryViewModel.cs updated.
+[2026-11-13 17:01:10] ModelCardViewModel.cs updated with error logging.
+[2026-11-13 17:01:10] CHANGELOG.md updated.
+[2026-11-13 17:01:10] Patch 0.5.1a26 completed successfully.

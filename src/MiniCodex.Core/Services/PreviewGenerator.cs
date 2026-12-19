@@ -13,7 +13,7 @@ namespace MiniCodex.Core.Services;
 
 public class PreviewGenerator : IPreviewGenerator
 {
-    private const string RendererVersion = "0.4.5a13";
+    private const string RendererVersion = "0.4.5a18";
 
     private readonly IPreviewRenderer _renderer;
     private readonly IMeshGeometryLoader _loader;
@@ -129,7 +129,7 @@ public class PreviewGenerator : IPreviewGenerator
         finally
         {
             geometry = null;
-            try { GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized, blocking: false); } catch { }
+            try { var __sw = System.Diagnostics.Stopwatch.StartNew(); GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized, blocking: false); __sw.Stop(); Log.Info("[PERF] GC.Collect took=" + __sw.Elapsed.TotalMilliseconds.ToString("F2") + "ms tid=" + Environment.CurrentManagedThreadId + " model=" + modelId); } catch { }
             Log.Info("[PreviewGen] DONE model=" + modelId + " mem=" + Log.MemoryMb() + "MB");
         }
 

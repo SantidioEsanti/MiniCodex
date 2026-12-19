@@ -68,6 +68,8 @@ public partial class App : Application
             Log.Info("[App] language=" + Loc.Current);
 
             Theme = new ThemeService(this);
+            Theme.EnsureDefaultThemeFile(Paths.DataDir);
+            Theme.LoadCustomColors(Paths.DataDir);
 
             desktop.MainWindow = new MainWindow();
         }

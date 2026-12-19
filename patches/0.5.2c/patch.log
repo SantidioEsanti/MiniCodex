@@ -1,0 +1,26 @@
+﻿[2026-11-13 18:28:43] Patch 0.5.2c started
+[2026-11-13 18:28:43] Backup dir: D:\AI\MiniCodex\backups\0.5.2c_20261113_182843
+[2026-11-13 18:28:43] Backed up: src\MiniCodex.App\Views\LibraryView.axaml
+[2026-11-13 18:28:43] Backed up: src\MiniCodex.App\ViewModels\TagNodeViewModel.cs
+[2026-11-13 18:28:43] Backed up: lang\en.json
+[2026-11-13 18:28:43] Backed up: lang\ru.json
+[2026-11-13 18:28:43] Backed up: CHANGELOG.md
+[2026-11-13 18:28:43] Updated: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\TagNodeViewModel.cs
+[2026-11-13 18:28:43]   replaced: sidebar RowDefinitions
+[2026-11-13 18:28:43]   replaced: TreeDataTemplate color dot + context menu
+[2026-11-13 18:28:43]   replaced: Collections section after TreeView
+[2026-11-13 18:28:43]   replaced: toolbar SaveFilter button
+[2026-11-13 18:28:43] Updated: D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml
+[2026-11-13 18:28:43] en.json parses OK
+[2026-11-13 18:28:43] Updated: D:\AI\MiniCodex\lang\en.json
+[2026-11-13 18:28:43] Updated: D:\AI\MiniCodex\lang\ru.json
+[2026-11-13 18:28:43] CHANGELOG.md updated.
+[2026-11-13 18:28:43] Patch 0.5.2c done.
+[2026-11-13 18:28:43] Backup at: D:\AI\MiniCodex\backups\0.5.2c_20261113_182843
+[2026-11-13 18:28:43] Next:
+[2026-11-13 18:28:43]   1) dotnet build D:\AI\MiniCodex\src\MiniCodex.sln -c Debug
+[2026-11-13 18:28:43]   2) dotnet test  D:\AI\MiniCodex\src\MiniCodex.sln -c Debug
+[2026-11-13 18:28:43]   3) dotnet run --project D:\AI\MiniCodex\src\MiniCodex.App\MiniCodex.App.csproj
+[2026-11-13 18:28:43]   Expect: 0 errors, 0 warnings, 55 tests.
+[2026-11-13 18:28:43] Rollback:
+[2026-11-13 18:28:43]   Copy-Item -Path 'D:\AI\MiniCodex\backups\0.5.2c_20261113_182843\*' -Destination 'D:\AI\MiniCodex\' -Recurse -Force

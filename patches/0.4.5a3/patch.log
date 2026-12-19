@@ -1,0 +1,15 @@
+﻿[2026-11-12 22:24:14] [INFO] Patch 0.4.5a3 starting.
+[2026-11-12 22:24:14] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.5a3_20261112_222414
+[2026-11-12 22:24:14] [INFO] Backup: src\MiniCodex.Core\Services\PreviewGenerator.cs
+[2026-11-12 22:24:14] [INFO] Backup: src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-11-12 22:24:14] [INFO] Backup: src\MiniCodex.Core\Services\ScannerService.cs
+[2026-11-12 22:24:14] [INFO] Backup: CHANGELOG.md
+[2026-11-12 22:24:14] [INFO] updated: src\MiniCodex.Core\Services\PreviewGenerator.cs (load once, GC after)
+[2026-11-12 22:24:14] [INFO] updated: src\MiniCodex.App\ViewModels\LibraryViewModel.cs (SemaphoreSlim 1 preview at a time)
+[2026-11-12 22:24:14] [INFO] updated: src\MiniCodex.Core\Services\ScannerService.cs (GC every 10 files)
+[2026-11-12 22:24:14] [INFO] created: patches\0.4.5a3\README.md
+[2026-11-12 22:24:14] [INFO] verify OK: PreviewGenerator loads geometry once
+[2026-11-12 22:24:14] [INFO] verify OK: LibraryViewModel has SemaphoreSlim
+[2026-11-12 22:24:14] [INFO] verify OK: ScannerService has GC after N files
+[2026-11-12 22:24:14] [INFO] CHANGELOG.md updated.
+[2026-11-12 22:24:14] [INFO] Patch 0.4.5a3 complete.

@@ -1,0 +1,12 @@
+﻿[2026-11-12 12:29:27] [INFO] Patch 0.4.3z1 starting.
+[2026-11-12 12:29:27] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.3z1_20261112_122927
+[2026-11-12 12:29:27] [INFO] Backup: src\MiniCodex.App\Views\ThreeDViewer.axaml.cs
+[2026-11-12 12:29:27] [INFO] Backup: src\MiniCodex.App\AppServices.cs
+[2026-11-12 12:29:27] [INFO] Backup: src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-12 12:29:27] [INFO] Backup: CHANGELOG.md
+[2026-11-12 12:29:27] [INFO] updated: ThreeDViewer.axaml.cs (removed _suppressPropSync)
+[2026-11-12 12:29:27] [INFO] updated: AppServices.cs (OS guard for WindowsRegistryProbe + NoopIntegrationProbe)
+[2026-11-12 12:29:27] [INFO] updated: ModelCardView.axaml (images clipped to rounded corners)
+[2026-11-12 12:29:27] [INFO] created: patches\0.4.3z1\README.md
+[2026-11-12 12:29:27] [INFO] CHANGELOG.md updated.
+[2026-11-12 12:29:27] [INFO] Patch 0.4.3z1 complete.

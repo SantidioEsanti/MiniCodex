@@ -1,0 +1,96 @@
+using Microsoft.Data.Sqlite;
+using MiniCodex.Core.Models;
+using MiniCodex.Core.Repositories;
+
+namespace MiniCodex.Data.Repositories;
+
+public class ModelRepository : IModelRepository
+{
+    private readonly SqliteConnectionFactory _factory;
+
+    public ModelRepository(SqliteConnectionFactory factory) => _factory = factory;
+
+    public async Task<Model?> GetAsync(string id, CancellationToken ct = default)
+    {
+        await using var conn = await _factory.OpenAsync(ct);
+        return await ReadOneAsync(conn, "SELECT * FROM Model WHERE id = $id;", id, ct);
+    }
+
+    public async Task<IReadOnlyList<Model>> GetAllAsync(CancellationToken ct = default)
+    {
+        var result = new List<Model>();
+        await using var conn = await _factory.OpenAsync(ct);
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT * FROM Model ORDER BY created_at DESC;";
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        while (await r.ReadAsync(ct)) result.Add(Map(r));
+        return result;
+    }
+
+    public async Task UpsertAsync(Model m, CancellationToken ct = default)
+    {
+        m.UpdatedAt = DateTime.UtcNow;
+        await using var conn = await _factory.OpenAsync(ct);
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = @"
+INSERT INTO Model(id, title, author, source_url, model_type, primary_model_file_id, status, difficulty, real_height_mm, model_height_mm, scale_ratio, notes, created_at, updated_at)
+VALUES($id, $title, $author, $source_url, $model_type, $primary_model_file_id, $status, $difficulty, $real_height_mm, $model_height_mm, $scale_ratio, $notes, $created_at, $updated_at)
+ON CONFLICT(id) DO UPDATE SET
+    title = excluded.title, author = excluded.author, source_url = excluded.source_url,
+    model_type = excluded.model_type, primary_model_file_id = excluded.primary_model_file_id,
+    status = excluded.status, difficulty = excluded.difficulty,
+    real_height_mm = excluded.real_height_mm, model_height_mm = excluded.model_height_mm,
+    scale_ratio = excluded.scale_ratio, notes = excluded.notes, updated_at = excluded.updated_at;";
+        cmd.Parameters.AddWithValue("$id", m.Id);
+        cmd.Parameters.AddWithValue("$title", m.Title);
+        cmd.Parameters.AddWithValue("$author", (object?)m.Author ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$source_url", (object?)m.SourceUrl ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$model_type", (object?)m.ModelType ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$primary_model_file_id", (object?)m.PrimaryModelFileId ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$status", (object?)m.Status ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$difficulty", (object?)m.Difficulty ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$real_height_mm", (object?)m.RealHeightMm ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$model_height_mm", (object?)m.ModelHeightMm ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$scale_ratio", (object?)m.ScaleRatio ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$notes", (object?)m.Notes ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$created_at", m.CreatedAt.ToString("o"));
+        cmd.Parameters.AddWithValue("$updated_at", m.UpdatedAt.ToString("o"));
+        await cmd.ExecuteNonQueryAsync(ct);
+    }
+
+    public async Task DeleteAsync(string id, CancellationToken ct = default)
+    {
+        await using var conn = await _factory.OpenAsync(ct);
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = "DELETE FROM Model WHERE id = $id;";
+        cmd.Parameters.AddWithValue("$id", id);
+        await cmd.ExecuteNonQueryAsync(ct);
+    }
+
+    private static async Task<Model?> ReadOneAsync(SqliteConnection conn, string sql, string id, CancellationToken ct)
+    {
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = sql;
+        cmd.Parameters.AddWithValue("$id", id);
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        return await r.ReadAsync(ct) ? Map(r) : null;
+    }
+
+    private static Model Map(SqliteDataReader r) => new()
+    {
+        Id = r.GetString(0),
+        Title = r.GetString(1),
+        Author = r.IsDBNull(2) ? null : r.GetString(2),
+        SourceUrl = r.IsDBNull(3) ? null : r.GetString(3),
+        ModelType = r.IsDBNull(4) ? null : r.GetString(4),
+        PrimaryModelFileId = r.IsDBNull(5) ? null : r.GetString(5),
+        Status = r.IsDBNull(6) ? null : r.GetString(6),
+        Difficulty = r.IsDBNull(7) ? null : r.GetInt32(7),
+        RealHeightMm = r.IsDBNull(8) ? null : r.GetDouble(8),
+        ModelHeightMm = r.IsDBNull(9) ? null : r.GetDouble(9),
+        ScaleRatio = r.IsDBNull(10) ? null : r.GetString(10),
+        Notes = r.IsDBNull(11) ? null : r.GetString(11),
+        CreatedAt = r.IsDBNull(12) ? DateTime.UtcNow : DateTime.Parse(r.GetString(12), null, System.Globalization.DateTimeStyles.RoundtripKind),
+        UpdatedAt = r.IsDBNull(13) ? DateTime.UtcNow : DateTime.Parse(r.GetString(13), null, System.Globalization.DateTimeStyles.RoundtripKind),
+    };
+}

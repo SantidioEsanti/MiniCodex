@@ -1,0 +1,39 @@
+﻿[2026-12-19 19:30:51] projectRoot = D:\AI\MiniCodex
+[2026-12-19 19:30:51] vmPath      = D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardViewModel.cs
+[2026-12-19 19:30:51] STEP 1: backup
+[2026-12-19 19:30:51]   backed up 1 file
+[2026-12-19 19:30:51]   nl=CRLF
+[2026-12-19 19:30:51] STEP 2: pre-flight checks
+[2026-12-19 19:30:51]   gate1: old 2-line block count = 1 (must be 1)
+[2026-12-19 19:30:51]   gate1 : OK
+[2026-12-19 19:30:51]   gate2: FormatPolygons count = 0 (must be 0)
+[2026-12-19 19:30:51]   gate2 : OK
+[2026-12-19 19:30:51]   gate3: FormatFiles count = 0 (must be 0)
+[2026-12-19 19:30:51]   gate3 : OK
+[2026-12-19 19:30:51]   gate4: PluralRu count = 0 (must be 0)
+[2026-12-19 19:30:51]   gate4 : OK
+[2026-12-19 19:30:51]   gate5: method-end anchor count = 1 (must be 1)
+[2026-12-19 19:30:51]   gate5 : OK
+[2026-12-19 19:30:51] STEP 3: replace 2 lines with FormatPolygons/FormatFiles calls
+[2026-12-19 19:30:51]   replaced in ModelCardViewModel.cs (1 occurrence(s))
+[2026-12-19 19:30:51] STEP 4: insert PluralRu + FormatPolygons + FormatFiles helpers
+[2026-12-19 19:30:51]   replaced in ModelCardViewModel.cs (1 occurrence(s))
+[2026-12-19 19:30:51]   post: PluralRu count = 3 (must be 2: def + 2 calls)
+[2026-12-19 19:30:51]   post: FormatPolygons count = 2 (must be 2)
+[2026-12-19 19:30:51]   post: FormatFiles count = 2 (must be 2)
+[2026-12-19 19:30:51]   post: Cyrillic present = True
+[2026-12-19 19:30:51] STEP 5: build gatekeeper (App.csproj, Debug)
+[2026-12-19 19:31:07]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-19 19:31:07]     ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+[2026-12-19 19:31:07]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-19 19:31:07]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-19 19:31:07]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-19 19:31:07]   D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardViewModel.cs(69,40): error CS1503: ╨Р╤А╨│╤Г╨╝╨╡╨╜╤В 1: ╨╜╨╡ ╤Г╨┤╨░╨╡╤В╤Б╤П ╨┐╤А╨╡╨╛╨▒╤А╨░╨╖╨╛╨▓╨░╤В╤М ╨╕╨╖ "long" ╨▓ "int". [D:\AI\MiniCodex\src\MiniCodex.App\MiniCodex.App.csproj]
+[2026-12-19 19:31:07]   
+[2026-12-19 19:31:07]   ╨Ю╤И╨╕╨▒╨║╨░ ╤Б╨▒╨╛╤А╨║╨╕.
+[2026-12-19 19:31:07]   
+[2026-12-19 19:31:07]   D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardViewModel.cs(69,40): error CS1503: ╨Р╤А╨│╤Г╨╝╨╡╨╜╤В 1: ╨╜╨╡ ╤Г╨┤╨░╨╡╤В╤Б╤П ╨┐╤А╨╡╨╛╨▒╤А╨░╨╖╨╛╨▓╨░╤В╤М ╨╕╨╖ "long" ╨▓ "int". [D:\AI\MiniCodex\src\MiniCodex.App\MiniCodex.App.csproj]
+[2026-12-19 19:31:07]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-19 19:31:07]       ╨Ю╤И╨╕╨▒╨╛╨║: 1
+[2026-12-19 19:31:07]   
+[2026-12-19 19:31:07]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:14.92

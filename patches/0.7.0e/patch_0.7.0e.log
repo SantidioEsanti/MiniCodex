@@ -1,0 +1,20 @@
+﻿[20:13:01] STEP 1: Backup
+[20:13:01]   backup: D:\AI\MiniCodex\CHANGELOG.md
+[20:13:01]   backup: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[20:13:01]   main file lines before: 453
+[20:13:01] STEP 2: Create ModelCardPageViewModel.Integration.cs
+[20:13:01]   written: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.Integration.cs (3171 chars)
+[20:13:01] STEP 3: remove Integration state
+[20:13:02]   removed: 1541 chars, ~23 lines
+[20:13:02] STEP 4: remove Integration methods
+[20:13:02]   removed: 1236 chars, ~32 lines
+[20:13:02] STEP 5: verify main clean
+[20:13:02]   main clean; cross-boundary calls remain: ReloadIntegrations=1, Launch=2; MeshFilePath kept in main
+[20:13:02]   main: 453 -> 398 lines (removed 55)
+[20:13:02] STEP 6: dotnet build Tests.csproj
+[20:13:03]   build OK (0 errors)
+[20:13:03] STEP 7: CHANGELOG
+[20:13:03]   CHANGELOG updated
+[20:13:03] === Patch 0.7.0e applied ===
+[20:13:03] Backup: D:\AI\MiniCodex\backups\0.7.0e_20261123_201301
+[20:13:03] NEXT: dotnet test --no-build -c Debug src\MiniCodex.Tests\MiniCodex.Tests.csproj (expect 60/60)

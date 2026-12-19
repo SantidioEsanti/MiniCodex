@@ -1,0 +1,199 @@
+\# Changelog
+
+
+
+Р В¤Р С•РЎР‚Р СР В°РЎвЂљ РІР‚вЂќ \[Keep a Changelog](https://keepachangelog.com/ru/1.1.0/).
+
+Р вЂ™Р ВµРЎР‚РЎРѓР С‘Р С•Р Р…Р С‘РЎР‚Р С•Р Р†Р В°Р Р…Р С‘Р Вµ РІР‚вЂќ \[SemVer](https://semver.org/lang/ru/), pre-release Р Т‘Р С• v1.0.0.
+
+
+
+\## \[Unreleased]
+
+
+
+\### Added
+
+\- Р вЂР В°Р В·Р С•Р Р†Р В°РЎРЏ РЎРѓРЎвЂљРЎР‚РЎС“Р С”РЎвЂљРЎС“РЎР‚Р В° РЎР‚Р ВµР С—Р С•Р В·Р С‘РЎвЂљР С•РЎР‚Р С‘РЎРЏ (docs, lang, patches, src, .github).
+
+\- `docs/ROADMAP.md` РІР‚вЂќ Р Т‘Р С•РЎР‚Р С•Р В¶Р Р…Р В°РЎРЏ Р С”Р В°РЎР‚РЎвЂљР В° MVP (Р С—Р В°РЎвЂљРЎвЂЎР С‘ 0.1.0РІР‚вЂњ0.4.4).
+
+
+
+\## \[0.1.0] РІР‚вЂќ Р С—Р В»Р В°Р Р…Р С‘РЎР‚РЎС“Р ВµРЎвЂљРЎРѓРЎРЏ
+
+
+
+\### Added
+
+\- Р ВР Р…Р С‘РЎвЂ Р С‘Р В°Р В»Р С‘Р В·Р В°РЎвЂ Р С‘РЎРЏ РЎР‚Р ВµР С—Р С•Р В·Р С‘РЎвЂљР С•РЎР‚Р С‘РЎРЏ, РЎРѓР С”Р ВµР В»Р ВµРЎвЂљ Avalonia-Р С—РЎР‚Р С‘Р В»Р С•Р В¶Р ВµР Р…Р С‘РЎРЏ, РЎвЂљР ВµР СРЎвЂ№, Р В»Р С•Р С”Р В°Р В»Р С‘Р В·Р В°РЎвЂ Р С‘РЎРЏ.
+
+\- SQLite-РЎРѓРЎвЂ¦Р ВµР СР В° Р С‘ РЎР‚Р ВµР С—Р С•Р В·Р С‘РЎвЂљР С•РЎР‚Р С‘Р С‘.
+
+\- Portable-РЎР‚Р ВµР В¶Р С‘Р С Р С‘ Р С”Р В°РЎР‚Р С”Р В°РЎРѓ РЎРЊР С”РЎР‚Р В°Р Р…Р В° Р’В«Р СњР В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р С‘Р’В».
+
+
+## 0.5.0a1
+- UI: Added design tokens for Soft Glass theme (backgrounds, shadows, corner radii).
+<!-- patch 0.5.0a1 applied -->
+## 0.5.0a2
+- UI: Applied Soft Glass tokens (shadows, radii, background) to ModelCardTile.
+<!-- patch 0.5.0a2 applied -->
+## 0.5.0a3
+- UI: Applied Soft Glass tokens to sidebars and toolbars. Added App background.
+<!-- patch 0.5.0a3 applied -->
+## 0.5.0a4
+- UI: Added global styles for Buttons, TextBoxes, ComboBoxes, and ListBoxItems.
+<!-- patch 0.5.0a4 applied -->
+## 0.5.0a6
+- UI: Fixed theme dictionary crashes by sanitizing and properly placing theme-aware design tokens.
+<!-- patch 0.5.0a6 applied -->
+## 0.5.0a7
+- UI: Fixed unreadable button text in Dark theme by adding theme-aware hover and pressed states.
+<!-- patch 0.5.0a7 applied -->
+## 0.5.0a8
+- UI: Added gradient background for Light/Dark themes.
+- UI: Fixed Button text readability in Dark theme and for checked states.
+<!-- patch 0.5.0a8 applied -->
+## 0.5.0a11
+- UI: Safely applied warm sunlight gradient and tinted shadows using line-by-line replacement.
+<!-- patch 0.5.0a11 applied -->
+## 0.5.0a12
+- UI: Reversed gradient direction to top-right to bottom-left.
+- UI: Deepened lavender color in Light theme and adjusted Dark theme to graphite-purple.
+<!-- patch 0.5.0a12 applied -->
+## 0.5.0a13
+- UI: Fixed background overrides by setting inner containers to Transparent.
+- UI: Enhanced gradient depth and contrast for both Light and Dark themes.
+<!-- patch 0.5.0a13 applied -->
+## 0.5.0a14
+- UI: Fixed ScrollViewer blocking the window background gradient.
+- UI: Deepened lavender (Light) and graphite (Dark) gradient colors.
+<!-- patch 0.5.0a14 applied -->
+## 0.5.0a15
+- UI: Moved shadows into ThemeDictionaries for theme-specific depth.
+- UI: Reverted Light theme gradient to soft lavender.
+- UI: Lightened dark theme card background and added deep black shadows.
+<!-- patch 0.5.0a15 applied -->
+## 0.5.0a16
+- UI: Ensured elements with BoxShadow have CornerRadius and ClipToBounds to prevent rectangular "tile" shadows.
+<!-- patch 0.5.0a16 applied -->
+## 0.5.0a17
+- UI: Removed ClipToBounds from shadowed elements to restore visibility.
+- UI: Increased shadow blur radius for softer, more natural depth.
+<!-- patch 0.5.0a17 applied -->
+## 0.5.0a18
+- UI: Added Margin to ModelCardTile and disabled ClipToBounds on ItemsControl/WrapPanel so shadows are no longer cut off.
+<!-- patch 0.5.0a18 applied -->
+## 0.5.1a1
+- Render: Added spatial deduplication (MeshNormalSmoother) for high-poly models (>500K tris) to fix layer-line artifacts on 3D-scanned STL files.
+- Tests: Added unit tests for MeshNormalSmoother.
+<!-- patch 0.5.1a1 applied -->
+## 0.5.1a2
+- Docs: Updated HANDOFF.md with Soft Glass UI and Spatial Deduplication details.
+<!-- patch 0.5.1a2 applied -->
+## 0.5.1a3
+- App: Added single-instance lock (Mutex) to prevent SQLite database race conditions.
+- App: Added native MessageBox to warn user if another instance is already running.
+<!-- patch 0.5.1a3 applied -->
+## 0.5.1a4
+- App: Replaced WrapPanel with virtualized ItemsRepeater (UniformGridLayout).
+- App: Added Avalonia.Controls.ItemsRepeater package.
+- Perf: Library grid now only renders visible cards, dramatically reducing memory and startup time for 1000+ models.
+<!-- patch 0.5.1a4 applied -->
+## 0.5.1a5
+- App: Fixed ItemsRepeater package version to 11.1.5 and corrected XAML namespace.
+- Perf: Library grid now uses virtualized ItemsRepeater with UniformGridLayout.
+<!-- patch 0.5.1a5 applied -->
+## 0.5.1a6
+- UI: Replaced flat ListBox with TreeView for tag hierarchy.
+- UI: Added TagNodeViewModel and recursive tree building in LibraryViewModel.
+- Note: Filtering by parent tag passes comma-separated IDs to SearchAsync. ModelRepository may need updating to handle this.
+<!-- patch 0.5.1a6 applied -->
+## 0.5.1a7
+- UI: Fixed ItemsRepeater bug by replacing the Cards collection instead of Clear/Add.
+- UI: Added Equals/GetHashCode to TagNodeViewModel to keep TreeView selection stable.
+<!-- patch 0.5.1a7 applied -->
+## 0.5.1a8
+- Data: Updated ModelRepository.SearchAsync to support comma-separated tag IDs (IN clause).
+- UI: Changed Cards collection to IReadOnlyList to fix ItemsRepeater rendering on replacement.
+- UI: Set TreeView.SelectedItem to TwoWay binding.
+<!-- patch 0.5.1a8 applied -->
+## 0.5.1a9
+- Fix: Resolved compilation error (CS7036) caused by Cards.Remove on IReadOnlyList.
+<!-- patch 0.5.1a9 applied -->
+## 0.5.1a10
+- Fix: Reset tag filter to "All Models" when navigating back to the library to prevent stuck filtering.
+<!-- patch 0.5.1a10 applied -->
+## 0.5.1a11
+- UI: Reset tag selection to "All models" when LibraryView is re-attached (fixes stuck tag filter after returning from a card).
+<!-- patch 0.5.1a11 applied -->
+## 0.5.1a12
+- UI: Reset tag filter to "All models" explicitly when returning from a card page.
+<!-- patch 0.5.1a12 applied -->
+## 0.5.1a13
+- UI: Added ResetFilter to LibraryViewModel to forcibly clear tag and search filters.
+- UI: Ensured both "Back" button and top menu "Library" button trigger a full filter reset.
+<!-- patch 0.5.1a13 applied -->
+## 0.5.1a14
+- Perf: Reverted ItemsRepeater to ItemsControl + WrapPanel due to critical UI update bugs in Avalonia 11.1.5. 
+- Fix: Restored stable ObservableCollection and Clear/Add for Cards to ensure filtering and navigation work correctly.
+<!-- patch 0.5.1a14 applied -->
+## 0.5.1a15
+- Fix: Resolved compilation errors (CS0200/CS0103) by removing leftover Cards assignments from virtualization revert.
+<!-- patch 0.5.1a15 applied -->
+## 0.5.1a16
+- UI: Added explicit TreeView.SelectionChanged handler to force ViewModel update.
+- UI: Hard-reset _selectedTag and _searchQuery in ResetFilter to bypass binding issues.
+- Debug: Added logging of SearchQuery and FilterTagIds before executing search.
+<!-- patch 0.5.1a16 applied -->
+## 0.5.1a17
+- Fix: Resolved C# compilation errors (CS1056/CS1002) caused by literal backtick-n characters in LibraryViewModel.cs.
+<!-- patch 0.5.1a17 applied -->
+## 0.5.1a18
+- Debug: Added ForceShowAllAsync with verbose logging to diagnose filter sticking.
+- UI: onBack and ShowLibraryCommand now call ForceShowAllAsync directly.
+<!-- patch 0.5.1a18 applied -->
+## 0.5.1a19
+- Fix: Added missing using directive for Log in MainWindowViewModel.
+<!-- patch 0.5.1a19 applied -->
+## 0.5.1a20
+- UI: Replaced Cards collection entirely on reload to force ItemsControl to redraw.
+- UI: Ensured LibraryView uses stable ItemsControl.
+<!-- patch 0.5.1a20 applied -->
+## 0.5.1a21
+- Fix: Safely replaced Cards collection to force UI redraw. Restored from backup to avoid corrupted code.
+<!-- patch 0.5.1a21 applied -->
+## 0.5.1a22
+- Fix: Prevented premature disposal of LibraryViewModel when navigating to a card. This was causing the library to appear empty or stuck on the previous tag filter.
+<!-- patch 0.5.1a22 applied -->
+## 0.5.1a23
+- Fix: Removed ClipToBounds from ItemsControl/WrapPanel to restore layout inside ScrollViewer.
+- Fix: Ensured Cards collection is updated on the UI thread to prevent rendering glitches.
+<!-- patch 0.5.1a23 applied -->
+## 0.5.1a24
+- Fix: Serialized library loading with SemaphoreSlim to prevent concurrent reloads from overwriting Cards.
+- Fix: Disabled horizontal scrolling in LibraryView to allow WrapPanel to measure correctly.
+- Fix: Removed redundant OnTagSelectionChanged handler.
+<!-- patch 0.5.1a24 applied -->
+## 0.5.1a25
+- Fix: Restored broken files from 0.5.1a24 and reapplied ScrollViewer and Semaphore fixes using exact string replacements.
+<!-- patch 0.5.1a25 applied -->
+## 0.5.1a26
+- Fix: Forced entire Cards collection replacement to guarantee UI redraw on initial load.
+- Fix: Added exception logging for preview bitmap loading.
+<!-- patch 0.5.1a26 applied -->
+## 0.5.1a27
+- Fix: Restored Cards to a standard get-only ObservableCollection.
+- Fix: Removed complex Dispatcher.InvokeAsync and collection replacement logic from ReloadModelsCoreAsync. Cards are now populated directly, ensuring UI reacts instantly.
+<!-- patch 0.5.1a27 applied -->
+## 0.5.1a28
+- UI: Reduced card margins (8,8,8,28 -> 6,6,6,20) and shadow blur to increase grid density while keeping soft shadows visible.
+<!-- patch 0.5.1a28 applied -->
+## 0.5.1a29
+- UI: Replaced Unicode status icons with native vector StreamGeometry (Clock, 3D Printer, Brush).
+<!-- patch 0.5.1a29 applied -->
+## 0.5.1a30
+- Fix: Properly injected StreamGeometry icons into the root ResourceDictionary to fix AVLN3000.
+- Clean: Removed unused _disposed field from LibraryViewModel to clear CS0169 warning.
+<!-- patch 0.5.1a30 applied -->

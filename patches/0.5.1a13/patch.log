@@ -1,0 +1,9 @@
+﻿[2026-11-13 15:09:37] Starting patch 0.5.1a13 - Force filter reset on library navigation
+[2026-11-13 15:09:37] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a13_20261113_150937\LibraryViewModel.cs
+[2026-11-13 15:09:37] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\MainWindowViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a13_20261113_150937\MainWindowViewModel.cs
+[2026-11-13 15:09:37] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a13_20261113_150937\CHANGELOG.md
+[2026-11-13 15:09:37] Added ResetFilter to LibraryViewModel.
+[2026-11-13 15:09:37] Updated ShowLibraryCommand.
+[2026-11-13 15:09:37] Updated onBack logic.
+[2026-11-13 15:09:37] CHANGELOG.md updated.
+[2026-11-13 15:09:37] Patch 0.5.1a13 completed successfully.

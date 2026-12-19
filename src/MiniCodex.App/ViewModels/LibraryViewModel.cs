@@ -1,11 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Input;
 using MiniCodex.Core.Logging;
 using Avalonia.Threading;
+using Avalonia.Media.Imaging;
 using Avalonia.Media;
 using MiniCodex.Core.Models;
 using MiniCodex.Core.Repositories;
@@ -52,12 +54,125 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
 
     private readonly Dictionary<string, int> _tagDirectUsage = new(StringComparer.OrdinalIgnoreCase);
 
-    private readonly SemaphoreSlim _previewSemaphore = new SemaphoreSlim(1, 1);
+    static LibraryViewModel()
+    {
+        Log.Info($"Preview concurrency = {ComputePreviewConcurrency()} (cores={Environment.ProcessorCount})");
+    }
+
+    private static int ComputePreviewConcurrency()
+    {
+        // Reserve 1 core for UI thread; cap at 8 to bound peak memory (~2GB per Hy3D decode).
+        return Math.Max(1, Math.Min(Environment.ProcessorCount - 1, 8));
+    }
+    private readonly SemaphoreSlim _previewSemaphore = new SemaphoreSlim(ComputePreviewConcurrency(), ComputePreviewConcurrency());
     private readonly SemaphoreSlim _loadSemaphore = new SemaphoreSlim(1, 1);
     private CancellationTokenSource _lifetimeCts = new CancellationTokenSource();
+    private int _reloadGeneration = 0;
+
+    // --- PERF baseline (0.8.1a) instrumentation ---
     
 
         public ObservableCollection<ModelCardViewModel> Cards { get; } = new();
+
+    private bool _isLightboxOpen;
+    public bool IsLightboxOpen { get => _isLightboxOpen; private set { _isLightboxOpen = value; Raise(); (_closeLightboxCommand as RelayCommand)?.RaiseCanExecuteChanged(); } }
+
+    public ObservableCollection<LightboxGroup> LightboxGroups { get; } = new();
+
+    private int _lightboxGroupIndex;
+    public int LightboxGroupIndex { get => _lightboxGroupIndex; private set { _lightboxGroupIndex = value; Raise(); Raise(nameof(CurrentLightboxGroup)); } }
+
+    public LightboxGroup? CurrentLightboxGroup => LightboxGroups.Count > 0 && _lightboxGroupIndex >= 0 && _lightboxGroupIndex < LightboxGroups.Count ? LightboxGroups[_lightboxGroupIndex] : null;
+
+    public Bitmap? LightboxImage => CurrentLightboxGroup?.CurrentItem?.Bitmap;
+    public string LightboxFileNameText => CurrentLightboxGroup?.CurrentItem?.FileName ?? string.Empty;
+    public string LightboxFileSizeText => CurrentLightboxGroup?.CurrentItem?.SizeText ?? string.Empty;
+    public string LightboxCounterText => CurrentLightboxGroup != null && CurrentLightboxGroup.Items.Count > 0 ? string.Format("{0} / {1}", CurrentLightboxGroup.CurrentIndex + 1, CurrentLightboxGroup.Items.Count) : string.Empty;
+    public string LightboxGroupText => CurrentLightboxGroup?.DisplayName ?? string.Empty;
+    public bool LightboxHasMultipleGroups => LightboxGroups.Count > 1;
+    public bool LightboxHasMultipleItems => (CurrentLightboxGroup?.Items.Count ?? 0) > 1;
+
+    private const double LightboxMinZoom = 0.5;
+    private const double LightboxMaxZoom = 5.0;
+    private const double LightboxZoomStep = 0.1;
+
+    private double _zoomLevel = 1.0;
+    public double ZoomLevel
+    {
+        get => _zoomLevel;
+        set
+        {
+            double clamped = System.Math.Round(value, 2);
+            if (clamped < LightboxMinZoom) clamped = LightboxMinZoom;
+            if (clamped > LightboxMaxZoom) clamped = LightboxMaxZoom;
+            if (System.Math.Abs(_zoomLevel - clamped) > 0.0001) { _zoomLevel = clamped; Raise(); }
+        }
+    }
+
+    public void ZoomIn() => ZoomLevel = _zoomLevel + LightboxZoomStep;
+    public void ZoomOut() => ZoomLevel = _zoomLevel - LightboxZoomStep;
+    public void ResetZoom() => ZoomLevel = 1.0;
+
+    private double _lightboxControlsOpacity = 0;
+    public double LightboxControlsOpacity
+    {
+        get => _lightboxControlsOpacity;
+        private set { if (Math.Abs(_lightboxControlsOpacity - value) > 0.005) { _lightboxControlsOpacity = value; Raise(); } }
+    }
+
+    private bool _lightboxControlsVisible;
+    public bool LightboxControlsVisible
+    {
+        get => _lightboxControlsVisible;
+        private set { if (_lightboxControlsVisible != value) { _lightboxControlsVisible = value; Raise(); } }
+    }
+
+    private Avalonia.Threading.DispatcherTimer? _lightboxHideTimer;
+    private DateTime _lastLightboxMoveUtc = DateTime.MinValue;
+
+    public void ShowLightboxControls()
+    {
+        var now = DateTime.UtcNow;
+        if ((now - _lastLightboxMoveUtc).TotalMilliseconds < 100) return;
+        _lastLightboxMoveUtc = now;
+        LightboxControlsOpacity = 1.0;
+        LightboxControlsVisible = true;
+        RestartLightboxHideTimer();
+    }
+
+    private void RestartLightboxHideTimer()
+    {
+        if (_lightboxHideTimer == null)
+        {
+            _lightboxHideTimer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+            _lightboxHideTimer.Tick += (_, _) =>
+            {
+                _lightboxHideTimer?.Stop();
+                LightboxControlsOpacity = 0.0;
+                LightboxControlsVisible = false;
+            };
+        }
+        _lightboxHideTimer.Stop();
+        _lightboxHideTimer.Start();
+    }
+
+    private void StopLightboxHideTimer()
+    {
+        _lightboxHideTimer?.Stop();
+        _lastLightboxMoveUtc = DateTime.MinValue;
+    }
+
+    private ICommand? _nextImageCommand;
+    public ICommand NextImageCommand => _nextImageCommand ??= new RelayCommand(async () => await NextImageAsync(), () => IsLightboxOpen && LightboxHasMultipleItems);
+    private ICommand? _prevImageCommand;
+    public ICommand PrevImageCommand => _prevImageCommand ??= new RelayCommand(async () => await PrevImageAsync(), () => IsLightboxOpen && LightboxHasMultipleItems);
+    private ICommand? _nextGroupCommand;
+    public ICommand NextGroupCommand => _nextGroupCommand ??= new RelayCommand(async () => await NavigateGroupAsync(1), () => IsLightboxOpen && LightboxHasMultipleGroups);
+    private ICommand? _prevGroupCommand;
+    public ICommand PrevGroupCommand => _prevGroupCommand ??= new RelayCommand(async () => await NavigateGroupAsync(-1), () => IsLightboxOpen && LightboxHasMultipleGroups);
+
+    private ICommand? _closeLightboxCommand;
+    public ICommand CloseLightboxCommand => _closeLightboxCommand ??= new RelayCommand(CloseLightbox, () => IsLightboxOpen);
     public ObservableCollection<TagNodeViewModel> Tags { get; } = new();
     public ObservableCollection<CollectionRow> Collections { get; } = new();
     public ObservableCollection<ModelCardViewModel> SelectedCards { get; } = new();
@@ -135,15 +250,22 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
     private CancellationTokenSource? _searchCts;
     private async Task DebouncedSearchAsync()
     {
+        var perfSw = Stopwatch.StartNew();
+        var perfQueryLen = SearchQuery?.Length ?? 0;
         _searchCts?.Cancel();
         _searchCts = new CancellationTokenSource();
         var ct = _searchCts.Token;
+        var perfCancelled = false;
         try
         {
             await Task.Delay(200, ct);
             await ReloadModelsAsync(ct);
         }
-        catch (OperationCanceledException) { }
+        catch (OperationCanceledException) { perfCancelled = true; }
+        finally
+        {
+            Log.Info("[PERF] Search total=" + perfSw.ElapsedMilliseconds + "ms query_len=" + perfQueryLen + " cancelled=" + perfCancelled + " cards=" + Cards.Count);
+        }
     }
 
         private string? FilterTagIds => string.IsNullOrEmpty(SelectedTag?.Id) ? null : GetDescendantIds(SelectedTag);
@@ -640,7 +762,9 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
 
     public async Task LoadAsync(CancellationToken ct = default)
     {
-        Log.Info("[LibraryViewModel] LoadAsync begin");
+        var perfSw = Stopwatch.StartNew();
+        var memBefore = Log.MemoryMb();
+        Log.Info("[LibraryViewModel] LoadAsync begin mem_before=" + memBefore + "MB");
         if (_models == null || _files == null || _previews == null)
         {
             SetStatus(StatusState.Scanning, 0, App.Loc?.Get("Library.ServicesNotInitialized") ?? "Services not initialized.");
@@ -657,6 +781,8 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
             await ReloadModelsCoreAsync(ct);
         }
         finally { IsBusy = false; }
+        var memAfter = Log.MemoryMb();
+        Log.Info("[PERF] LoadAsync total=" + perfSw.ElapsedMilliseconds + "ms mem_before=" + memBefore + "MB mem_after=" + memAfter + "MB mem_delta=" + (memAfter - memBefore) + "MB cards=" + Cards.Count);
         Log.Info("[LibraryViewModel] LoadAsync done cards=" + Cards.Count);
     }
 
@@ -753,9 +879,11 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
         private async Task ReloadModelsCoreAsync(CancellationToken ct)
     {
         if (_models == null || _files == null || _previews == null) return;
+        var perfSw = Stopwatch.StartNew();
         await _loadSemaphore.WaitAsync(ct);
         try
         {
+            var myGen = Interlocked.Increment(ref _reloadGeneration);
             var models = await _models.SearchAsync(
                 string.IsNullOrWhiteSpace(SearchQuery) ? null : SearchQuery,
                 FilterTagIds, ct);
@@ -767,23 +895,49 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
                 models = models.Where(m => dupSet.Contains(m.Id)).ToList();
             }
 
+            var existingById = new Dictionary<string, ModelCardViewModel>(Cards.Count);
+            foreach (var c in Cards) existingById[c.Model.Id] = c;
             Cards.Clear();
             _lastClickedIndex = -1;
             SelectedCards.Clear();
             Raise(nameof(SelectedCount));
             Raise(nameof(HasSelection));
             Raise(nameof(IsMultiSelection));
-            PreviewsDone = 0;
-            PreviewsTotal = models.Count;
-            Log.Info("[LibraryViewModel] ReloadModels cards=" + models.Count);
 
             var lifetimeToken = _lifetimeCts.Token;
+            int keptCount = 0;
+            var cardsToLoad = new List<ModelCardViewModel>();
+
             foreach (var m in models)
             {
-                var card = new ModelCardViewModel(m, OnOpenRequested, OnAddTagForModel, OnRemoveFromLibrary,
-                    _integration, _hasSlicer, _hasEditor, OnCardClickedInternal);
-                Cards.Add(card);
+                if (existingById.TryGetValue(m.Id, out var existing))
+                {
+                    existing.RefreshFromModel(m);
+                    Cards.Add(existing);
+                    if (existing.HasRotation)
+                    {
+                        keptCount++;
+                    }
+                    else
+                    {
+                        cardsToLoad.Add(existing);
+                    }
+                }
+                else
+                {
+                    var card = new ModelCardViewModel(m, OnOpenRequested, OnAddTagForModel, OnRemoveFromLibrary,
+                        _integration, _hasSlicer, _hasEditor, OnCardClickedInternal, AppServices.BitmapCache, AppServices.Assets, OpenAssetLightbox);
+                    Cards.Add(card);
+                    cardsToLoad.Add(card);
+                }
+            }
 
+            PreviewsDone = keptCount;
+            PreviewsTotal = models.Count;
+            Log.Info("[LibraryViewModel] ReloadModels cards=" + models.Count + " kept=" + keptCount + " load=" + cardsToLoad.Count);
+
+            foreach (var card in cardsToLoad)
+            {
                 _ = Task.Run(async () =>
                 {
                     if (lifetimeToken.IsCancellationRequested) return;
@@ -800,8 +954,13 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
                         _previewSemaphore.Release();
                         Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                         {
+                            if (myGen != _reloadGeneration) return;
                             PreviewsDone++;
                             UpdatePreviewsStatus();
+                            if (PreviewsDone == PreviewsTotal && PreviewsTotal > 0)
+                            {
+                                Log.Info("[PERF] PreviewStorm all_done count=" + PreviewsTotal + " kept=" + keptCount + " since_reload=" + perfSw.ElapsedMilliseconds + "ms");
+                            }
                         });
                     }
                 }, lifetimeToken);
@@ -809,6 +968,11 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
 
             UpdatePreviewsStatus();
             Raise(nameof(IsEmpty));
+            if (PreviewsDone == PreviewsTotal && PreviewsTotal > 0)
+            {
+                Log.Info("[PERF] PreviewStorm all_done count=" + PreviewsTotal + " kept=" + keptCount + " since_reload=" + perfSw.ElapsedMilliseconds + "ms (immediate)");
+            }
+            Log.Info("[PERF] ReloadModelsCore cards_built=" + perfSw.ElapsedMilliseconds + "ms cards=" + models.Count + " kept=" + keptCount);
         }
         catch (Exception ex)
         {
@@ -1049,7 +1213,7 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
         return null;
     }
 
-    public async Task ScanAsync(IEnumerable<string> folders, CancellationToken ct = default)
+    public Task ScanAsync(IEnumerable<string> folders, CancellationToken ct = default)
     {
         var folderList = folders.ToList();
         Log.Info("[LibraryViewModel] ScanAsync begin folders=" + folderList.Count +
@@ -1058,37 +1222,20 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
         if (_scanner == null || _models == null || _files == null || _previews == null)
         {
             SetStatus(StatusState.Scanning, 0, App.Loc?.Get("Library.ServicesNotInitialized") ?? "Services not initialized.");
-            return;
+            return Task.CompletedTask;
         }
-        if (folderList.Count == 0) return;
+        if (folderList.Count == 0) return Task.CompletedTask;
 
-        // First-scan warning (once, persisted in Setting)
-        if (AppServices.Settings != null)
-        {
-            try
-            {
-                var warningShown = await AppServices.Settings.GetAsync("Scan.WarningShown", ct);
-                if (warningShown != "true")
-                {
-                    _pendingScanFolders = folderList;
-                    ShowScanWarning = true;
-                    Log.Info("[LibraryViewModel] First scan -> showing warning dialog");
-                    return;
-                }
-            }
-            catch (Exception ex) { Log.Exception("[LibraryViewModel] read Scan.WarningShown failed", ex); }
-        }
-
-        await DoScanAsync(folderList, ct);
+        // Always show warning dialog before starting a scan
+        _pendingScanFolders = folderList;
+        ShowScanWarning = true;
+        Log.Info("[LibraryViewModel] Showing scan warning dialog");
+        return Task.CompletedTask;
     }
 
     private async Task ConfirmScanAsync()
     {
         ShowScanWarning = false;
-        if (AppServices.Settings != null)
-        {
-            try { await AppServices.Settings.SetAsync("Scan.WarningShown", "true"); } catch { }
-        }
         var folders = _pendingScanFolders;
         _pendingScanFolders = new List<string>();
         if (folders.Count > 0)
@@ -1107,6 +1254,9 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
 
     private async Task DoScanAsync(List<string> folderList, CancellationToken ct)
     {
+        var perfSw = Stopwatch.StartNew();
+        long perfScannerMs = 0;
+        var memBefore = Log.MemoryMb();
         IsBusy = true;
         SetStatus(StatusState.Scanning, 0, App.Loc?.Get("Library.Scanning") ?? "Scanning...");
         try
@@ -1116,7 +1266,8 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
                 var fmt = App.Loc?.Get("Library.ScanningProgress") ?? "Scanning: {0}/{1} (+{2}, ~{3}, ={4})";
                 SetStatus(StatusState.Scanning, 0, string.Format(fmt, p.ProcessedFiles, p.TotalFiles, p.Added, p.Updated, p.Skipped));
             });
-            await _scanner!.ScanAsync(folderList, progress, ct);
+            await Task.Run(async () => await _scanner!.ScanAsync(folderList, progress, ct), ct);
+            perfScannerMs = perfSw.ElapsedMilliseconds;
         }
         catch (Exception ex) { Log.Exception("[LibraryViewModel] DoScanAsync exception", ex); }
         finally
@@ -1124,10 +1275,146 @@ public class LibraryViewModel : INotifyPropertyChanged, IAsyncDisposable
             try { await LoadTagsAsync(ct); } catch { }
             try { await ReloadModelsCoreAsync(ct); } catch { }
             IsBusy = false;
+            var memAfter = Log.MemoryMb();
+            Log.Info("[PERF] Scan total=" + perfSw.ElapsedMilliseconds + "ms scanner=" + perfScannerMs + "ms reload=" + (perfSw.ElapsedMilliseconds - perfScannerMs) + "ms mem_delta=" + (memAfter - memBefore) + "MB cards=" + Cards.Count);
         }
     }
 
     private void OnOpenRequested(Model m) => OpenCardRequested?.Invoke(this, m);
+
+    private async void OpenAssetLightbox(Asset asset)
+    {
+        if (asset == null || !System.IO.File.Exists(asset.AbsolutePath)) return;
+        try
+        {
+            foreach (var c in Cards) c.IsHovered = false;
+            DisposeLightboxGroups();
+            LightboxGroups.Clear();
+            System.Collections.Generic.IReadOnlyList<Asset> all = System.Array.Empty<Asset>();
+            if (AppServices.Assets != null) all = await AppServices.Assets.GetByModelAsync(asset.ModelId);
+            var refs = new System.Collections.Generic.List<Asset>();
+            var photos = new System.Collections.Generic.List<Asset>();
+            foreach (var a in all)
+            {
+                var p = a.AbsolutePath;
+                if (!(p.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ||
+                      p.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase) ||
+                      p.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase) ||
+                      p.EndsWith(".webp", StringComparison.OrdinalIgnoreCase) ||
+                      p.EndsWith(".gif", StringComparison.OrdinalIgnoreCase))) continue;
+                var t = (a.AssetType ?? string.Empty).ToLowerInvariant();
+                if (t == "photo") photos.Add(a);
+                else if (t == "reference" || t.Length == 0) refs.Add(a);
+            }
+            if (refs.Count > 0) LightboxGroups.Add(new LightboxGroup("reference", App.Loc?.Get("Card.AssetType.Reference") ?? "Reference", refs));
+            if (photos.Count > 0) LightboxGroups.Add(new LightboxGroup("photo", App.Loc?.Get("Card.AssetType.Photo") ?? "Photo", photos));
+            int gi = 0, ii = 0; bool found = false;
+            for (int g = 0; g < LightboxGroups.Count && !found; g++)
+            {
+                for (int i = 0; i < LightboxGroups[g].Items.Count; i++)
+                {
+                    if (LightboxGroups[g].Items[i].Asset.Id == asset.Id) { gi = g; ii = i; found = true; break; }
+                }
+            }
+            _lightboxGroupIndex = gi;
+            if (LightboxGroups.Count > 0 && LightboxGroups[gi].Items.Count > 0) LightboxGroups[gi].CurrentIndex = ii;
+            Raise(nameof(LightboxGroupIndex));
+            Raise(nameof(CurrentLightboxGroup));
+            IsLightboxOpen = true;
+            await LoadCurrentLightboxBitmapAsync();
+            RaiseLightboxTextProps();
+            LightboxControlsOpacity = 0.0;
+            LightboxControlsVisible = false;
+            StopLightboxHideTimer();
+            ZoomLevel = 1.0;
+        }
+        catch (Exception ex)
+        {
+            Log.Exception("[LibraryViewModel] OpenAssetLightbox failed", ex);
+            IsLightboxOpen = false;
+        }
+    }
+
+    private void CloseLightbox()
+    {
+        StopLightboxHideTimer();
+        LightboxControlsOpacity = 0.0;
+        LightboxControlsVisible = false;
+        ZoomLevel = 1.0;
+        DisposeLightboxGroups();
+        LightboxGroups.Clear();
+        _lightboxGroupIndex = 0;
+        Raise(nameof(LightboxGroupIndex));
+        Raise(nameof(CurrentLightboxGroup));
+        IsLightboxOpen = false;
+        RaiseLightboxTextProps();
+    }
+
+    private void DisposeLightboxGroups()
+    {
+        foreach (var g in LightboxGroups)
+            foreach (var it in g.Items)
+                it.Dispose();
+    }
+
+    private async Task LoadCurrentLightboxBitmapAsync()
+    {
+        var item = CurrentLightboxGroup?.CurrentItem;
+        if (item == null) return;
+        await item.EnsureBitmapAsync();
+        Raise(nameof(LightboxImage));
+    }
+
+    private async Task NextImageAsync()
+    {
+        var g = CurrentLightboxGroup;
+        if (g == null || g.Items.Count <= 1) return;
+        ZoomLevel = 1.0;
+        g.CurrentIndex = (g.CurrentIndex + 1) % g.Items.Count;
+        await LoadCurrentLightboxBitmapAsync();
+        RaiseLightboxTextProps();
+    }
+
+    private async Task PrevImageAsync()
+    {
+        var g = CurrentLightboxGroup;
+        if (g == null || g.Items.Count <= 1) return;
+        ZoomLevel = 1.0;
+        g.CurrentIndex = (g.CurrentIndex - 1 + g.Items.Count) % g.Items.Count;
+        await LoadCurrentLightboxBitmapAsync();
+        RaiseLightboxTextProps();
+    }
+
+    private async Task NavigateGroupAsync(int delta)
+    {
+        if (LightboxGroups.Count <= 1) return;
+        ZoomLevel = 1.0;
+        int newIdx = (_lightboxGroupIndex + delta + LightboxGroups.Count) % LightboxGroups.Count;
+        LightboxGroupIndex = newIdx;
+        if (CurrentLightboxGroup != null) CurrentLightboxGroup.CurrentIndex = 0;
+        await LoadCurrentLightboxBitmapAsync();
+        RaiseLightboxTextProps();
+    }
+
+    private void RaiseLightboxTextProps()
+    {
+        Raise(nameof(LightboxImage));
+        Raise(nameof(LightboxFileNameText));
+        Raise(nameof(LightboxFileSizeText));
+        Raise(nameof(LightboxCounterText));
+        Raise(nameof(LightboxGroupText));
+        Raise(nameof(LightboxHasMultipleGroups));
+        Raise(nameof(LightboxHasMultipleItems));
+        RaiseLightboxCommands();
+    }
+
+    private void RaiseLightboxCommands()
+    {
+        (_nextImageCommand as RelayCommand)?.RaiseCanExecuteChanged();
+        (_prevImageCommand as RelayCommand)?.RaiseCanExecuteChanged();
+        (_nextGroupCommand as RelayCommand)?.RaiseCanExecuteChanged();
+        (_prevGroupCommand as RelayCommand)?.RaiseCanExecuteChanged();
+    }
     private void OnAddTagForModel(Model m) => OpenCardWithTabRequested?.Invoke(this, (m, 2));
 
     private async void OnRemoveFromLibrary(Model m)

@@ -37,6 +37,9 @@
     <!-- patch 0.5.0a7 applied -->
     <!-- patch 0.5.0a6 applied -->
         <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="/Theme.axaml" />
+            </ResourceDictionary.MergedDictionaries>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
             <BoxShadows x:Key="CardShadow">0 8 20 0 #2E000000</BoxShadows>

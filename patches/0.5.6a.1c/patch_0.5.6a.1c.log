@@ -1,0 +1,26 @@
+﻿[18:57:47] === MiniCodex patch 0.5.6a.1c ===
+[18:57:47] Log: D:\AI\MiniCodex\patches\0.5.6a.1c\patch_0.5.6a.1c.log
+[18:57:47] STEP 0: Diagnose current state
+[18:57:47]   prev 0.5.6a.1b log: NOT FOUND (0.5.6a.1b did not run)
+[18:57:47]   current AssetService.cs: 5194 chars, has-dedup=False, has-backslash-quote=False
+[18:57:47]   partial 0.5.6a.1 markers verified OK
+[18:57:47] STEP 1: Backup current
+[18:57:47]   backup: src\MiniCodex.Core\Services\AssetService.cs
+[18:57:47]   backup: lang\ru.json
+[18:57:47]   backup: CHANGELOG.md
+[18:57:47]   backup: docs\HANDOFF.md
+[18:57:47] STEP 2: Rebuild AssetService.cs
+[18:57:47]   using added
+[18:57:47]   dedup block applied
+[18:57:47]   AssetService.cs written (5470 chars)
+[18:57:47]   post-write verify OK
+[18:57:47] STEP 3: Patch ru.json
+[18:57:47]   anchors: AssetType@9346 Status@9729 close@9708
+[18:57:47]   block decoded (1494 chars)
+[18:57:47]   ru.json written and parses OK
+[18:57:47] STEP 4: CHANGELOG.md
+[18:57:47]   CHANGELOG.md appended (missing markers only)
+[18:57:47] STEP 5: HANDOFF.md
+[18:57:47]   HANDOFF.md updated (10.6 / 10.7 / 10.8 / 10.9)
+[18:57:47] === Patch 0.5.6a.1c applied ===
+[18:57:47] Backup: D:\AI\MiniCodex\backups\0.5.6a.1c_20261115_185747

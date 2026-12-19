@@ -1,0 +1,10 @@
+﻿[2026-11-13 11:12:03] Starting patch 0.5.0a5 - Fix Theme-aware design tokens
+[2026-11-13 11:12:03] Backed up D:\AI\MiniCodex\src\MiniCodex.App\App.axaml to D:\AI\MiniCodex\backups\0.5.0a5_20261113_111203\App.axaml
+[2026-11-13 11:12:03] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.0a5_20261113_111203\CHANGELOG.md
+[2026-11-13 11:12:03] Patching App.axaml to use ThemeDictionaries...
+[2026-11-13 11:12:03] Injected Light theme tokens.
+[2026-11-13 11:12:03] Injected Dark theme tokens.
+[2026-11-13 11:12:03] App.axaml updated.
+[2026-11-13 11:12:03] README.md created.
+[2026-11-13 11:12:03] CHANGELOG.md updated.
+[2026-11-13 11:12:03] Patch 0.5.0a5 completed successfully.

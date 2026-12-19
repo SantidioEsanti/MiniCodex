@@ -1,0 +1,40 @@
+﻿[2026-12-12 21:22:49] projectRoot = D:\AI\MiniCodex
+[2026-12-12 21:22:49] xamlPath    = D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml
+[2026-12-12 21:22:49] STEP 1: backup
+[2026-12-12 21:22:49]   backed up 1 file
+[2026-12-12 21:22:49]   nl=CRLF
+[2026-12-12 21:22:49] STEP 3: pre-flight checks
+[2026-12-12 21:22:49]   gate1: PrevImage block count = 1 (must be 1)
+[2026-12-12 21:22:49]   gate1 : OK
+[2026-12-12 21:22:49]   gate2: NextImage block count = 1 (must be 1)
+[2026-12-12 21:22:49]   gate2 : OK
+[2026-12-12 21:22:49]   gate3: PrevGroup block count = 1 (must be 1)
+[2026-12-12 21:22:49]   gate3 : OK
+[2026-12-12 21:22:49]   gate4: NextGroup block count = 1 (must be 1)
+[2026-12-12 21:22:49]   gate4 : OK
+[2026-12-12 21:22:49]   gate5: TextBlock chevron-left count = 0 (must be 0)
+[2026-12-12 21:22:49]   gate5 : OK
+[2026-12-12 21:22:49]   gate6: TextBlock arrow-up count = 0 (must be 0)
+[2026-12-12 21:22:49]   gate6 : OK
+[2026-12-12 21:22:49] STEP 4: replace 4 button blocks
+[2026-12-12 21:22:49]   replaced in LibraryView.axaml (1 occurrence(s))
+[2026-12-12 21:22:49]   replaced in LibraryView.axaml (1 occurrence(s))
+[2026-12-12 21:22:49]   replaced in LibraryView.axaml (1 occurrence(s))
+[2026-12-12 21:22:49]   replaced in LibraryView.axaml (1 occurrence(s))
+[2026-12-12 21:22:49] STEP 5: build gatekeeper (App.csproj, Debug)
+[2026-12-12 21:22:52]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-12 21:22:52]     ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+[2026-12-12 21:22:52]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-12 21:22:52]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-12 21:22:52]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-12 21:22:52]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-12 21:22:52]   
+[2026-12-12 21:22:52]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-12 21:22:52]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-12 21:22:52]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-12 21:22:52]   
+[2026-12-12 21:22:52]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:02.67
+[2026-12-12 21:22:52]   build OK (exit 0)
+[2026-12-12 21:22:52] STEP 6: prepend CHANGELOG
+[2026-12-12 21:22:52]   prepended CHANGELOG
+[2026-12-12 21:22:52] === patch 0.8.28c-lightbox-xaml.1 DONE ===

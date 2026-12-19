@@ -1,0 +1,9 @@
+[2026-12-09 13:39:05] projectRoot = D:\AI\MiniCodex
+[2026-12-09 13:39:05] target      = D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml
+[2026-12-09 13:39:05] STEP 1: backup LibraryView.axaml
+[2026-12-09 13:39:05]   backed up
+[2026-12-09 13:39:05] STEP 2: pre-flight checks
+[2026-12-09 13:39:05]   gate1: old X button (&#x2715;) count = 1 (must be 1)
+[2026-12-09 13:39:05]   gate2: </Panel.KeyBindings> count = 1 (must be 1)
+[2026-12-09 13:39:05]   gate3: Escape keybinding count = 5 (must be 0)
+[2026-12-09 13:39:05] ASSERT FAILED: Escape keybinding already present - patch may already be applied

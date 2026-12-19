@@ -1,0 +1,24 @@
+﻿[2026-11-10 21:30:13] [INFO] Патч 0.3.1 стартует.
+[2026-11-10 21:30:13] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.3.1_20261110_213013
+[2026-11-10 21:30:13] [INFO] Backup: src\MiniCodex.App\AppServices.cs -> D:\AI\MiniCodex\backups\0.3.1_20261110_213013\src\MiniCodex.App\AppServices.cs
+[2026-11-10 21:30:13] [INFO] Backup: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs -> D:\AI\MiniCodex\backups\0.3.1_20261110_213013\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-10 21:30:13] [INFO] Backup: src\MiniCodex.App\Views\ModelCardView.axaml -> D:\AI\MiniCodex\backups\0.3.1_20261110_213013\src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-10 21:30:13] [INFO] Backup: src\MiniCodex.App\Views\ModelCardView.axaml.cs -> D:\AI\MiniCodex\backups\0.3.1_20261110_213013\src\MiniCodex.App\Views\ModelCardView.axaml.cs
+[2026-11-10 21:30:13] [INFO] Backup: lang\en.json -> D:\AI\MiniCodex\backups\0.3.1_20261110_213013\lang\en.json
+[2026-11-10 21:30:13] [INFO] Backup: lang\ru.json -> D:\AI\MiniCodex\backups\0.3.1_20261110_213013\lang\ru.json
+[2026-11-10 21:30:13] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.3.1_20261110_213013\CHANGELOG.md
+[2026-11-10 21:30:13] [INFO] created: src\MiniCodex.Core\Services\AssetService.cs
+[2026-11-10 21:30:13] [INFO] created: src\MiniCodex.Tests\Services\AssetServiceTests.cs
+[2026-11-10 21:30:13] [INFO] updated: src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-10 21:30:13] [INFO] created: src\MiniCodex.Render\Rendering\SkiaThumbnailGenerator.cs
+[2026-11-10 21:30:13] [INFO] created: patches\0.3.1\README.md
+[2026-11-10 21:30:13] [INFO] created: src\MiniCodex.Core\Services\IAssetService.cs
+[2026-11-10 21:30:13] [INFO] updated: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-10 21:30:13] [INFO] created: src\MiniCodex.App\ViewModels\AssetRowViewModel.cs
+[2026-11-10 21:30:13] [INFO] updated: src\MiniCodex.App\AppServices.cs
+[2026-11-10 21:30:13] [INFO] updated: src\MiniCodex.App\Views\ModelCardView.axaml.cs
+[2026-11-10 21:30:13] [INFO] created: src\MiniCodex.Core\Services\IAssetThumbnailGenerator.cs
+[2026-11-10 21:30:13] [INFO] updated: lang\en.json (Card.Assoc.*)
+[2026-11-10 21:30:13] [INFO] updated: lang\ru.json (Card.Assoc.*)
+[2026-11-10 21:30:13] [INFO] CHANGELOG.md: добавлена запись 0.3.1.
+[2026-11-10 21:30:13] [INFO] Патч 0.3.1 успешно завершён.

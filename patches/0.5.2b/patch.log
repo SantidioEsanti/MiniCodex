@@ -1,0 +1,39 @@
+﻿[2026-11-13 18:20:07] Patch 0.5.2b started
+[2026-11-13 18:20:07] Backup dir: D:\AI\MiniCodex\backups\0.5.2b_20261113_182007
+[2026-11-13 18:20:07] Backed up: src\MiniCodex.App\ViewModels\TagNodeViewModel.cs
+[2026-11-13 18:20:07] Backed up: src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-11-13 18:20:07] Backed up: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-13 18:20:07] Backed up: CHANGELOG.md
+[2026-11-13 18:20:07] Created: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\CollectionRow.cs
+[2026-11-13 18:20:07] Rewritten: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\TagNodeViewModel.cs
+[2026-11-13 18:20:47] Patch 0.5.2b started
+[2026-11-13 18:20:47] Backup dir: D:\AI\MiniCodex\backups\0.5.2b_20261113_182047
+[2026-11-13 18:20:47] Backed up: src\MiniCodex.App\ViewModels\TagNodeViewModel.cs
+[2026-11-13 18:20:47] Backed up: src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-11-13 18:20:47] Backed up: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-13 18:20:47] Backed up: CHANGELOG.md
+[2026-11-13 18:20:47] Already exists, skip: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\CollectionRow.cs
+[2026-11-13 18:20:47] Rewritten: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\TagNodeViewModel.cs
+[2026-11-13 18:20:47]   replaced: add fields
+[2026-11-13 18:20:47]   replaced: add Collections collection
+[2026-11-13 18:20:47]   replaced: add SelectedCollection property
+[2026-11-13 18:20:47]   replaced: add command declarations
+[2026-11-13 18:20:47]   replaced: ctor signature
+[2026-11-13 18:20:47]   replaced: ctor assignment
+[2026-11-13 18:20:47]   replaced: ctor command init
+[2026-11-13 18:20:47]   replaced: LoadAsync calls LoadCollectionsAsync
+[2026-11-13 18:20:47]   replaced: LoadTagsAsync propagates Color + callback
+[2026-11-13 18:20:47]   replaced: RefreshLocalized new raises
+[2026-11-13 18:20:47]   replaced: insert new methods before ScanAsync
+[2026-11-13 18:20:47] Updated: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-11-13 18:20:47]   replaced: LibraryViewModel ctor 7th arg
+[2026-11-13 18:20:47] Updated: D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-13 18:20:47] CHANGELOG.md updated.
+[2026-11-13 18:20:47] Patch 0.5.2b done.
+[2026-11-13 18:20:47] Backup at: D:\AI\MiniCodex\backups\0.5.2b_20261113_182047
+[2026-11-13 18:20:47] Next:
+[2026-11-13 18:20:47]   1) dotnet build D:\AI\MiniCodex\src\MiniCodex.sln -c Debug
+[2026-11-13 18:20:47]   2) dotnet test  D:\AI\MiniCodex\src\MiniCodex.sln -c Debug
+[2026-11-13 18:20:47]   Expect: 0 errors, 0 warnings, 55 tests.
+[2026-11-13 18:20:47] Rollback (if needed):
+[2026-11-13 18:20:47]   Copy-Item -Path 'D:\AI\MiniCodex\backups\0.5.2b_20261113_182047\*' -Destination 'D:\AI\MiniCodex\' -Recurse -Force

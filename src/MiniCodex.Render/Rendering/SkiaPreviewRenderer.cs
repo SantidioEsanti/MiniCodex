@@ -37,14 +37,16 @@ public class SkiaPreviewRenderer : IPreviewRenderer
         var maxDim = MathF.Max(size.X, MathF.Max(size.Y, size.Z));
         var safeMaxDim = maxDim > 1e-6f ? maxDim : 1.0f;
         var fit = (MathF.Min(renderW, renderH) * 0.8f) / safeMaxDim;
-        var scale = fit * zoom;
+        // Layer D: shrink to 82% and lift to 43% from top, leaving ~24% of frame for reflection below.
+        var scale = fit * zoom * 0.90f;
+        var modelCenterY = renderH * 0.42f;
 
         var screen = new Vector2[verts.Length];
         var depth = new float[verts.Length];
         for (int i = 0; i < verts.Length; i++)
         {
             var p = verts[i] - center;
-            screen[i] = new Vector2(renderW * 0.5f + p.X * scale, renderH * 0.5f - p.Y * scale);
+            screen[i] = new Vector2(renderW * 0.5f + p.X * scale, modelCenterY - p.Y * scale);
             depth[i] = p.Z;
         }
 
@@ -109,6 +111,41 @@ public class SkiaPreviewRenderer : IPreviewRenderer
                 l0, l1, l2, modelR, modelG, modelB);
         }
 
+        // Reflection (Layer D): mirror pixels below model base, with linear alpha fade.
+        {
+            float modelBottomScreenY = modelCenterY - (min.Y - center.Y) * scale;
+            int floorY = (int)MathF.Floor(modelBottomScreenY) + 1;
+            if (floorY < renderH - 1)
+            {
+                int reflectionSpan = renderH - floorY - 1;
+                for (int y = floorY + 1; y < renderH; y++)
+                {
+                    int srcY = floorY - (y - floorY);
+                    if (srcY < 0) break;
+                    float t = (float)(y - floorY) / reflectionSpan;
+                    float aScale = (1f - t) * 0.35f;
+                    if (aScale <= 0.01f) break;
+                    int srcRowBase = srcY * renderW;
+                    int dstRowBase = y * renderW;
+                    for (int x = 0; x < renderW; x++)
+                    {
+                        uint src = pixels[srcRowBase + x];
+                        uint srcA = (src >> 24) & 0xFF;
+                        if (srcA == 0) continue;
+                        uint srcR = src & 0xFF;
+                        uint srcG = (src >> 8) & 0xFF;
+                        uint srcB = (src >> 16) & 0xFF;
+                        uint newA = (uint)(srcA * aScale);
+                        uint newR = (uint)(srcR * aScale);
+                        uint newG = (uint)(srcG * aScale);
+                        uint newB = (uint)(srcB * aScale);
+                        uint refl = (newA << 24) | (newB << 16) | (newG << 8) | newR;
+                        pixels[dstRowBase + x] = BlendPremulOver(pixels[dstRowBase + x], refl);
+                    }
+                }
+            }
+        }
+
         uint[] finalPixels;
         if (supersample == 1)
         {
@@ -122,7 +159,7 @@ public class SkiaPreviewRenderer : IPreviewRenderer
             {
                 for (int x = 0; x < width; x++)
                 {
-                    int accR = 0, accG = 0, accB = 0;
+                    int accR = 0, accG = 0, accB = 0, accA = 0;
                     for (int dy = 0; dy < supersample; dy++)
                     {
                         int rowBase = (y * supersample + dy) * renderW;
@@ -132,12 +169,14 @@ public class SkiaPreviewRenderer : IPreviewRenderer
                             accR += (int)(p & 0xFF);
                             accG += (int)((p >> 8) & 0xFF);
                             accB += (int)((p >> 16) & 0xFF);
+                            accA += (int)((p >> 24) & 0xFF);
                         }
                     }
                     byte rr = (byte)(accR / n);
                     byte gg = (byte)(accG / n);
                     byte bb = (byte)(accB / n);
-                    finalPixels[y * width + x] = PackPremul(rr, gg, bb);
+                    byte aa = (byte)(accA / n);
+                    finalPixels[y * width + x] = PackPremul(rr, gg, bb, aa);
                 }
             }
         }
@@ -156,6 +195,25 @@ public class SkiaPreviewRenderer : IPreviewRenderer
 
     private static uint PackPremul(byte r, byte g, byte b, byte a = 255)
         => ((uint)a << 24) | ((uint)b << 16) | ((uint)g << 8) | r;
+
+    private static uint BlendPremulOver(uint dst, uint src)
+    {
+        uint srcA = (src >> 24) & 0xFF;
+        if (srcA == 0) return dst;
+        if (srcA == 255) return src;
+        uint dstA = (dst >> 24) & 0xFF;
+        if (dstA == 0) return src;
+        uint invA = 255 - srcA;
+        uint outA = srcA + (dstA * invA) / 255;
+        uint outR = (src & 0xFF) + ((dst & 0xFF) * invA) / 255;
+        uint outG = ((src >> 8) & 0xFF) + (((dst >> 8) & 0xFF) * invA) / 255;
+        uint outB = ((src >> 16) & 0xFF) + (((dst >> 16) & 0xFF) * invA) / 255;
+        if (outA > 255) outA = 255;
+        if (outR > 255) outR = 255;
+        if (outG > 255) outG = 255;
+        if (outB > 255) outB = 255;
+        return (outA << 24) | (outB << 16) | (outG << 8) | outR;
+    }
 
     private static Vector3[] Transform(Vector3[] verts, float yawDeg, float pitchDeg)
     {

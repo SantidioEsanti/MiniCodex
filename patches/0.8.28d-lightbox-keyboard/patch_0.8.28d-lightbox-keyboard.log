@@ -1,0 +1,35 @@
+﻿[2026-12-12 21:25:51] projectRoot = D:\AI\MiniCodex
+[2026-12-12 21:25:51] xamlPath    = D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml
+[2026-12-12 21:25:51] STEP 1: backup
+[2026-12-12 21:25:51]   backed up 1 file
+[2026-12-12 21:25:51]   nl=CRLF
+[2026-12-12 21:25:51] STEP 2: pre-flight checks
+[2026-12-12 21:25:51]   gate1: Escape KeyBinding anchor = 1 (must be 1)
+[2026-12-12 21:25:51]   gate1 : OK
+[2026-12-12 21:25:51]   gate2: Gesture=Left count = 0 (must be 0)
+[2026-12-12 21:25:51]   gate2 : OK
+[2026-12-12 21:25:51]   gate3: Gesture=Right count = 0 (must be 0)
+[2026-12-12 21:25:51]   gate3 : OK
+[2026-12-12 21:25:51]   gate4: Gesture=Up count = 0 (must be 0)
+[2026-12-12 21:25:51]   gate4 : OK
+[2026-12-12 21:25:51]   gate5: Gesture=Down count = 0 (must be 0)
+[2026-12-12 21:25:51]   gate5 : OK
+[2026-12-12 21:25:51] STEP 3: add 4 KeyBindings
+[2026-12-12 21:25:51]   replaced in LibraryView.axaml (1 occurrence(s))
+[2026-12-12 21:25:51] STEP 4: build gatekeeper (App.csproj, Debug)
+[2026-12-12 21:25:54]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-12 21:25:54]     ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+[2026-12-12 21:25:54]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-12 21:25:54]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-12 21:25:54]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-12 21:25:54]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-12 21:25:54]   
+[2026-12-12 21:25:54]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-12 21:25:54]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-12 21:25:54]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-12 21:25:54]   
+[2026-12-12 21:25:54]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:02.59
+[2026-12-12 21:25:54]   build OK (exit 0)
+[2026-12-12 21:25:54] STEP 5: prepend CHANGELOG
+[2026-12-12 21:25:54]   prepended CHANGELOG
+[2026-12-12 21:25:54] === patch 0.8.28d-lightbox-keyboard DONE ===

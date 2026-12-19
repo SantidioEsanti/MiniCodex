@@ -1,0 +1,9 @@
+﻿[2026-11-13 14:39:56] Starting patch 0.5.1a7 - Fix ItemsRepeater refresh and TreeView equality
+[2026-11-13 14:39:56] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a7_20261113_143956\LibraryViewModel.cs
+[2026-11-13 14:39:56] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\TagNodeViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a7_20261113_143956\TagNodeViewModel.cs
+[2026-11-13 14:39:56] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a7_20261113_143956\CHANGELOG.md
+[2026-11-13 14:39:56] Added Equals/GetHashCode to TagNodeViewModel.
+[2026-11-13 14:39:56] Patching LibraryViewModel.cs...
+[2026-11-13 14:39:56] LibraryViewModel.cs updated (Cards collection replacement).
+[2026-11-13 14:39:56] CHANGELOG.md updated.
+[2026-11-13 14:39:56] Patch 0.5.1a7 completed successfully.

@@ -31,12 +31,15 @@ public class SettingsViewModel : INotifyPropertyChanged
     public string ColumnNameText => App.Loc?.Get("Settings.Integrations.ColumnName") ?? "Application";
     public string ColumnPathText => App.Loc?.Get("Settings.Integrations.ColumnPath") ?? "Path";
     public string ColumnStatusText => App.Loc?.Get("Settings.Integrations.ColumnStatus") ?? "Status";
+    public string ClearAllButtonText => App.Loc?.Get("Settings.Integrations.ClearAll") ?? "Clear all";
 
     public ICommand DetectCommand { get; }
+    public ICommand ClearAllCommand { get; }
 
     public SettingsViewModel()
     {
         DetectCommand = new RelayCommand(async () => await ReloadAsync());
+        ClearAllCommand = new RelayCommand(async () => await ClearAllAsync());
     }
 
     public async Task LoadAsync(CancellationToken ct = default)
@@ -82,6 +85,14 @@ public class SettingsViewModel : INotifyPropertyChanged
         await ReloadAsync();
     }
 
+    private async Task ClearAllAsync()
+    {
+        if (AppServices.IntegrationService == null) return;
+        foreach (var row in SlicerRows) await AppServices.IntegrationService.SetPathAsync(row.App.Id, null);
+        foreach (var row in EditorRows) await AppServices.IntegrationService.SetPathAsync(row.App.Id, null);
+        await ReloadAsync();
+    }
+
     public delegate Task<string?> BrowseHandler(IntegrationAppRowViewModel row);
     public event BrowseHandler? BrowseRequested;
 
@@ -91,6 +102,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         Raise(nameof(IntegrationsHeader));
         Raise(nameof(HintText));
         Raise(nameof(DetectButtonText));
+        Raise(nameof(ClearAllButtonText));
         Raise(nameof(SlicersHeader));
         Raise(nameof(EditorsHeader));
         Raise(nameof(ColumnNameText));

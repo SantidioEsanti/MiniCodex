@@ -1,0 +1,10 @@
+﻿[2026-11-13 16:56:31] Starting patch 0.5.1a25 - Safe restore and exact string replacements
+[2026-11-13 16:56:31] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml to D:\AI\MiniCodex\backups\0.5.1a25_20261113_165631\LibraryView.axaml
+[2026-11-13 16:56:31] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml.cs to D:\AI\MiniCodex\backups\0.5.1a25_20261113_165631\LibraryView.axaml.cs
+[2026-11-13 16:56:31] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a25_20261113_165631\LibraryViewModel.cs
+[2026-11-13 16:56:31] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a25_20261113_165631\CHANGELOG.md
+[2026-11-13 16:56:31] Restored files from D:\AI\MiniCodex\backups\0.5.1a24_20261113_165534
+[2026-11-13 16:56:31] LibraryViewModel.cs updated safely.
+[2026-11-13 16:56:31] LibraryView.axaml updated safely.
+[2026-11-13 16:56:31] CHANGELOG.md updated.
+[2026-11-13 16:56:31] Patch 0.5.1a25 completed successfully.

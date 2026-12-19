@@ -1,21 +1,40 @@
-# Build
+$gi = @'
+# --- Build artifacts ---
+dist/
+releases/
+Release_0.3.6/
+Release_*/
+
+# --- .NET build outputs ---
 bin/
 obj/
-dist/
-*.user
-*.suo
-.vs/
 
-# Runtime (portable)
-data/
+# --- Personal / scratch ---
+Screenshot/
+_build_err.txt
+powershell_pathch_apply.txt
+prepare_release.ps1
 
-# Backups
-backups/
+# --- Root-level .txt scratch (personal notes) ---
+/*.txt
 
-# OS
-Thumbs.db
-.DS_Store
+# --- Scratch images ---
+*.jpg
 
-# Logs
-*.log
-patches/**/patch.log
+# --- Generated handoff context ---
+docs/context/
+
+# --- Scratch/duplicate axaml ---
+src/MiniCodex.App/_Theme.axaml
+src/MiniCodex.App/Theme *.axaml
+
+# --- Patch backups (transient, duplicates of source) ---
+patches/**/backup/
+
+# --- User data (must not be committed) ---
+data/library.db
+data/library.db-*
+data/cache/
+data/assets/
+'@
+[System.IO.File]::WriteAllText("D:\AI\MiniCodex\.gitignore", ($gi + "`r`n"), (New-Object System.Text.UTF8Encoding($false)))

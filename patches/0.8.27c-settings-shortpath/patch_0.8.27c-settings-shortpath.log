@@ -1,0 +1,41 @@
+﻿[2026-12-12 20:28:09] projectRoot = D:\AI\MiniCodex
+[2026-12-12 20:28:09] vmPath      = D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\IntegrationAppRowViewModel.cs
+[2026-12-12 20:28:09] xamlPath    = D:\AI\MiniCodex\src\MiniCodex.App\Views\SettingsView.axaml
+[2026-12-12 20:28:09] STEP 1: backup
+[2026-12-12 20:28:09]   backed up 2 files
+[2026-12-12 20:28:09]   vmNl=CRLF
+[2026-12-12 20:28:09]   xamlNl=CRLF
+[2026-12-12 20:28:09] STEP 2: pre-flight checks
+[2026-12-12 20:28:09]   gate1: VM PathPlaceholder prop anchor = 1 (must be 1)
+[2026-12-12 20:28:09]   gate1 : OK
+[2026-12-12 20:28:09]   gate2: VM PathDisplayName count = 0 (must be 0)
+[2026-12-12 20:28:09]   gate2 : OK
+[2026-12-12 20:28:09]   gate3: VM RefreshLocalized PathPlaceholder anchor = 1 (must be 1)
+[2026-12-12 20:28:09]   gate3 : OK
+[2026-12-12 20:28:09]   gate4: XAML old TextBox count = 2 (must be 2)
+[2026-12-12 20:28:09]   gate4 : OK
+[2026-12-12 20:28:09]   gate5: XAML PathDisplayName count = 0 (must be 0)
+[2026-12-12 20:28:09]   gate5 : OK
+[2026-12-12 20:28:09] STEP 3: VM PathDisplayName property
+[2026-12-12 20:28:09]   replaced in IntegrationAppRowViewModel.cs (1 occurrence(s))
+[2026-12-12 20:28:09] STEP 4: VM RefreshLocalized
+[2026-12-12 20:28:09]   replaced in IntegrationAppRowViewModel.cs (1 occurrence(s))
+[2026-12-12 20:28:09] STEP 5: XAML TextBox bindings
+[2026-12-12 20:28:09]   replaced in SettingsView.axaml (2 occurrence(s))
+[2026-12-12 20:28:09] STEP 6: build gatekeeper (App.csproj, Debug)
+[2026-12-12 20:28:12]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-12 20:28:12]     ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+[2026-12-12 20:28:12]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-12 20:28:12]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-12 20:28:12]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-12 20:28:12]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-12 20:28:12]   
+[2026-12-12 20:28:12]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-12 20:28:12]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-12 20:28:12]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-12 20:28:12]   
+[2026-12-12 20:28:12]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:03.21
+[2026-12-12 20:28:12]   build OK (exit 0)
+[2026-12-12 20:28:12] STEP 7: prepend CHANGELOG
+[2026-12-12 20:28:12]   prepended CHANGELOG
+[2026-12-12 20:28:12] === patch 0.8.27c-settings-shortpath DONE ===

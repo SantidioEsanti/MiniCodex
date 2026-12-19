@@ -1,0 +1,9 @@
+﻿[2026-11-13 11:06:04] Starting patch 0.5.0a4 - Apply Soft Glass global control styles
+[2026-11-13 11:06:04] Backed up D:\AI\MiniCodex\src\MiniCodex.App\App.axaml to D:\AI\MiniCodex\backups\0.5.0a4_20261113_110604\App.axaml
+[2026-11-13 11:06:04] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.0a4_20261113_110604\CHANGELOG.md
+[2026-11-13 11:06:04] Patching App.axaml with global control styles...
+[2026-11-13 11:06:04] Injected global styles before </Application.Styles>.
+[2026-11-13 11:06:04] App.axaml updated.
+[2026-11-13 11:06:04] README.md created.
+[2026-11-13 11:06:04] CHANGELOG.md updated.
+[2026-11-13 11:06:04] Patch 0.5.0a4 completed successfully.

@@ -23,6 +23,7 @@ public static class AppServices
     public static ICollectionService? CollectionService { get; private set; }
     public static IIntegrationService? IntegrationService { get; private set; }
     public static AppPaths? Paths { get; private set; }
+    public static BitmapCache? BitmapCache { get; private set; }
 
     public static void Init(AppPaths paths)
     {
@@ -46,6 +47,7 @@ public static class AppServices
 
         TagService = new TagService(new TagRepository(Factory), ModelTags);
         CollectionService = new CollectionService(new CollectionRepository(Factory));
+        BitmapCache = new BitmapCache();
 
         if (OperatingSystem.IsWindows())
         {

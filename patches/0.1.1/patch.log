@@ -1,0 +1,29 @@
+﻿[2026-11-10 20:02:50] [INFO] Патч 0.1.1 стартует.
+[2026-11-10 20:02:50] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.1.1_20261110_200250
+[2026-11-10 20:02:50] [INFO] Backup: src\MiniCodex.App\App.axaml.cs -> D:\AI\MiniCodex\backups\0.1.1_20261110_200250\src\MiniCodex.App\App.axaml.cs
+[2026-11-10 20:02:50] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.1.1_20261110_200250\CHANGELOG.md
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Core\Models\Entities.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\DatabaseInitializer.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\Repositories\TagRepository.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\MigrationRunner.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Tests\Repositories\AssetRepositoryTests.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Tests\DatabaseInitializerTests.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Tests\Repositories\ModelRepositoryTests.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\Repositories\ModelFileRepository.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\Repositories\SettingRepository.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\Repositories\CollectionRepository.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Tests\Repositories\TagRepositoryTests.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\Migrations\IMigration.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Tests\Repositories\SettingRepositoryTests.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\Repositories\ModelRepository.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\Repositories\AssetRepository.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\SqliteConnectionFactory.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Tests\Repositories\CollectionRepositoryTests.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Data\Migrations\Migration_0001_InitialSchema.cs
+[2026-11-10 20:02:50] [INFO] created: patches\0.1.1\README.md
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Tests\Repositories\ModelFileRepositoryTests.cs
+[2026-11-10 20:02:50] [INFO] created: src\MiniCodex.Core\Repositories\IRepositories.cs
+[2026-11-10 20:02:50] [INFO] updated: src\MiniCodex.App\App.axaml.cs (DatabaseInitializer.InitializeAsync)
+[2026-11-10 20:02:50] [INFO] CHANGELOG.md: добавлена запись 0.1.1.
+[2026-11-10 20:02:50] [INFO] Патч 0.1.1 успешно завершён.
+[2026-11-10 20:02:50] [INFO] Следующий шаг: dotnet build + dotnet test

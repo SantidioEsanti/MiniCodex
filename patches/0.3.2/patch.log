@@ -1,0 +1,42 @@
+﻿[2026-11-10 21:36:40] [INFO] Патч 0.3.2 стартует.
+[2026-11-10 21:36:40] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.3.2_20261110_213640
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.Core\Repositories\IRepositories.cs -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.Core\Repositories\IRepositories.cs
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.Data\Repositories\ModelRepository.cs -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.Data\Repositories\ModelRepository.cs
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.Data\Repositories\TagRepository.cs -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.Data\Repositories\TagRepository.cs
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.App\AppServices.cs -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.App\AppServices.cs
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.App\ViewModels\LibraryViewModel.cs -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.App\Views\LibraryView.axaml -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.App\Views\LibraryView.axaml
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.App\Views\LibraryView.axaml.cs -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.App\Views\LibraryView.axaml.cs
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.App\Views\MainWindow.axaml -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.App\Views\MainWindow.axaml
+[2026-11-10 21:36:40] [INFO] Backup: src\MiniCodex.App\Views\ModelCardView.axaml -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-10 21:36:40] [INFO] Backup: lang\en.json -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\lang\en.json
+[2026-11-10 21:36:40] [INFO] Backup: lang\ru.json -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\lang\ru.json
+[2026-11-10 21:36:40] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.3.2_20261110_213640\CHANGELOG.md
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.App\Views\MainWindow.axaml
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.App\AppServices.cs
+[2026-11-10 21:36:40] [INFO] created: src\MiniCodex.Data\Repositories\ModelTagRepository.cs
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.Data\Repositories\TagRepository.cs
+[2026-11-10 21:36:40] [INFO] created: src\MiniCodex.Core\Repositories\IModelTagRepository.cs
+[2026-11-10 21:36:40] [INFO] created: src\MiniCodex.App\ViewModels\TagRowViewModel.cs
+[2026-11-10 21:36:40] [INFO] created: src\MiniCodex.Tests\Services\SearchServiceTests.cs
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.App\Views\LibraryView.axaml.cs
+[2026-11-10 21:36:40] [INFO] created: src\MiniCodex.Core\Services\ITagService.cs
+[2026-11-10 21:36:40] [INFO] created: patches\0.3.2\README.md
+[2026-11-10 21:36:40] [INFO] created: src\MiniCodex.Core\Services\TagService.cs
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.Data\Repositories\ModelRepository.cs
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-10 21:36:40] [INFO] created: src\MiniCodex.Tests\Services\TagServiceTests.cs
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.App\Views\LibraryView.axaml
+[2026-11-10 21:36:40] [INFO] updated: src\MiniCodex.Core\Repositories\IRepositories.cs
+[2026-11-10 21:36:40] [INFO] created: src\MiniCodex.Core\Models\TagWithUsage.cs
+[2026-11-10 21:36:40] [INFO] updated: lang\en.json (Library.TagsHeader, Library.AllModels, SearchPlaceholder)
+[2026-11-10 21:36:40] [INFO] updated: lang\en.json (Card.Tags.*)
+[2026-11-10 21:36:40] [INFO] updated: lang\ru.json (Library.TagsHeader, Library.AllModels, SearchPlaceholder)
+[2026-11-10 21:36:40] [INFO] updated: lang\ru.json (Card.Tags.*)
+[2026-11-10 21:36:40] [INFO] CHANGELOG.md: добавлена запись 0.3.2.
+[2026-11-10 21:36:40] [INFO] Патч 0.3.2 успешно завершён.

@@ -1,0 +1,33 @@
+﻿[2026-11-13 07:44:47] [INFO] Patch 0.4.5a13 starting.
+[2026-11-13 07:44:47] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.5a13_20261113_074447
+[2026-11-13 07:44:47] [INFO] Backup: src\MiniCodex.Core\Services\PreviewGeneratorOptions.cs
+[2026-11-13 07:44:47] [INFO] Backup: src\MiniCodex.Core\Services\PreviewGenerator.cs
+[2026-11-13 07:44:47] [INFO] Backup: src\MiniCodex.App\Views\ModelCardTile.axaml
+[2026-11-13 07:44:47] [INFO] Backup: src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-13 07:44:47] [INFO] Backup: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-13 07:44:47] [INFO] Backup: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-13 07:44:47] [INFO] Backup: CHANGELOG.md
+[2026-11-13 07:44:47] [INFO] updated: PreviewGeneratorOptions.cs (YawDegrees 220/250/280/310, 90deg span)
+[2026-11-13 07:44:47] [INFO] updated: PreviewGenerator.cs (RendererVersion = 0.4.5a13)
+[2026-11-13 07:44:47] [INFO] updated: ModelCardTile.axaml (no gray bg, rounded preview)
+[2026-11-13 07:44:47] [INFO] XAML: removed Save button from ModelCardView (auto-save active)
+[2026-11-13 07:44:47] [INFO] MainVM: theme load in ctor
+[2026-11-13 07:44:47] [WARN] MainVM: setter pattern not found
+[2026-11-13 07:44:47] [INFO] VM: added _saveDebounceCts field
+[2026-11-13 07:44:47] [INFO] VM: Title autosave
+[2026-11-13 07:44:47] [INFO] VM: Author autosave
+[2026-11-13 07:44:47] [INFO] VM: SourceUrl autosave
+[2026-11-13 07:44:47] [INFO] VM: Notes autosave
+[2026-11-13 07:44:47] [INFO] VM: scale autosave (LF) - Real + Model height
+[2026-11-13 07:44:47] [INFO] VM: ScheduleSave/DebouncedSaveAsync + OnScaleChanged autosave
+[2026-11-13 07:44:47] [INFO] created: patches\0.4.5a13\README.md
+[2026-11-13 07:44:47] [INFO] verify OK: 90deg angles
+[2026-11-13 07:44:47] [INFO] verify OK: RendererVersion 0.4.5a13
+[2026-11-13 07:44:47] [INFO] verify OK: preview clipped
+[2026-11-13 07:44:47] [INFO] verify OK: gray bg removed from tile
+[2026-11-13 07:44:47] [INFO] verify OK: theme persistence
+[2026-11-13 07:44:47] [INFO] verify OK: ScheduleSave
+[2026-11-13 07:44:47] [INFO] verify OK: _saveDebounceCts
+[2026-11-13 07:44:47] [INFO] verify OK: Save button removed from ModelCardView
+[2026-11-13 07:44:47] [INFO] CHANGELOG.md updated.
+[2026-11-13 07:44:47] [INFO] Patch 0.4.5a13 complete.

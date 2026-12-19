@@ -1,0 +1,26 @@
+[2026-12-09 20:09:08] projectRoot = D:\AI\MiniCodex
+[2026-12-09 20:09:08] STEP 1: backup LibraryView.axaml
+[2026-12-09 20:09:08]   backed up
+[2026-12-09 20:09:08] STEP 2: pre-flight checks
+[2026-12-09 20:09:08]   gate1: old X button count = 1 (must be 1)
+[2026-12-09 20:09:08] STEP 3: replace X button (Padding=0, centered)
+[2026-12-09 20:09:08]   post-check: old X button count after replace = 0 (must be 0)
+[2026-12-09 20:09:08]   wrote LibraryView.axaml
+[2026-12-09 20:09:08] STEP 4: build gatekeeper (App.csproj, Debug)
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+  MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+  MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+  MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+  MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:09.37
+[2026-12-09 20:09:17]   build OK
+[2026-12-09 20:09:17] STEP 5: CHANGELOG
+[2026-12-09 20:09:17]   prepended entry + marker
+[2026-12-09 20:09:17] 
+[2026-12-09 20:09:17] === patch 0.8.17b.4a-x-button DONE ===

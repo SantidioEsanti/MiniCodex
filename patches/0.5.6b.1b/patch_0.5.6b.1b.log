@@ -1,0 +1,17 @@
+﻿[20:08:39] === MiniCodex patch 0.5.6b.1b ===
+[20:08:39] STEP 0: Verify 0.5.6b.1 C#-part
+[20:08:39]   0.5.6b.1 C#-part verified OK (not re-touched by this patch)
+[20:08:39] STEP 1: Backup
+[20:08:39]   backup: lang\en.json
+[20:08:39]   backup: lang\ru.json
+[20:08:39]   backup: CHANGELOG.md
+[20:08:39] STEP 2: en.json
+[20:08:39]   detected newline: CRLF
+[20:08:40]   en.json written and parses OK
+[20:08:40] STEP 3: ru.json
+[20:08:40]   detected newline: CRLF
+[20:08:40]   ru.json written and parses OK
+[20:08:40] STEP 4: CHANGELOG.md
+[20:08:40]   CHANGELOG.md appended (missing markers only)
+[20:08:40] === Patch 0.5.6b.1b applied ===
+[20:08:40] Backup: D:\AI\MiniCodex\backups\0.5.6b.1b_20261115_200839

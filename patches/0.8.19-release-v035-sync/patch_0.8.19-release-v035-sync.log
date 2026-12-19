@@ -1,0 +1,17 @@
+[2026-12-09 20:47:10] projectRoot = D:\AI\MiniCodex
+[2026-12-09 20:47:10] STEP 1: backup 3 files
+[2026-12-09 20:47:10]   backed up 3 files
+[2026-12-09 20:47:10] STEP 2: read current state
+[2026-12-09 20:47:10]   dominant line-ending in CHANGELOG: CRLF
+[2026-12-09 20:47:10]   csproj Version              = 0.3.5
+[2026-12-09 20:47:10]   csproj AssemblyVersion      = 0.3.5.0
+[2026-12-09 20:47:10]   csproj FileVersion          = 0.3.5.0
+[2026-12-09 20:47:10]   csproj InformationalVersion = 0.3.5
+[2026-12-09 20:47:10]   handoff header              = # HANDOFF - MiniCodex v0.3.5
+[2026-12-09 20:47:10]   handoff project version     = Project version: 0.3.5 (released on GitHub)
+[2026-12-09 20:47:10]   handoff Known issues present = True
+[2026-12-09 20:47:10]   changelog v035 entry present = True
+[2026-12-09 20:47:10]   changelog [0.3.5] present    = True
+[2026-12-09 20:47:10]   needs: csproj=False header=False projVer=False changelog=False
+[2026-12-09 20:47:10]   Already converged to 0.3.5. No-op.
+[2026-12-09 20:47:10] === patch 0.8.19-release-v035-sync DONE (no-op) ===

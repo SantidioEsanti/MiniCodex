@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>MiniCodex Theme Editor</title>
+    <style>
+        :root { --bg: #1e1e1e; --panel: #2d2d2d; --text: #d4d4d4; --accent: #569cd6; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #444; padding-bottom: 15px; }
+        .container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .panel { background: var(--panel); padding: 15px; border-radius: 8px; border: 1px solid #444; }
+        .panel h2 { margin-top: 0; font-size: 1.2rem; color: var(--accent); border-bottom: 1px solid #444; padding-bottom: 5px; }
+        .row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #333; }
+        .row:last-child { border-bottom: none; }
+        .row label { flex: 1; font-size: 0.9rem; }
+        input[type="color"] { width: 40px; height: 30px; border: none; background: none; cursor: pointer; padding: 0; }
+        input[type="range"] { width: 150px; accent-color: var(--accent); }
+        input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+        .val { font-family: monospace; font-size: 0.8rem; width: 70px; text-align: right; color: #aaa; }
+        button { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #4a8cb6; }
+        input[type="file"] { display: none; }
+        .file-btn { background: #444; color: white; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .file-btn:hover { background: #555; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎨 MiniCodex Theme Editor</h1>
+        <div>
+            <label class="file-btn" for="fileInput">📂 Открыть theme.json</label>
+            <input type="file" id="fileInput" accept=".json">
+            <button onclick="saveFile()" style="margin-left: 10px;">💾 Сохранить</button>
+        </div>
+    </div>
+    <div class="container">
+        <div class="panel" id="lightPanel">
+            <h2>Light Theme</h2>
+            <div id="lightRows"></div>
+        </div>
+        <div class="panel" id="darkPanel">
+            <h2>Dark Theme</h2>
+            <div id="darkRows"></div>
+        </div>
+    </div>
+
+    <script>
+        // Иерархия для отображения (человекопонятные имена и группировка)
+        const schema = [
+            { key: 'Background', label: 'Background', type: 'color' },
+            { key: 'Surface', label: 'Surface', type: 'color' },
+            { key: 'SurfaceElevated', label: 'Surface Elevated', type: 'color' },
+            { key: 'SurfaceMuted', label: 'Surface Muted', type: 'color' },
+            { key: 'Border', label: 'Border', type: 'color' },
+            { key: 'BorderStrong', label: 'Border Strong', type: 'color' },
+            { key: 'TextPrimary', label: 'Text Primary', type: 'color' },
+            { key: 'TextSecondary', label: 'Text Secondary', type: 'color' },
+            { key: 'TextMuted', label: 'Text Muted', type: 'color' },
+            { key: 'TextOnPrimary', label: 'Text On Primary', type: 'color' },
+            { key: 'OverlayBackdrop', label: 'Overlay Backdrop', type: 'color' },
+            { key: 'CardImageBgTop', label: 'Card Image Top', type: 'color' },
+            { key: 'CardImageBgBottom', label: 'Card Image Bottom', type: 'color' },
+            { key: 'FloorStop1', label: 'Floor Stop 1 (Top)', type: 'color' },
+            { key: 'FloorOffset1', label: 'Floor Offset 1', type: 'range', min: 0, max: 1, step: 0.01 },
+            { key: 'FloorStop2', label: 'Floor Stop 2', type: 'color' },
+            { key: 'FloorOffset2', label: 'Floor Offset 2', type: 'range', min: 0, max: 1, step: 0.01 },
+            { key: 'FloorStop3', label: 'Floor Stop 3 (Horizon)', type: 'color' },
+            { key: 'FloorOffset3', label: 'Floor Offset 3 (Horizon)', type: 'range', min: 0, max: 1, step: 0.01 },
+            { key: 'FloorStop4', label: 'Floor Stop 4', type: 'color' },
+            { key: 'FloorOffset4', label: 'Floor Offset 4', type: 'range', min: 0, max: 1, step: 0.01 },
+            { key: 'FloorStop5', label: 'Floor Stop 5 (Bottom)', type: 'color' },
+            { key: 'FloorOffset5', label: 'Floor Offset 5', type: 'range', min: 0, max: 1, step: 0.01 },
+            { key: 'ShadowEnabled', label: 'Shadows Enabled', type: 'bool' }
+        ];
+
+        let themeData = { Light: {}, Dark: {} };
+
+        function render(themeName, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            schema.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'row';
+                
+                let val = themeData[themeName][item.key];
+                // defaults if missing
+                if (val === undefined) {
+                    if (item.type === 'color') val = '#000000';
+                    else if (item.type === 'range') val = item.min;
+                    else if (item.type === 'bool') val = true;
+                }
+
+                if (item.type === 'color') {
+                    // Remove alpha for <input type="color">, handle separately or just use rgb part
+                    let hex = val;
+                    if (hex.length === 9) hex = hex.substring(0, 7); // #RRGGBBAA -> #RRGGBB
+                    row.innerHTML = `
+                        <label>${item.label}</label>
+                        <input type="color" value="${hex}" data-key="${item.key}" data-theme="${themeName}">
+                        <span class="val">${val}</span>
+                    `;
+                } else if (item.type === 'range') {
+                    row.innerHTML = `
+                        <label>${item.label}</label>
+                        <input type="range" min="${item.min}" max="${item.max}" step="${item.step}" value="${val}" data-key="${item.key}" data-theme="${themeName}">
+                        <span class="val">${val}</span>
+                    `;
+                } else if (item.type === 'bool') {
+                    row.innerHTML = `
+                        <label>${item.label}</label>
+                        <input type="checkbox" ${val ? 'checked' : ''} data-key="${item.key}" data-theme="${themeName}">
+                        <span class="val"></span>
+                    `;
+                }
+                container.appendChild(row);
+            });
+
+            // Attach events
+            container.querySelectorAll('input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const key = e.target.dataset.key;
+                    const thm = e.target.dataset.theme;
+                    if (e.target.type === 'checkbox') {
+                        themeData[thm][key] = e.target.checked;
+                    } else if (e.target.type === 'range') {
+                        themeData[thm][key] = parseFloat(e.target.value);
+                        e.target.nextElementSibling.textContent = e.target.value;
+                    } else if (e.target.type === 'color') {
+                        // Simple override, appending alpha 00 if floor stop, else keep old alpha
+                        let oldVal = themeData[thm][key] || '';
+                        let alpha = (oldVal.length === 9) ? oldVal.substring(7, 9) : '';
+                        if (key.startsWith('FloorStop')) alpha = oldVal.length === 9 ? alpha : '00';
+                        themeData[thm][key] = e.target.value + alpha;
+                        e.target.nextElementSibling.textContent = themeData[thm][key];
+                    }
+                });
+            });
+        }
+
+        document.getElementById('fileInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    themeData = JSON.parse(ev.target.result);
+                    render('Light', 'lightRows');
+                    render('Dark', 'darkRows');
+                } catch (err) { alert('Ошибка чтения JSON: ' + err); }
+            };
+            reader.readAsText(file);
+        });
+
+        function saveFile() {
+            const jsonStr = JSON.stringify(themeData, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'theme.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Pre-load defaults if no file opened
+        render('Light', 'lightRows');
+        render('Dark', 'darkRows');
+    </script>
+</body>
+</html>

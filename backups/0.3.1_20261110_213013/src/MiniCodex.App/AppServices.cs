@@ -1,0 +1,35 @@
+using MiniCodex.App.Services;
+using MiniCodex.Core.Repositories;
+using MiniCodex.Core.Services;
+using MiniCodex.Data;
+using MiniCodex.Data.Repositories;
+using MiniCodex.Render.Loaders;
+using MiniCodex.Render.Rendering;
+
+namespace MiniCodex.App;
+
+public static class AppServices
+{
+    public static SqliteConnectionFactory? Factory { get; private set; }
+    public static IModelRepository? Models { get; private set; }
+    public static IModelFileRepository? ModelFiles { get; private set; }
+    public static IAssetRepository? Assets { get; private set; }
+    public static ISettingRepository? Settings { get; private set; }
+    public static ScannerService? Scanner { get; private set; }
+    public static PreviewGenerator? PreviewGenerator { get; private set; }
+
+    public static void Init(AppPaths paths)
+    {
+        Factory = new SqliteConnectionFactory(paths.LibraryDb);
+        Models = new ModelRepository(Factory);
+        ModelFiles = new ModelFileRepository(Factory);
+        Assets = new AssetRepository(Factory);
+        Settings = new SettingRepository(Factory);
+
+        var meshLoader = new AssimpMeshLoader();
+        Scanner = new ScannerService(meshLoader, Models, ModelFiles);
+
+        var renderer = new SkiaPreviewRenderer();
+        PreviewGenerator = new PreviewGenerator(renderer, meshLoader, paths.CacheDir);
+    }
+}

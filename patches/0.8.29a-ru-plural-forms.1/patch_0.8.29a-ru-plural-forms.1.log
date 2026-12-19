@@ -1,0 +1,39 @@
+﻿[2026-12-19 19:46:21] projectRoot = D:\AI\MiniCodex
+[2026-12-19 19:46:21] vmPath      = D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardViewModel.cs
+[2026-12-19 19:46:21] STEP 1: backup
+[2026-12-19 19:46:21]   backed up 1 file
+[2026-12-19 19:46:21]   nl=CRLF
+[2026-12-19 19:46:21] STEP 2: pre-flight checks
+[2026-12-19 19:46:21]   gate1: PluralRu(int) decl count = 1 (must be 1)
+[2026-12-19 19:46:21]   gate1 : OK
+[2026-12-19 19:46:21]   gate2: FormatPolygons(int) decl count = 1 (must be 1)
+[2026-12-19 19:46:21]   gate2 : OK
+[2026-12-19 19:46:21]   gate3: 'int m10 = n % 10;' count = 1 (must be 1)
+[2026-12-19 19:46:21]   gate3 : OK
+[2026-12-19 19:46:21]   gate4: 'int m100 = n % 100;' count = 1 (must be 1)
+[2026-12-19 19:46:21]   gate4 : OK
+[2026-12-19 19:46:21]   gate5: PluralRu(long) count = 0 (must be 0)
+[2026-12-19 19:46:21]   gate5 : OK
+[2026-12-19 19:46:21]   gate6: FormatPolygons(long) count = 0 (must be 0)
+[2026-12-19 19:46:21]   gate6 : OK
+[2026-12-19 19:46:21] STEP 3: PluralRu int -> long
+[2026-12-19 19:46:21]   replaced in ModelCardViewModel.cs (1 occurrence(s))
+[2026-12-19 19:46:21] STEP 4: FormatPolygons int -> long
+[2026-12-19 19:46:21]   replaced in ModelCardViewModel.cs (1 occurrence(s))
+[2026-12-19 19:46:21] STEP 5: build gatekeeper (App.csproj, Debug)
+[2026-12-19 19:46:30]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-19 19:46:30]     ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+[2026-12-19 19:46:30]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-19 19:46:30]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-19 19:46:30]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-19 19:46:30]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-19 19:46:30]   
+[2026-12-19 19:46:30]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-19 19:46:30]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-19 19:46:30]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-19 19:46:30]   
+[2026-12-19 19:46:30]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:08.10
+[2026-12-19 19:46:30]   build OK (exit 0)
+[2026-12-19 19:46:30] STEP 6: prepend CHANGELOG
+[2026-12-19 19:46:30]   prepended CHANGELOG
+[2026-12-19 19:46:30] === patch 0.8.29a-ru-plural-forms.1 DONE ===

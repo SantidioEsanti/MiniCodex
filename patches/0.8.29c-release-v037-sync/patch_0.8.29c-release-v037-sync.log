@@ -1,0 +1,65 @@
+﻿[2026-12-19 20:01:12] projectRoot = D:\AI\MiniCodex
+[2026-12-19 20:01:12] csproj      = D:\AI\MiniCodex\src\MiniCodex.App\MiniCodex.App.csproj
+[2026-12-19 20:01:12] handoff     = D:\AI\MiniCodex\docs\HANDOFF.md
+[2026-12-19 20:01:12] changelog   = D:\AI\MiniCodex\CHANGELOG.md
+[2026-12-19 20:01:12] STEP 1: backup 3 files
+[2026-12-19 20:01:12]   backed up 3 files
+[2026-12-19 20:01:12]   nl=CRLF
+[2026-12-19 20:01:12] STEP 2: pre-flight checks
+[2026-12-19 20:01:12]   gate1: csproj Version=0.3.6 count = 1 (must be 1)
+[2026-12-19 20:01:12]   gate1 : OK
+[2026-12-19 20:01:12]   gate2: csproj Version=0.3.7 count = 0 (must be 0)
+[2026-12-19 20:01:12]   gate2 : OK
+[2026-12-19 20:01:12]   gate3: csproj AssemblyVersion=0.3.6.0 = 1 (must be 1)
+[2026-12-19 20:01:12]   gate3 : OK
+[2026-12-19 20:01:12]   gate4: csproj FileVersion=0.3.6.0 = 1 (must be 1)
+[2026-12-19 20:01:12]   gate4 : OK
+[2026-12-19 20:01:12]   gate5: csproj InformationalVersion=0.3.6 = 1 (must be 1)
+[2026-12-19 20:01:12]   gate5 : OK
+[2026-12-19 20:01:12]   gate6: HANDOFF header v0.3.6 = 1 (must be 1)
+[2026-12-19 20:01:12]   gate6 : OK
+[2026-12-19 20:01:12]   gate7: HANDOFF header v0.3.7 = 0 (must be 0)
+[2026-12-19 20:01:12]   gate7 : OK
+[2026-12-19 20:01:12]   gate8: HANDOFF Date 2026-12-11 = 1 (must be 1)
+[2026-12-19 20:01:12]   gate8 : OK
+[2026-12-19 20:01:12]   gate9: HANDOFF Project version 0.3.6 = 1 (must be 1)
+[2026-12-19 20:01:12]   gate9 : OK
+[2026-12-19 20:01:12]   gate10: CHANGELOG 0.3.7-release-sync count = 0 (must be 0)
+[2026-12-19 20:01:12]   gate10 : OK
+[2026-12-19 20:01:12]   gate11: CHANGELOG 0.8.29b marker = 1 (must be 1)
+[2026-12-19 20:01:12]   gate11 : OK
+[2026-12-19 20:01:12] STEP 3: csproj version 0.3.6 -> 0.3.7
+[2026-12-19 20:01:12]   replaced in MiniCodex.App.csproj (1 occurrence(s))
+[2026-12-19 20:01:12]   replaced in MiniCodex.App.csproj (1 occurrence(s))
+[2026-12-19 20:01:12]   replaced in MiniCodex.App.csproj (1 occurrence(s))
+[2026-12-19 20:01:12]   replaced in MiniCodex.App.csproj (1 occurrence(s))
+[2026-12-19 20:01:12] STEP 4: HANDOFF updates
+[2026-12-19 20:01:12]   replaced in HANDOFF.md (1 occurrence(s))
+[2026-12-19 20:01:12]   replaced in HANDOFF.md (1 occurrence(s))
+[2026-12-19 20:01:12]   replaced in HANDOFF.md (1 occurrence(s))
+[2026-12-19 20:01:12] STEP 5: CHANGELOG insert 0.3.7-release-sync block at top
+[2026-12-19 20:01:12]   inserted 0.3.7-release-sync block at top
+[2026-12-19 20:01:12]   post: 0.3.7-release-sync count = 1 (must be 1)
+[2026-12-19 20:01:12]   post: 0.8.29b marker still present = True
+[2026-12-19 20:01:12] STEP 6: build gatekeeper (App.csproj, Debug)
+[2026-12-19 20:01:21]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-19 20:01:21]     ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ D:\AI\MiniCodex\src\MiniCodex.App\MiniCodex.App.csproj (╨╖╨░ 437┬а╨╝╤Б).
+[2026-12-19 20:01:21]     ╨Я╤А╨╛╨╡╨║╤В╨╛╨▓ ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╨╛ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П: 3 ╨╕╨╖ 4.
+[2026-12-19 20:01:21]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-19 20:01:21]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-19 20:01:21]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-19 20:01:21]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-19 20:01:21]   
+[2026-12-19 20:01:21]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-19 20:01:21]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-19 20:01:21]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-19 20:01:21]   
+[2026-12-19 20:01:21]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:08.58
+[2026-12-19 20:01:21]   build OK (exit 0)
+[2026-12-19 20:01:21] STEP 7: verify built binary version
+[2026-12-19 20:01:21]   FileVersion          = 0.3.7.0
+[2026-12-19 20:01:21]   ProductVersion       = 0.3.7
+[2026-12-19 20:01:21]   file version check: True
+[2026-12-19 20:01:21]   product version check: True
+[2026-12-19 20:01:21]   binary version verified
+[2026-12-19 20:01:21] === patch 0.8.29c-release-v037-sync DONE ===

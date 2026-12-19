@@ -1,0 +1,6 @@
+﻿[2026-11-13 14:47:01] Starting patch 0.5.1a9 - Fix Cards.Remove compilation error
+[2026-11-13 14:47:01] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a9_20261113_144701\LibraryViewModel.cs
+[2026-11-13 14:47:01] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a9_20261113_144701\CHANGELOG.md
+[2026-11-13 14:47:01] Fixed Cards.Remove error in OnRemoveFromLibrary.
+[2026-11-13 14:47:01] CHANGELOG.md updated.
+[2026-11-13 14:47:01] Patch 0.5.1a9 completed successfully.

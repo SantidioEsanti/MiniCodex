@@ -1,0 +1,17 @@
+﻿[2026-11-10 20:28:51] [INFO] Патч 0.2.3 стартует.
+[2026-11-10 20:28:51] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.2.3_20261110_202851
+[2026-11-10 20:28:51] [INFO] Backup: src\MiniCodex.App\App.axaml.cs -> D:\AI\MiniCodex\backups\0.2.3_20261110_202851\src\MiniCodex.App\App.axaml.cs
+[2026-11-10 20:28:51] [INFO] Backup: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs -> D:\AI\MiniCodex\backups\0.2.3_20261110_202851\src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-10 20:28:51] [INFO] Backup: src\MiniCodex.App\Views\MainWindow.axaml -> D:\AI\MiniCodex\backups\0.2.3_20261110_202851\src\MiniCodex.App\Views\MainWindow.axaml
+[2026-11-10 20:28:51] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.2.3_20261110_202851\CHANGELOG.md
+[2026-11-10 20:28:51] [INFO] updated: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-10 20:28:51] [INFO] created: src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-11-10 20:28:51] [INFO] updated: src\MiniCodex.App\Views\MainWindow.axaml
+[2026-11-10 20:28:51] [INFO] created: src\MiniCodex.App\Views\LibraryView.axaml.cs
+[2026-11-10 20:28:51] [INFO] created: src\MiniCodex.App\AppServices.cs
+[2026-11-10 20:28:51] [INFO] created: patches\0.2.3\README.md
+[2026-11-10 20:28:51] [INFO] created: src\MiniCodex.App\Views\LibraryView.axaml
+[2026-11-10 20:28:51] [INFO] created: src\MiniCodex.App\ViewModels\ModelCardViewModel.cs
+[2026-11-10 20:28:51] [INFO] updated: src\MiniCodex.App\App.axaml.cs (AppServices.Init)
+[2026-11-10 20:28:51] [INFO] CHANGELOG.md: добавлена запись 0.2.3.
+[2026-11-10 20:28:51] [INFO] Патч 0.2.3 успешно завершён.

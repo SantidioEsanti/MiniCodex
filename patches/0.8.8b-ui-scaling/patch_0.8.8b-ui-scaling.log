@@ -1,0 +1,8 @@
+﻿[2026-12-05 21:22:34] projectRoot=D:\AI\MiniCodex version=0.8.8b-ui-scaling
+[2026-12-05 21:22:34] backupDir=D:\AI\MiniCodex\backups\0.8.8b-ui-scaling_20261205_212234
+[2026-12-05 21:22:34] STEP 1: backup
+[2026-12-05 21:22:34]   backups created
+[2026-12-05 21:22:34] STEP 2: fix CS1998 warning in LibraryViewModel.ScanAsync
+[2026-12-05 21:22:34]   replaced [ScanAsync signature]
+[2026-12-05 21:22:34]   replaced [ScanAsync return]
+[2026-12-05 21:22:34] STEP 3: replace StackPanel with responsive Grid in LibraryView top bar

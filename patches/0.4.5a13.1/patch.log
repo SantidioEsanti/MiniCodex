@@ -1,0 +1,12 @@
+﻿[2026-11-13 07:46:08] [INFO] Patch 0.4.5a13.1 starting.
+[2026-11-13 07:46:08] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.5a13.1_20261113_074608
+[2026-11-13 07:46:08] [INFO] Backup: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-13 07:46:08] [INFO] Backup: src\MiniCodex.Render\Loaders\AssimpMeshLoader.cs
+[2026-11-13 07:46:08] [INFO] Backup: CHANGELOG.md
+[2026-11-13 07:46:08] [INFO] updated: ModelCardPageViewModel.cs (using MiniCodex.Core.Logging)
+[2026-11-13 07:46:08] [INFO] updated: AssimpMeshLoader.cs (mesh.Normals![i] - null-forgiving)
+[2026-11-13 07:46:08] [INFO] verify OK: null-forgiving on mesh.Normals[i]
+[2026-11-13 07:46:08] [INFO] verify OK: Logging using present
+[2026-11-13 07:46:08] [INFO] created: patches\0.4.5a13.1\README.md
+[2026-11-13 07:46:08] [INFO] CHANGELOG.md updated.
+[2026-11-13 07:46:08] [INFO] Patch 0.4.5a13.1 complete.

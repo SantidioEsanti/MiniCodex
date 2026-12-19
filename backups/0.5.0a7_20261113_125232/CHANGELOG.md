@@ -1,0 +1,50 @@
+\# Changelog
+
+
+
+Р В¤Р С•РЎР‚Р СР В°РЎвЂљ РІР‚вЂќ \[Keep a Changelog](https://keepachangelog.com/ru/1.1.0/).
+
+Р вЂ™Р ВµРЎР‚РЎРѓР С‘Р С•Р Р…Р С‘РЎР‚Р С•Р Р†Р В°Р Р…Р С‘Р Вµ РІР‚вЂќ \[SemVer](https://semver.org/lang/ru/), pre-release Р Т‘Р С• v1.0.0.
+
+
+
+\## \[Unreleased]
+
+
+
+\### Added
+
+\- Р вЂР В°Р В·Р С•Р Р†Р В°РЎРЏ РЎРѓРЎвЂљРЎР‚РЎС“Р С”РЎвЂљРЎС“РЎР‚Р В° РЎР‚Р ВµР С—Р С•Р В·Р С‘РЎвЂљР С•РЎР‚Р С‘РЎРЏ (docs, lang, patches, src, .github).
+
+\- `docs/ROADMAP.md` РІР‚вЂќ Р Т‘Р С•РЎР‚Р С•Р В¶Р Р…Р В°РЎРЏ Р С”Р В°РЎР‚РЎвЂљР В° MVP (Р С—Р В°РЎвЂљРЎвЂЎР С‘ 0.1.0РІР‚вЂњ0.4.4).
+
+
+
+\## \[0.1.0] РІР‚вЂќ Р С—Р В»Р В°Р Р…Р С‘РЎР‚РЎС“Р ВµРЎвЂљРЎРѓРЎРЏ
+
+
+
+\### Added
+
+\- Р ВР Р…Р С‘РЎвЂ Р С‘Р В°Р В»Р С‘Р В·Р В°РЎвЂ Р С‘РЎРЏ РЎР‚Р ВµР С—Р С•Р В·Р С‘РЎвЂљР С•РЎР‚Р С‘РЎРЏ, РЎРѓР С”Р ВµР В»Р ВµРЎвЂљ Avalonia-Р С—РЎР‚Р С‘Р В»Р С•Р В¶Р ВµР Р…Р С‘РЎРЏ, РЎвЂљР ВµР СРЎвЂ№, Р В»Р С•Р С”Р В°Р В»Р С‘Р В·Р В°РЎвЂ Р С‘РЎРЏ.
+
+\- SQLite-РЎРѓРЎвЂ¦Р ВµР СР В° Р С‘ РЎР‚Р ВµР С—Р С•Р В·Р С‘РЎвЂљР С•РЎР‚Р С‘Р С‘.
+
+\- Portable-РЎР‚Р ВµР В¶Р С‘Р С Р С‘ Р С”Р В°РЎР‚Р С”Р В°РЎРѓ РЎРЊР С”РЎР‚Р В°Р Р…Р В° Р’В«Р СњР В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р С‘Р’В».
+
+
+## 0.5.0a1
+- UI: Added design tokens for Soft Glass theme (backgrounds, shadows, corner radii).
+<!-- patch 0.5.0a1 applied -->
+## 0.5.0a2
+- UI: Applied Soft Glass tokens (shadows, radii, background) to ModelCardTile.
+<!-- patch 0.5.0a2 applied -->
+## 0.5.0a3
+- UI: Applied Soft Glass tokens to sidebars and toolbars. Added App background.
+<!-- patch 0.5.0a3 applied -->
+## 0.5.0a4
+- UI: Added global styles for Buttons, TextBoxes, ComboBoxes, and ListBoxItems.
+<!-- patch 0.5.0a4 applied -->
+## 0.5.0a6
+- UI: Fixed theme dictionary crashes by sanitizing and properly placing theme-aware design tokens.
+<!-- patch 0.5.0a6 applied -->

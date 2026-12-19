@@ -1,0 +1,133 @@
+{
+  "App": {
+    "Name": "MiniCodex",
+    "Version": "0.0.0",
+    "Tagline": "Portable 3D model library"
+  },
+  "Menu": {
+    "Library": "Library",
+    "Settings": "Settings",
+    "About": "About"
+  },
+  "Common": {
+    "Ok": "OK",
+    "Cancel": "Cancel",
+    "Save": "Save",
+    "Delete": "Delete",
+    "Close": "Close",
+    "Browse": "Browse…",
+    "Loading": "Loading…",
+    "Error": "Error",
+    "Warning": "Warning"
+  },
+  "Settings": {
+    "Title": "Settings",
+    "Section": {
+      "Sources": "Source folders",
+      "AssetsRoot": "Associations root",
+      "Integrations": "Slicers & editors",
+      "Appearance": "Appearance",
+      "Database": "Database"
+    },
+    "Theme": {
+      "Label": "Theme",
+      "Light": "Light",
+      "Dark": "Dark",
+      "Auto": "Auto"
+    },
+    "Language": {
+      "Label": "Language",
+      "Ru": "Русский",
+      "En": "English"
+    },
+    "LowDiskSpace": "Less than 500 MB free on the data drive."
+  },
+  "Library": {
+    "Title": "Library",
+    "SearchPlaceholder": "Search by name, tag, author, source…",
+    "Empty": "No models yet. Click “Scan folder”.",
+    "ScanButton": "Scan folder",
+    "ScanFolderTitle": "Select source folder",
+    "Loading": "Loading library…",
+    "ModelsCount": "Models: {0}",
+    "Scanning": "Scanning…",
+    "ScanningProgress": "Scanning: {0}/{1} (+{2}, ~{3}, ={4})",
+    "ServicesNotInitialized": "Services not initialized.",
+    "Hover": {
+      "TotalSize": "Total size",
+      "Polygons": "Polygons",
+      "Files": "Files",
+      "Status": "Status"
+    },
+    "Status": {
+      "Planned": "Planned",
+      "Printed": "Printed",
+      "Painted": "Painted"
+    },
+    "QuickActions": {
+      "ToSlicer": "To slicer",
+      "ToEditor": "To editor",
+      "ShowInFolder": "Show in folder"
+    },
+    "ContextMenu": {
+      "CopyPath": "Copy path",
+      "RemoveFromLibrary": "Remove from library",
+      "AddTag": "Add tag",
+      "OpenCard": "Open card"
+    }
+  },
+  "Card": {
+    "Tabs": {
+      "Info": "Info",
+      "Files": "Files",
+      "Associations": "Associations",
+      "Tags": "Tags",
+      "Notes": "Notes",
+      "Scale": "Scale"
+    },
+    "Actions": {
+      "Orient": "Orient",
+      "RegeneratePreviews": "Regenerate previews",
+      "OpenInSlicer": "Open in slicer",
+      "OpenInEditor": "Open in editor",
+      "ShowInFolder": "Show in folder"
+    },
+    "Fields": {
+      "Title": "Title",
+      "Author": "Author",
+      "SourceUrl": "Source URL",
+      "Status": "Status",
+      "Difficulty": "Paint difficulty",
+      "Notes": "Notes",
+      "RealHeightMm": "Prototype real height (mm)",
+      "ModelHeightMm": "Model height (mm)",
+      "Scale": "Target scale",
+      "PrototypeType": "Prototype type"
+    },
+    "FileRole": {
+      "Main": "Main",
+      "Part": "Part",
+      "Presupported": "Pre-supported",
+      "Hollowed": "Hollowed",
+      "Variant": "Variant",
+      "Accessory": "Accessory"
+    },
+    "AssetType": {
+      "Reference": "Reference",
+      "Render": "Render",
+      "Photo": "Photo",
+      "Document": "Document",
+      "Profile": "Print profile"
+    },
+    "RemoveFromCard": "Remove from card"
+  },
+  "About": {
+    "Title": "About",
+    "License": "Licensed under MIT.",
+    "Support": "Support the author"
+  },
+  "Error": {
+    "ParseFailed": "Failed to parse mesh file",
+    "FolderUnavailable": "Source folder is unavailable"
+  }
+}

@@ -1,0 +1,59 @@
+﻿[2026-12-12 21:34:26] projectRoot = D:\AI\MiniCodex
+[2026-12-12 21:34:26] vmPath      = D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-12-12 21:34:26] cbPath      = D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.Lightbox.cs
+[2026-12-12 21:34:26] xamlPath    = D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml
+[2026-12-12 21:34:26] STEP 1: backup
+[2026-12-12 21:34:26]   backed up 3 files
+[2026-12-12 21:34:26]   nl=CRLF
+[2026-12-12 21:34:26] STEP 2: pre-flight checks
+[2026-12-12 21:34:26]   gate1: VM LightboxHasMultipleItems anchor = 1 (must be 1)
+[2026-12-12 21:34:26]   gate1 : OK
+[2026-12-12 21:34:26]   gate2: VM LightboxControlsOpacity count = 0 (must be 0)
+[2026-12-12 21:34:26]   gate2 : OK
+[2026-12-12 21:34:26]   gate3: VM ShowLightboxControls count = 0 (must be 0)
+[2026-12-12 21:34:26]   gate3 : OK
+[2026-12-12 21:34:26]   gate4: VM _lightboxHideTimer count = 0 (must be 0)
+[2026-12-12 21:34:26]   gate4 : OK
+[2026-12-12 21:34:26]   gate5: VM OpenAssetLightbox anchor = 1 (must be 1)
+[2026-12-12 21:34:26]   gate5 : OK
+[2026-12-12 21:34:26]   gate6: VM CloseLightbox anchor = 1 (must be 1)
+[2026-12-12 21:34:26]   gate6 : OK
+[2026-12-12 21:34:26]   gate7: code-behind OnLightboxPointerMoved count = 0 (must be 0)
+[2026-12-12 21:34:26]   gate7 : OK
+[2026-12-12 21:34:26]   gate8: XAML PointerMoved count = 0 (must be 0)
+[2026-12-12 21:34:26]   gate8 : OK
+[2026-12-12 21:34:26]   gate9: XAML LightboxControlsOpacity count = 0 (must be 0)
+[2026-12-12 21:34:26]   gate9 : OK
+[2026-12-12 21:34:26]   gate10: XAML Panel-with-opacity count = 0 (must be 0)
+[2026-12-12 21:34:26]   gate10 : OK
+[2026-12-12 21:34:26] STEP 3: VM - add fields + methods
+[2026-12-12 21:34:26]   replaced in LibraryViewModel.cs (1 occurrence(s))
+[2026-12-12 21:34:26] STEP 4: VM - hook in OpenAssetLightbox
+[2026-12-12 21:34:26]   replaced in LibraryViewModel.cs (1 occurrence(s))
+[2026-12-12 21:34:26] STEP 5: VM - hook in CloseLightbox
+[2026-12-12 21:34:26]   replaced in LibraryViewModel.cs (1 occurrence(s))
+[2026-12-12 21:34:26] STEP 6: code-behind - add OnLightboxPointerMoved handler
+[2026-12-12 21:34:26]   replaced in LibraryView.Lightbox.cs (1 occurrence(s))
+[2026-12-12 21:34:26] STEP 7: XAML - add PointerMoved on LightboxBorder
+[2026-12-12 21:34:26]   replaced in LibraryView.axaml (1 occurrence(s))
+[2026-12-12 21:34:26] STEP 8: XAML - open Panel before PrevImage
+[2026-12-12 21:34:26]   replaced in LibraryView.axaml (1 occurrence(s))
+[2026-12-12 21:34:26] STEP 9: XAML - close Panel after close button
+[2026-12-12 21:34:26]   replaced in LibraryView.axaml (1 occurrence(s))
+[2026-12-12 21:34:26] STEP 10: build gatekeeper (App.csproj, Debug)
+[2026-12-12 21:34:29]     ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+[2026-12-12 21:34:29]     ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+[2026-12-12 21:34:29]     MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+[2026-12-12 21:34:29]     MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+[2026-12-12 21:34:29]     MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+[2026-12-12 21:34:29]     MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+[2026-12-12 21:34:29]   
+[2026-12-12 21:34:29]   ╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+[2026-12-12 21:34:29]       ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+[2026-12-12 21:34:29]       ╨Ю╤И╨╕╨▒╨╛╨║: 0
+[2026-12-12 21:34:29]   
+[2026-12-12 21:34:29]   ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:02.68
+[2026-12-12 21:34:29]   build OK (exit 0)
+[2026-12-12 21:34:29] STEP 11: prepend CHANGELOG
+[2026-12-12 21:34:29]   prepended CHANGELOG
+[2026-12-12 21:34:29] === patch 0.8.28e-lightbox-fade DONE ===

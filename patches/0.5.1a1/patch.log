@@ -1,0 +1,8 @@
+﻿[2026-11-13 13:56:23] Starting patch 0.5.1a1 - Spatial deduplication (Mesh Normal Smoother)
+[2026-11-13 13:56:23] Backed up D:\AI\MiniCodex\src\MiniCodex.Render\Loaders\AssimpMeshLoader.cs to D:\AI\MiniCodex\backups\0.5.1a1_20261113_135623\AssimpMeshLoader.cs
+[2026-11-13 13:56:23] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a1_20261113_135623\CHANGELOG.md
+[2026-11-13 13:56:23] Created MeshNormalSmoother.cs
+[2026-11-13 13:56:23] Updated AssimpMeshLoader.cs to use MeshNormalSmoother.
+[2026-11-13 13:56:23] Created MeshNormalSmootherTests.cs
+[2026-11-13 13:56:23] CHANGELOG.md updated.
+[2026-11-13 13:56:23] Patch 0.5.1a1 completed successfully.

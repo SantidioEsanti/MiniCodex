@@ -1,0 +1,17 @@
+﻿[2026-11-12 22:29:11] [INFO] Patch 0.4.5a4 starting.
+[2026-11-12 22:29:11] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.5a4_20261112_222911
+[2026-11-12 22:29:11] [INFO] Backup: src\MiniCodex.App\ViewModels\LibraryViewModel.cs
+[2026-11-12 22:29:11] [INFO] Backup: src\MiniCodex.App\Views\LibraryView.axaml.cs
+[2026-11-12 22:29:11] [INFO] Backup: lang\en.json
+[2026-11-12 22:29:11] [INFO] Backup: lang\ru.json
+[2026-11-12 22:29:12] [INFO] Backup: CHANGELOG.md
+[2026-11-12 22:29:12] [INFO] updated: LibraryViewModel.cs (progress + cancellation + dispose)
+[2026-11-12 22:29:12] [INFO] updated: LibraryView.axaml.cs (dispose on detach)
+[2026-11-12 22:29:12] [INFO] updated: lang\en.json (PreviewsProgress)
+[2026-11-12 22:29:12] [INFO] updated: lang\ru.json (PreviewsProgress)
+[2026-11-12 22:29:12] [INFO] created: patches\0.4.5a4\README.md
+[2026-11-12 22:29:12] [INFO] verify OK: PreviewsDone counter
+[2026-11-12 22:29:12] [INFO] verify OK: IAsyncDisposable
+[2026-11-12 22:29:12] [INFO] verify OK: _lifetimeCts
+[2026-11-12 22:29:12] [INFO] CHANGELOG.md updated.
+[2026-11-12 22:29:12] [INFO] Patch 0.4.5a4 complete.

@@ -1,0 +1,10 @@
+﻿[2026-11-13 14:45:46] Starting patch 0.5.1a8 - Fix ModelRepository tag filter and Cards update
+[2026-11-13 14:45:46] Backed up D:\AI\MiniCodex\src\MiniCodex.Data\Repositories\ModelRepository.cs to D:\AI\MiniCodex\backups\0.5.1a8_20261113_144546\ModelRepository.cs
+[2026-11-13 14:45:46] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a8_20261113_144546\LibraryViewModel.cs
+[2026-11-13 14:45:46] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml to D:\AI\MiniCodex\backups\0.5.1a8_20261113_144546\LibraryView.axaml
+[2026-11-13 14:45:46] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a8_20261113_144546\CHANGELOG.md
+[2026-11-13 14:45:46] ModelRepository.cs updated for multi-tag filtering.
+[2026-11-13 14:45:46] LibraryViewModel.cs updated to use IReadOnlyList for Cards.
+[2026-11-13 14:45:46] LibraryView.axaml updated with TwoWay binding.
+[2026-11-13 14:45:46] CHANGELOG.md updated.
+[2026-11-13 14:45:46] Patch 0.5.1a8 completed successfully.

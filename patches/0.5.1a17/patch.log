@@ -1,0 +1,6 @@
+﻿[2026-11-13 15:20:31] Starting patch 0.5.1a17 - Fix literal backtick-n in C# code
+[2026-11-13 15:20:31] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a17_20261113_152031\LibraryViewModel.cs
+[2026-11-13 15:20:31] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a17_20261113_152031\CHANGELOG.md
+[2026-11-13 15:20:31] Fixed literal backtick-n by splitting into new lines.
+[2026-11-13 15:20:31] CHANGELOG.md updated.
+[2026-11-13 15:20:31] Patch 0.5.1a17 completed successfully.

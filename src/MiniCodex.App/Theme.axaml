@@ -1,0 +1,156 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================================
+         THEME.axaml - neutral design tokens (scaffold)
+         Added 2026-12-07 (patch 0.8.15a.1).
+         Does NOT change existing palette; only infrastructure.
+         ============================================================ -->
+
+    <ResourceDictionary.ThemeDictionaries>
+
+        <!-- ====================== LIGHT ====================== -->
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="Color.Background">#FFFFFF</Color>
+            <Color x:Key="Color.Surface">#FFFFFF</Color>
+            <Color x:Key="Color.SurfaceElevated">#FFFFFF</Color>
+            <Color x:Key="Color.SurfaceMuted">#F5F5F5</Color>
+            <Color x:Key="Color.CardImageBackground">#1E1E1E</Color>
+            <Color x:Key="Color.CardImageBgTop">#9C8268</Color>
+            <Color x:Key="Color.CardImageBgBottom">#241F19</Color>
+            <Color x:Key="Color.FloorStop1">#00000000</Color>
+            <Color x:Key="Color.FloorStop2">#00000000</Color>
+            <Color x:Key="Color.FloorStop3">#66000000</Color>
+            <Color x:Key="Color.FloorStop4">#22000000</Color>
+            <Color x:Key="Color.FloorStop5">#00000000</Color>
+            <x:Double x:Key="Floor.Offset1">0.00</x:Double>
+            <x:Double x:Key="Floor.Offset2">0.20</x:Double>
+            <x:Double x:Key="Floor.Offset3">0.45</x:Double>
+            <x:Double x:Key="Floor.Offset4">0.85</x:Double>
+            <x:Double x:Key="Floor.Offset5">1.00</x:Double>
+            <Color x:Key="Color.Border">#E2E8F0</Color>
+            <Color x:Key="Color.BorderStrong">#CBD5E1</Color>
+            <Color x:Key="Color.TextPrimary">#000000</Color>
+            <Color x:Key="Color.TextSecondary">#5A5A5A</Color>
+            <Color x:Key="Color.TextMuted">#8A8A8A</Color>
+            <Color x:Key="Color.TextOnPrimary">#FFFFFF</Color>
+            <Color x:Key="Color.OverlayBackdrop">#B3000000</Color>
+
+            <BoxShadows x:Key="Shadow.Card">0 8 20 0 #2E000000</BoxShadows>
+            <BoxShadows x:Key="Shadow.CardHover">0 4 16 0 #30000000</BoxShadows>
+            <BoxShadows x:Key="Shadow.Overlay">0 8 32 0 #40000000</BoxShadows>
+        </ResourceDictionary>
+
+        <!-- ====================== DARK ====================== -->
+        <ResourceDictionary x:Key="Dark">
+            <Color x:Key="Color.Background">#1A1A1A</Color>
+            <Color x:Key="Color.Surface">#383838</Color>
+            <Color x:Key="Color.SurfaceElevated">#2A2A2A</Color>
+            <Color x:Key="Color.SurfaceMuted">#252525</Color>
+            <Color x:Key="Color.CardImageBackground">#1E1E1E</Color>
+            <Color x:Key="Color.CardImageBgTop">#34435C</Color>
+            <Color x:Key="Color.CardImageBgBottom">#07090D</Color>
+            <Color x:Key="Color.FloorStop1">#00000000</Color>
+            <Color x:Key="Color.FloorStop2">#00000000</Color>
+            <Color x:Key="Color.FloorStop3">#66000000</Color>
+            <Color x:Key="Color.FloorStop4">#22000000</Color>
+            <Color x:Key="Color.FloorStop5">#00000000</Color>
+            <x:Double x:Key="Floor.Offset1">0.00</x:Double>
+            <x:Double x:Key="Floor.Offset2">0.20</x:Double>
+            <x:Double x:Key="Floor.Offset3">0.45</x:Double>
+            <x:Double x:Key="Floor.Offset4">0.85</x:Double>
+            <x:Double x:Key="Floor.Offset5">1.00</x:Double>
+            <Color x:Key="Color.Border">#3A3A3A</Color>
+            <Color x:Key="Color.BorderStrong">#4A4A4A</Color>
+            <Color x:Key="Color.TextPrimary">#FFFFFF</Color>
+            <Color x:Key="Color.TextSecondary">#A0A0A0</Color>
+            <Color x:Key="Color.TextMuted">#707070</Color>
+            <Color x:Key="Color.TextOnPrimary">#0A0A0A</Color>
+            <Color x:Key="Color.OverlayBackdrop">#CC000000</Color>
+
+            <BoxShadows x:Key="Shadow.Card">0 8 24 0 #CC000000</BoxShadows>
+            <BoxShadows x:Key="Shadow.CardHover">0 4 16 0 #80000000</BoxShadows>
+            <BoxShadows x:Key="Shadow.Overlay">0 8 32 0 #A0000000</BoxShadows>
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- ============================================================
+         BRUSH WRAPPERS (theme-aware)
+         ============================================================ -->
+    <SolidColorBrush x:Key="Brush.Background"        Color="{DynamicResource Color.Background}" />
+    <SolidColorBrush x:Key="Brush.Surface"           Color="{DynamicResource Color.Surface}" />
+    <SolidColorBrush x:Key="Brush.SurfaceElevated"   Color="{DynamicResource Color.SurfaceElevated}" />
+    <SolidColorBrush x:Key="Brush.SurfaceMuted"      Color="{DynamicResource Color.SurfaceMuted}" />
+    <SolidColorBrush x:Key="Brush.Border"            Color="{DynamicResource Color.Border}" />
+    <SolidColorBrush x:Key="Brush.BorderStrong"      Color="{DynamicResource Color.BorderStrong}" />
+    <SolidColorBrush x:Key="Brush.TextPrimary"       Color="{DynamicResource Color.TextPrimary}" />
+    <SolidColorBrush x:Key="Brush.TextSecondary"     Color="{DynamicResource Color.TextSecondary}" />
+    <SolidColorBrush x:Key="Brush.TextMuted"         Color="{DynamicResource Color.TextMuted}" />
+    <SolidColorBrush x:Key="Brush.TextOnPrimary"     Color="{DynamicResource Color.TextOnPrimary}" />
+    <SolidColorBrush x:Key="Brush.OverlayBackdrop"   Color="{DynamicResource Color.OverlayBackdrop}" />
+
+    <!-- ============================================================
+         BORDER (thin / strong) - for "lean" no-shadow style
+         To disable thin border: set Border.Thickness.Thin value to 0.
+         ============================================================ -->
+    <Thickness x:Key="Border.Thickness.None">0</Thickness>
+    <Thickness x:Key="Border.Thickness.Thin">1</Thickness>
+    <SolidColorBrush x:Key="Border.ThinBrush"        Color="{DynamicResource Color.Border}" />
+    <SolidColorBrush x:Key="Border.ThinBrushStrong"  Color="{DynamicResource Color.BorderStrong}" />
+
+    <!-- ============================================================
+         RADII
+         ============================================================ -->
+    <CornerRadius x:Key="Radius.None">0</CornerRadius>
+    <CornerRadius x:Key="Radius.Sm">4</CornerRadius>
+    <CornerRadius x:Key="Radius.Md">8</CornerRadius>
+    <CornerRadius x:Key="Radius.Lg">12</CornerRadius>
+    <CornerRadius x:Key="Radius.Pill">999</CornerRadius>
+
+    <!-- ============================================================
+         SPACING
+         ============================================================ -->
+    <Thickness x:Key="Spacing.Xs">2</Thickness>
+    <Thickness x:Key="Spacing.Sm">4</Thickness>
+    <Thickness x:Key="Spacing.Md">8</Thickness>
+    <Thickness x:Key="Spacing.Lg">12</Thickness>
+    <Thickness x:Key="Spacing.Xl">16</Thickness>
+
+    <!-- Convenience padding tokens -->
+    <Thickness x:Key="Padding.Card">12</Thickness>
+    <Thickness x:Key="Padding.CardInfo">8,6,8,8</Thickness>
+    <Thickness x:Key="Padding.Overlay">20</Thickness>
+    <Thickness x:Key="Padding.ThinBorder">1</Thickness>
+
+    <!-- ============================================================
+         TYPOGRAPHY
+         ============================================================ -->
+    <FontFamily x:Key="Font.Default">Inter, Segoe UI</FontFamily>
+    <x:Double x:Key="FontSize.Xs">11</x:Double>
+    <x:Double x:Key="FontSize.Sm">12</x:Double>
+    <x:Double x:Key="FontSize.Md">13</x:Double>
+    <x:Double x:Key="FontSize.Lg">15</x:Double>
+    <x:Double x:Key="FontSize.Xl">18</x:Double>
+
+    <!-- ============================================================
+         SEMANTIC ALIASES (for new views: cards, overlay)
+         ============================================================ -->
+    <!-- Card -->
+    <!-- Diagonal Linear (top-left = light, bottom-right = shadow). Avalonia 11.2.3 RadialGradientBrush mis-renders Center/Radius; Linear is reliable. -->
+    <LinearGradientBrush x:Key="Card.ImageBackground" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="{DynamicResource Color.CardImageBgTop}"    Offset="0" />
+        <GradientStop Color="{DynamicResource Color.CardImageBgBottom}" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Card.InfoBackground"  Color="{DynamicResource Color.Surface}" />
+    <SolidColorBrush x:Key="Card.InfoForeground"  Color="{DynamicResource Color.TextPrimary}" />
+    <SolidColorBrush x:Key="Card.TitleForeground" Color="{DynamicResource Color.TextPrimary}" />
+    <SolidColorBrush x:Key="Card.MetaForeground"  Color="{DynamicResource Color.TextSecondary}" />
+    <CornerRadius x:Key="Card.CornerRadius">8</CornerRadius>
+
+    <!-- Overlay -->
+    <SolidColorBrush x:Key="Overlay.Backdrop"     Color="{DynamicResource Color.OverlayBackdrop}" />
+    <SolidColorBrush x:Key="Overlay.Surface"      Color="{DynamicResource Color.SurfaceElevated}" />
+    <CornerRadius x:Key="Overlay.CornerRadius">12</CornerRadius>
+
+</ResourceDictionary>

@@ -1,0 +1,28 @@
+[2026-12-07 15:21:22] projectRoot = D:\AI\MiniCodex
+[2026-12-07 15:21:22] target      = D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardViewModel.cs
+[2026-12-07 15:21:22] STEP 1: backup ModelCardViewModel.cs
+[2026-12-07 15:21:22]   backed up -> D:\AI\MiniCodex\patches\0.8.16a1.1-fix-using\backup\ModelCardViewModel.cs.bak_0.8.16a1.1-fix-using
+[2026-12-07 15:21:22] STEP 2: pre-flight checks
+[2026-12-07 15:21:22]   gate1: 'using MiniCodex.App.Services;' count = 1 (must be 1)
+[2026-12-07 15:21:22]   gate2: 'using System.Collections.ObjectModel;' count = 0 (must be 0)
+[2026-12-07 15:21:22] STEP 3: insert using System.Collections.ObjectModel;
+[2026-12-07 15:21:22]   inserted [using directive]
+[2026-12-07 15:21:22]   wrote D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\ModelCardViewModel.cs
+[2026-12-07 15:21:22] STEP 4: build gatekeeper (App.csproj, Debug)
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
+  MiniCodex.Core -> D:\AI\MiniCodex\src\MiniCodex.Core\bin\Debug\net8.0\MiniCodex.Core.dll
+  MiniCodex.Data -> D:\AI\MiniCodex\src\MiniCodex.Data\bin\Debug\net8.0\MiniCodex.Data.dll
+  MiniCodex.Render -> D:\AI\MiniCodex\src\MiniCodex.Render\bin\Debug\net8.0\MiniCodex.Render.dll
+  MiniCodex.App -> D:\AI\MiniCodex\src\MiniCodex.App\bin\Debug\net8.0\MiniCodex.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:02.97
+[2026-12-07 15:21:26]   build OK
+[2026-12-07 15:21:26] STEP 5: CHANGELOG prepend entry + marker
+[2026-12-07 15:21:26]   prepended entry + marker
+[2026-12-07 15:21:26] 
+[2026-12-07 15:21:26] === patch 0.8.16a1.1-fix-using DONE ===

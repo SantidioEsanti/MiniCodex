@@ -1,0 +1,8 @@
+﻿[2026-11-10 20:25:11] [INFO] Патч 0.2.2a стартует.
+[2026-11-10 20:25:11] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.2.2a_20261110_202511
+[2026-11-10 20:25:11] [INFO] created: patches\0.2.2a\README.md
+[2026-11-10 20:25:11] [INFO] Backup: src\MiniCodex.Tests\Render\PreviewRendererTests.cs -> D:\AI\MiniCodex\backups\0.2.2a_20261110_202511\src\MiniCodex.Tests\Render\PreviewRendererTests.cs
+[2026-11-10 20:25:11] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.2.2a_20261110_202511\CHANGELOG.md
+[2026-11-10 20:25:11] [INFO] updated: src\MiniCodex.Tests\Render\PreviewRendererTests.cs (yaw 90f → 37f)
+[2026-11-10 20:25:11] [INFO] CHANGELOG.md: добавлена запись 0.2.2a.
+[2026-11-10 20:25:11] [INFO] Патч 0.2.2a успешно завершён.

@@ -1,0 +1,7 @@
+﻿[09:08:47] === MiniCodex patch 0.5.9a.2.2 ===
+[09:08:47] STEP 1: Backup
+[09:08:47]   backup: tools/get-context.ps1
+[09:08:47]   loaded: 14851 chars
+[09:08:47] STEP 2: Rename $Anchor -> $Exact
+[09:08:47]   replaced 8 occurrences of $Anchor
+[09:08:47] STEP 3: Rename ParameterSetName 'Anchor' -> 'Exact'

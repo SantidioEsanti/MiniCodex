@@ -1,0 +1,35 @@
+﻿[2026-11-10 21:44:25] [INFO] Патч 0.4.0 стартует.
+[2026-11-10 21:44:25] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.4.0_20261110_214425
+[2026-11-10 21:44:25] [INFO] Backup: src\MiniCodex.App\AppServices.cs -> D:\AI\MiniCodex\backups\0.4.0_20261110_214425\src\MiniCodex.App\AppServices.cs
+[2026-11-10 21:44:25] [INFO] Backup: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs -> D:\AI\MiniCodex\backups\0.4.0_20261110_214425\src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-10 21:44:25] [INFO] Backup: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs -> D:\AI\MiniCodex\backups\0.4.0_20261110_214425\src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-10 21:44:25] [INFO] Backup: src\MiniCodex.App\Views\MainWindow.axaml -> D:\AI\MiniCodex\backups\0.4.0_20261110_214425\src\MiniCodex.App\Views\MainWindow.axaml
+[2026-11-10 21:44:25] [INFO] Backup: src\MiniCodex.App\Views\ModelCardView.axaml -> D:\AI\MiniCodex\backups\0.4.0_20261110_214425\src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-10 21:44:25] [INFO] Backup: src\MiniCodex.App\App.axaml -> D:\AI\MiniCodex\backups\0.4.0_20261110_214425\src\MiniCodex.App\App.axaml
+[2026-11-10 21:44:25] [INFO] Backup: lang\en.json -> D:\AI\MiniCodex\backups\0.4.0_20261110_214425\lang\en.json
+[2026-11-10 21:44:25] [INFO] Backup: lang\ru.json -> D:\AI\MiniCodex\backups\0.4.0_20261110_214425\lang\ru.json
+[2026-11-10 21:44:25] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.4.0_20261110_214425\CHANGELOG.md
+[2026-11-10 21:44:25] [INFO] Backup: src\MiniCodex.App\MiniCodex.App.csproj -> D:\AI\MiniCodex\backups\0.4.0_20261110_214425\src\MiniCodex.App\MiniCodex.App.csproj
+[2026-11-10 21:44:25] [INFO] updated: src\MiniCodex.App\MiniCodex.App.csproj (Microsoft.Win32.Registry)
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.App\ViewModels\SettingsViewModel.cs
+[2026-11-10 21:44:25] [INFO] updated: src\MiniCodex.App\AppServices.cs
+[2026-11-10 21:44:25] [INFO] updated: src\MiniCodex.App\ViewModels\ModelCardPageViewModel.cs
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.Tests\Services\IntegrationServiceTests.cs
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.App\ViewModels\IntegrationAppRowViewModel.cs
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.Core\Services\IntegrationService.cs
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.App\Views\SettingsView.axaml.cs
+[2026-11-10 21:44:25] [INFO] updated: src\MiniCodex.App\App.axaml
+[2026-11-10 21:44:25] [INFO] updated: lang\en.json
+[2026-11-10 21:44:25] [INFO] updated: src\MiniCodex.App\Views\MainWindow.axaml
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.App\Services\WindowsRegistryProbe.cs
+[2026-11-10 21:44:25] [INFO] updated: lang\ru.json
+[2026-11-10 21:44:25] [INFO] updated: src\MiniCodex.App\ViewModels\MainWindowViewModel.cs
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.App\Views\SettingsView.axaml
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.Core\Services\IntegrationCatalog.cs
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.Core\Services\IIntegrationService.cs
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.Core\Models\IntegrationApp.cs
+[2026-11-10 21:44:25] [INFO] created: patches\0.4.0\README.md
+[2026-11-10 21:44:25] [INFO] created: src\MiniCodex.Core\Services\IIntegrationProbe.cs
+[2026-11-10 21:44:25] [INFO] updated: src\MiniCodex.App\Views\ModelCardView.axaml
+[2026-11-10 21:44:25] [INFO] CHANGELOG.md: добавлена запись 0.4.0.
+[2026-11-10 21:44:25] [INFO] Патч 0.4.0 успешно завершён.

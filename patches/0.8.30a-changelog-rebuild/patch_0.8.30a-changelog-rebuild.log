@@ -1,0 +1,13 @@
+﻿[2026-12-19 20:49:39] projectRoot = D:\AI\MiniCodex
+[2026-12-19 20:49:39] changelog   = D:\AI\MiniCodex\CHANGELOG.md
+[2026-12-19 20:49:39] patchesArch = D:\AI\MiniCodex\CHANGELOG.patches.md
+[2026-12-19 20:49:39] STEP 1: backup
+[2026-12-19 20:49:39]   backed up CHANGELOG.md
+[2026-12-19 20:49:39] STEP 2: read current state
+[2026-12-19 20:49:39]   nl=CRLF
+[2026-12-19 20:49:39]   total lines: 494
+[2026-12-19 20:49:39] STEP 3: locate anchors
+[2026-12-19 20:49:39]   unrelIdx    = -1
+[2026-12-19 20:49:39]   headerIdx   = 178
+[2026-12-19 20:49:39]   relStartIdx = 185
+[2026-12-19 20:49:39]   anchors-found : FAIL
