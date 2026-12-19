@@ -3,7 +3,7 @@
 Date: 2026-12-19
 Project version: 0.3.7 (released on GitHub)
 Status: 60/60 tests passed; latest patch build OK (App.csproj -c Debug, R22)
-Companion doc: docs/PATCH_FORMAT.md v1.3 (rules R1-R30)
+Companion doc: docs/PATCH_FORMAT.md v1.3 (rules R1-R33)
 
 ---
 
@@ -93,6 +93,37 @@ Fix-rate on modularization: 4/10 (40%) overall, but 0/6 on stable core patches (
 - 0.7.0g.2: completed restore, fixed build gatekeeper (App.csproj, not Tests.csproj), added R22.
 
 Critical finding (R22): Tests.csproj does NOT reference App.csproj. 0.7.0c-g "build OK" verified only Core/Data/Render. UI compilation was unverified from 0.7.0c until 0.7.0g.2. Fixed by building App.csproj in every patch.
+## 2.3. Session 2026-12-19 (0.3.7 release)
+
+Goal: UX polish (Settings + Lightbox) and backlog closure.
+
+Patches (20 + fixes): 0.8.27a-d (Settings UX), 0.8.28a-f.3 (Lightbox + hover thumb fix), 0.8.29a/b (plural forms), 0.8.29c (release v0.3.7 sync), 0.8.30a.2 (CHANGELOG rebuild), 0.8.30b (this - session close).
+
+Delivered:
+- Settings UX (Iteration 2): colored status badges (Not found/Auto/Manual), path placeholder, short path with tooltip, primary Re-detect + Clear all.
+- Lightbox (Iteration 3): 2 groups (Reference/Photo), arrow buttons, glassmorphism info panel, keyboard (arrows + Esc), auto-hide (3s + 250ms fade), wheel zoom to center (0.5x-5x) + double-click reset.
+- Hover thumbnails fixed (Bitmap was created off UI thread; now created on background, assigned via Dispatcher.UIThread).
+- Plural forms: RU (correct 1/2-4/5+ forms with 11-14 exceptions), EN (1 file / N files) for polygons/files counters.
+- CHANGELOG rebuilt in Keep-a-Changelog format (0.3.7, 0.3.6, 0.3.5, 0.3.0, 0.2.0, 0.1.3, 0.1.2, 0.1.0); patch records moved to CHANGELOG.patches.md.
+- Release packaging: tools/prepare_release_037.ps1 + tools/pack_release_037.ps1; published v0.3.7 win-x64 zip (45.61 MB, SHA256 1A05D9A0...).
+- HANDOFF.md: Companion doc bumped to rules R1-R33.
+
+Version: 0.3.6 -> 0.3.7 (released on GitHub).
+
+Fix-rate: ~5/20 overall, including 3 attempts on hover-thumb (R17: full file rewrite succeeded) and 2 on CHANGELOG rebuild (mixed line endings broke -split; R17: ReadAllLines).
+
+Lessons (new, to add to PATCH_FORMAT.md in next session):
+- R17 confirmed: 3 fails on same root cause -> change approach (full file rewrite for small files).
+- Mixed line endings in CHANGELOG broke -split "\r\n"; use [System.IO.File]::ReadAllLines.
+- PowerShell: Write-Host "..." -f (...) parses -f as -ForegroundColor; use Write-Host ("..." -f (...)).
+- $path: in double-quoted string is scoped-var parse error; use ${path}:.
+
+Next (from this session, not yet done):
+- Iteration 4 (model card): Scale/Manual UX confusion, clickable (Settings) link in Editor row, numeric value for Shadow softness slider.
+- Theme.json reflection (enabled + strength) as user-editable toggles (like ShadowEnabled).
+- Glassmorphism extension (clarify scope: cards, background, etc.).
+- Full locale-aware pluralization across all counters (currently only polygons/files).
+
 ## 3. Key lessons (for next session)
 
 ### R16 - Smoke tests before delivering a tool

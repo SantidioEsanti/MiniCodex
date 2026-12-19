@@ -409,3 +409,10 @@ The canonical per-patch logs are in `patches/*/patch_*.log`.
 - Merge logic ensures existing user theme.json is safely upgraded with new keys without overwriting custom values.
 
 <!-- patch 0.8.26a-theme-json-full applied -->
+
+## 0.8.30b-session-close (docs-only, not in main CHANGELOG)
+
+- HANDOFF.md: added section 2.3 (Session 2026-12-19 - 0.3.7 release).
+- HANDOFF.md: Companion doc bumped to rules R1-R33.
+
+<!-- patch 0.8.30b-session-close applied -->
