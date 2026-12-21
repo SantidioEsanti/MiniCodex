@@ -167,6 +167,22 @@
         <Style Selector="ComboBoxItem:selected /template/ ContentPresenter">
             <Setter Property="Background" Value="#E67E22"/>
         </Style>
+        <Style Selector="TreeViewItem">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FocusAdorner" Value="{x:Null}"/>
+        </Style>
+        <Style Selector="TreeViewItem:selected /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="#E67E22"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+        <Style Selector="TreeViewItem:selected /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="Background" Value="#E67E22"/>
+        </Style>
+        <Style Selector="TreeViewItem:selected">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
 
         <Style Selector="Border.elevated">
             <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>

@@ -1045,3 +1045,101 @@ Lessons (R45 candidate, new in this session):
 R43: post-verify uses -contains (count-explicit, CRLF-safe).
 R44: marker ASCII-only.
 R38: marker .Replace(2026-12-21 13:39:36), no -f.
+
+### 0.8.32b-light-theme-fix.1 - 2026-12-21 13:55:04
+
+Light theme UX fixes from external audit - COMPLETED (chain .32b -> .32b.1).
+
+Chain history:
+- .32b FAIL at STEP 1 pre-flight: #E67E22 count = 9, expected 3.
+       My assumption was wrong - amber appears 9 times in App.axaml:
+         - SystemAccentColor (Light)
+         - SystemAccentColorBrush (Light)
+         - SystemAccentColor (Dark)
+         - SystemAccentColorBrush (Dark)
+         - TextBox SelectionBrush
+         - Button.statusActive Background
+         - ListBoxItem:selected /template/ ContentPresenter
+         - ListBoxItem:selected
+         - ComboBoxItem:selected /template/ ContentPresenter
+       Nothing written (pre-flight failed before backup).
+- .32b.1 FINAL: pre-flight #E67E22 count = 9 (was 3), post-verify = 11 (was 5).
+       All other STEPs identical.
+
+Changes:
+- App.axaml: added TreeViewItem:selected styles (amber #E67E22 bg + White fg),
+  fixing blue selection in sidebar (Light theme) - now amber, consistent with Dark
+  and with ListBoxItem:selected / ComboBoxItem:selected.
+- SettingsView.axaml: 3 mono readouts (blur/dim-light/dim-dark) switched
+  Brush.TextMuted -> SystemControlForegroundBaseMediumHighBrush
+  (Light: #666666 vs #8A8A8A, Dark: #999999 vs #707070).
+- ModelCardView.axaml: 1 mono readout (MinLambertValueText) same change.
+
+Not touched (deferred to next patches):
+- Preview background for Light theme (cyclorama darker) - needs cache regeneration
+- Inactive TabItem contrast in Settings - subjective
+- Scale dropdown/manual single source of truth - separate patch
+- Status icons need labels/tooltips/legend - separate patch
+- Preview white models on light gradient - B5 deferred
+
+R44: marker ASCII-only.
+R43: post-verify explicit counts (11 / 3 / 1).
+R38: marker .Replace(2026-12-21 13:55:04).
+R45: no regex $ anchors (used literal string Replace + explicit count).
+
+Testing:
+- Light theme + Library -> sidebar "All models" is amber now (was blue)
+- Light/Dark + Settings -> mono readouts (blur/dim) darker (Light) / lighter (Dark)
+- Light/Dark + ModelCard -> MinLambertValueText darker/lighter
+
+### 0.8.32b-light-theme-fix.2 - 2026-12-21 14:03:37
+
+Fix TreeView selected state after .32b.1 (sidebar "All models" looked bad).
+
+Screenshot issues after .32b.1:
+- Double highlight: amber fill + blue frame around it
+- Square corners (did not match rounded ListBoxItem:selected style)
+
+Root causes:
+- .32b.1 set amber Background on BOTH TreeViewItem:selected (root) AND
+  /template/ ContentPresenter#PART_HeaderPresenter. Result: double paint.
+- Blue border was not from our amber - it was from FocusAdorner (shown
+  when selected item receives focus after click) AND/OR from FluentTheme's
+  default BorderBrush on Border#PART_LayoutRoot when :selected.
+- No CornerRadius set - TreeViewItem default is square (ListBoxItem had
+  base style with CornerRadius=8 from earlier).
+
+Changes (App.axaml):
+- Base TreeViewItem style (new):
+  CornerRadius = 8
+  FocusAdorner = {x:Null}   (kill blue focus border)
+- TreeViewItem:selected /template/ Border#PART_LayoutRoot (new):
+  Background = #E67E22
+  BorderBrush = Transparent
+  BorderThickness = 0
+  CornerRadius = 8
+- TreeViewItem:selected /template/ ContentPresenter#PART_HeaderPresenter (kept as fallback):
+  Background = #E67E22
+- TreeViewItem:selected (simplified):
+  Foreground = White  (no Background - moved to PART_LayoutRoot)
+
+Why both PART_LayoutRoot AND ContentPresenter styles kept:
+- PART_LayoutRoot is the real container in FluentTheme; override there
+  kills the theme's default border/selection.
+- ContentPresenter style is a fallback if PART_LayoutRoot does not exist
+  in some template variant. Same amber = no visual double.
+
+Expected result:
+- Sidebar "All models" -> amber rounded fill, white text, no border,
+  no blue outline, matches ListBoxItem:selected look.
+
+Not touched:
+- Preview background light theme (cyclorama) - needs cache regen, separate
+- Inactive TabItem contrast - deferred
+- Scale dropdown/manual single source - separate
+- Status icon tooltips/legend - separate
+
+R43: explicit counts + unique anchors.
+R44: marker ASCII-only.
+R38: marker .Replace(2026-12-21 14:03:37).
+R45: no regex $ anchors.

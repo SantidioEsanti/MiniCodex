@@ -25,7 +25,7 @@
                 <TextBlock Text="{Binding MinLambertValueText}"
                            Width="32" TextAlignment="Right"
                            FontFamily="Cascadia Mono,Consolas,monospace" FontSize="12"
-                           Foreground="{DynamicResource Brush.TextMuted}"
+                           Foreground="{DynamicResource SystemControlForegroundBaseMediumHighBrush}"
                            VerticalAlignment="Center"/>
                 <CheckBox Content="{Binding LabelWireframe}" IsChecked="{Binding WireframeMode}" VerticalAlignment="Center"/>
                 </StackPanel>

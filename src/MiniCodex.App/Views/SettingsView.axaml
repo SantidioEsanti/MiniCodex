@@ -82,7 +82,7 @@
                                 <Slider Value="{Binding BackgroundBlurRadius, Mode=TwoWay}" Minimum="0" Maximum="100" Width="200" VerticalAlignment="Center"/>
                                 <TextBlock Text="{Binding BackgroundBlurText}" VerticalAlignment="Center" Width="40" TextAlignment="Right"
                                            FontFamily="Cascadia Mono,Consolas,monospace" FontSize="12"
-                                           Foreground="{DynamicResource Brush.TextMuted}"/>
+                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumHighBrush}"/>
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
@@ -90,7 +90,7 @@
                                 <Slider Value="{Binding BackgroundDimLight, Mode=TwoWay}" Minimum="0" Maximum="1" Width="200" VerticalAlignment="Center"/>
                                 <TextBlock Text="{Binding BackgroundDimLightText}" VerticalAlignment="Center" Width="40" TextAlignment="Right"
                                            FontFamily="Cascadia Mono,Consolas,monospace" FontSize="12"
-                                           Foreground="{DynamicResource Brush.TextMuted}"/>
+                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumHighBrush}"/>
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
@@ -98,7 +98,7 @@
                                 <Slider Value="{Binding BackgroundDimDark, Mode=TwoWay}" Minimum="0" Maximum="1" Width="200" VerticalAlignment="Center"/>
                                 <TextBlock Text="{Binding BackgroundDimDarkText}" VerticalAlignment="Center" Width="40" TextAlignment="Right"
                                            FontFamily="Cascadia Mono,Consolas,monospace" FontSize="12"
-                                           Foreground="{DynamicResource Brush.TextMuted}"/>
+                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumHighBrush}"/>
                             </StackPanel>
                         </StackPanel>
                     </ScrollViewer>
