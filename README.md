@@ -1,13 +1,14 @@
 # MiniCodex
 
-**Portable 3D model library for artists, collectors, and 3D printing enthusiasts.**
+**Portable 3D model library & miniature catalog for artists, tabletop gamers, collectors, and 3D printing enthusiasts.**
 
 Status: v0.3.8 | Platform: Windows x64 | License: MIT
 
 MiniCodex is a portable Windows desktop application for cataloging 3D models
-(STL, OBJ, 3MF, PLY) with a unified model card, associations (references,
-renders, photos of finished work, print profiles), tags, search, built-in
-3D viewer, and scale converter.
+(STL, OBJ, 3MF, PLY) — a miniature catalog and model library in one tool.
+It combines a unified model card, associations (references, renders, photos of
+finished work, print profiles), tags, search, a built-in 3D viewer, and a scale
+converter. Ideal for tabletop miniature hobbyists, painters, and 3D printing.
 
 ## Screenshots
 
