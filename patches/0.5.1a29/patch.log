@@ -1,8 +1,0 @@
-﻿[2026-11-13 17:19:26] Starting patch 0.5.1a29 - Custom SVG icons for Status buttons
-[2026-11-13 17:19:26] Backed up D:\AI\MiniCodex\src\MiniCodex.App\App.axaml to D:\AI\MiniCodex\backups\0.5.1a29_20261113_171926\App.axaml
-[2026-11-13 17:19:26] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\ModelCardView.axaml to D:\AI\MiniCodex\backups\0.5.1a29_20261113_171926\ModelCardView.axaml
-[2026-11-13 17:19:26] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a29_20261113_171926\CHANGELOG.md
-[2026-11-13 17:19:26] App.axaml updated with StreamGeometry icons.
-[2026-11-13 17:19:26] ModelCardView.axaml updated with PathIcon.
-[2026-11-13 17:19:26] CHANGELOG.md updated.
-[2026-11-13 17:19:26] Patch 0.5.1a29 completed successfully.

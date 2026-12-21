@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:views="clr-namespace:MiniCodex.App.Views"
              xmlns:vm="clr-namespace:MiniCodex.App.ViewModels"
@@ -9,7 +9,8 @@
              Normal content (hidden when fullscreen overlay is open)
              ============================================================ -->
         <Grid RowDefinitions="Auto,Auto,*" IsVisible="{Binding !IsFullScreenOpen}">
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="8">
+            <Border Grid.Row="0" Classes="glass" Margin="8" Padding="8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button Content="{Binding BackButtonText}" Command="{Binding GoBackCommand}"/>
                 <TextBlock Text="{Binding SaveStatusText}" VerticalAlignment="Center"
                            Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
@@ -21,25 +22,57 @@
                            Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
                 <TextBlock Text="{Binding LabelMinLambert}" VerticalAlignment="Center" Margin="12,0,4,0"/>
                 <Slider Value="{Binding MinLambertValue}" Minimum="0" Maximum="1" Width="100" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding MinLambertValueText}"
+                           Width="32" TextAlignment="Right"
+                           FontFamily="Cascadia Mono,Consolas,monospace" FontSize="12"
+                           Foreground="{DynamicResource Brush.TextMuted}"
+                           VerticalAlignment="Center"/>
                 <CheckBox Content="{Binding LabelWireframe}" IsChecked="{Binding WireframeMode}" VerticalAlignment="Center"/>
-            </StackPanel>
+                </StackPanel>
+            </Border>
 
-            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="8,0,8,4" IsVisible="{Binding HasAnyIntegration}">
+            <Border Grid.Row="1" Classes="glass" Margin="8,0,8,4" Padding="8,4" IsVisible="{Binding HasAnyIntegration}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
                 <TextBlock Text="{Binding SlicerLabel}" VerticalAlignment="Center"/>
                 <ComboBox ItemsSource="{Binding AvailableSlicers}" SelectedItem="{Binding SelectedSlicer}"
                           DisplayMemberBinding="{Binding DisplayName}" Width="180" IsVisible="{Binding HasSlicers}"/>
                 <Button Content="{Binding OpenInSlicerText}" Command="{Binding LaunchInSlicerCommand}"
                         IsEnabled="{Binding CanLaunchSlicer}" IsVisible="{Binding HasSlicers}"/>
-                <TextBlock Text="{Binding NoSlicerText}" VerticalAlignment="Center" Foreground="#888"
-                           IsVisible="{Binding !HasSlicers}"/>
+                <Button Content="{Binding NoSlicerText}"
+                        Command="{Binding OpenSettingsCommand}"
+                        IsVisible="{Binding !HasSlicers}"
+                        VerticalAlignment="Center">
+                    <Button.Styles>
+                        <Style Selector="Button">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Foreground" Value="#5B5BD6"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                        </Style>
+                    </Button.Styles>
+                </Button>
                 <TextBlock Text="{Binding EditorLabel}" VerticalAlignment="Center" Margin="16,0,0,0"/>
                 <ComboBox ItemsSource="{Binding AvailableEditors}" SelectedItem="{Binding SelectedEditor}"
                           DisplayMemberBinding="{Binding DisplayName}" Width="180" IsVisible="{Binding HasEditors}"/>
                 <Button Content="{Binding OpenInEditorText}" Command="{Binding LaunchInEditorCommand}"
                         IsEnabled="{Binding CanLaunchEditor}" IsVisible="{Binding HasEditors}"/>
-                <TextBlock Text="{Binding NoEditorText}" VerticalAlignment="Center" Foreground="#888"
-                           IsVisible="{Binding !HasEditors}"/>
-            </StackPanel>
+                <Button Content="{Binding NoEditorText}"
+                        Command="{Binding OpenSettingsCommand}"
+                        IsVisible="{Binding !HasEditors}"
+                        VerticalAlignment="Center">
+                    <Button.Styles>
+                        <Style Selector="Button">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Foreground" Value="#5B5BD6"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                        </Style>
+                    </Button.Styles>
+                </Button>
+                </StackPanel>
+            </Border>
 
             <Grid Grid.Row="2" ColumnDefinitions="480,*" Margin="8">
                 <Grid Grid.Column="0" RowDefinitions="*,Auto" Margin="0,0,8,0">
@@ -52,7 +85,7 @@
                             Pitch="{Binding ViewerPitch, Mode=TwoWay}"/>
                     </Border>
 
-                    <Border Grid.Row="1" Classes="elevated" Margin="0,8,0,0" Padding="12">
+                    <Border Grid.Row="1" Classes="glass" Margin="0,8,0,0" Padding="12">
                         <StackPanel Spacing="6">
                             <TextBox Text="{Binding Title}" Watermark="{Binding LabelTitle}"/>
                             <TextBox Text="{Binding Author}" Watermark="{Binding LabelAuthor}"/>
@@ -100,8 +133,8 @@
                     </Border>
                 </Grid>
 
-                <Border Grid.Column="1" Classes="elevated">
-                    <TabControl SelectedIndex="{Binding SelectedTabIndex}">
+                <Border Grid.Column="1" Classes="glass">
+                    <TabControl SelectedIndex="{Binding SelectedTabIndex}" Background="Transparent">
                         <TabItem Header="{Binding TabAssociationsHeader}">
                             <Grid RowDefinitions="Auto,*">
                                 <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="6" Margin="6">
@@ -392,10 +425,20 @@
                                         <TextBox Text="{Binding ManualScaleText}" Width="80" Watermark="1:24"/>
                                         <Button Content="Apply" Command="{Binding ApplyManualScaleCommand}"/>
                                     </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,8,0,4">
+                                        <TextBlock Text="{Binding ScaleModeLabel}" VerticalAlignment="Center"/>
+                                        <RadioButton GroupName="ScaleInputMode"
+                                                     IsChecked="{Binding FromRealHeight, Mode=TwoWay}"
+                                                     Content="{Binding ScaleModeFromRealHeightLabel}"/>
+                                        <RadioButton GroupName="ScaleInputMode"
+                                                     IsChecked="{Binding FromModelHeight, Mode=TwoWay}"
+                                                     Content="{Binding ScaleModeFromModelHeightLabel}"/>
+                                    </StackPanel>
+
                                     <TextBlock Text="Real prototype height (mm):"/>
-                                    <TextBox Text="{Binding RealHeightMmText}" Width="150"/>
+                                    <TextBox Text="{Binding RealHeightMmText}" Width="150" IsEnabled="{Binding IsRealHeightInputEnabled}"/>
                                     <TextBlock Text="Model height (mm):"/>
-                                    <TextBox Text="{Binding ModelHeightMmText}" Width="150"/>
+                                    <TextBox Text="{Binding ModelHeightMmText}" Width="150" IsEnabled="{Binding IsModelHeightInputEnabled}"/>
                                     <TextBlock Text="{Binding ScaleStatus}" Foreground="#888" FontStyle="Italic"/>
                                 </StackPanel>
                             </ScrollViewer>

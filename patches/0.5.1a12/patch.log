@@ -1,6 +1,0 @@
-﻿[2026-11-13 14:55:33] Starting patch 0.5.1a12 - Reset tag filter on Back navigation
-[2026-11-13 14:55:33] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\MainWindowViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a12_20261113_145533\MainWindowViewModel.cs
-[2026-11-13 14:55:33] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a12_20261113_145533\CHANGELOG.md
-[2026-11-13 14:55:33] Updated onBack logic in MainWindowViewModel.
-[2026-11-13 14:55:33] CHANGELOG.md updated.
-[2026-11-13 14:55:33] Patch 0.5.1a12 completed successfully.

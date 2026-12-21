@@ -1,9 +1,0 @@
-﻿[2026-11-13 17:23:03] Starting patch 0.5.1a32 - Restore App.axaml and safely inject SVG icons
-[2026-11-13 17:23:04] Backed up D:\AI\MiniCodex\src\MiniCodex.App\App.axaml to D:\AI\MiniCodex\backups\0.5.1a32_20261113_172303\App.axaml
-[2026-11-13 17:23:04] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\ModelCardView.axaml to D:\AI\MiniCodex\backups\0.5.1a32_20261113_172303\ModelCardView.axaml
-[2026-11-13 17:23:04] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a32_20261113_172303\CHANGELOG.md
-[2026-11-13 17:23:04] Restored App.axaml from D:\AI\MiniCodex\backups\0.5.1a29_20261113_171926
-[2026-11-13 17:23:04] App.axaml: Icons injected after ThemeDictionaries.
-[2026-11-13 17:23:04] ModelCardView.axaml updated with PathIcon.
-[2026-11-13 17:23:04] CHANGELOG.md updated.
-[2026-11-13 17:23:04] Patch 0.5.1a32 completed successfully.

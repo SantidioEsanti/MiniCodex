@@ -1,7 +1,0 @@
-﻿[2026-11-13 17:50:04] Starting patch 0.5.1a36 - Duplicate Detection UI and Logic
-[2026-11-13 17:50:04] Backed up D:\AI\MiniCodex\src\MiniCodex.Core\Repositories\IRepositories.cs to D:\AI\MiniCodex\backups\0.5.1a36_20261113_175004\IRepositories.cs
-[2026-11-13 17:50:04] Backed up D:\AI\MiniCodex\src\MiniCodex.Data\Repositories\ModelRepository.cs to D:\AI\MiniCodex\backups\0.5.1a36_20261113_175004\ModelRepository.cs
-[2026-11-13 17:50:04] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a36_20261113_175004\LibraryViewModel.cs
-[2026-11-13 17:50:04] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml to D:\AI\MiniCodex\backups\0.5.1a36_20261113_175004\LibraryView.axaml
-[2026-11-13 17:50:04] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a36_20261113_175004\CHANGELOG.md
-[2026-11-13 17:50:04] IRepositories.cs updated.

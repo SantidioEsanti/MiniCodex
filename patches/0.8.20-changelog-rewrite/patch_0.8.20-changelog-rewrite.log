@@ -1,7 +1,0 @@
-[2026-12-10 20:17:32] projectRoot = D:\AI\MiniCodex
-[2026-12-10 20:17:32] target      = D:\AI\MiniCodex\CHANGELOG.md
-[2026-12-10 20:17:32] STEP 1: backup CHANGELOG.md
-[2026-12-10 20:17:32]   backed up
-[2026-12-10 20:17:32] STEP 2: pre-flight checks
-[2026-12-10 20:17:32]   gate1: Keep-a-Changelog header count = 1 (must be 0)
-[2026-12-10 20:17:32] ASSERT FAILED: CHANGELOG already rewritten - patch may already be applied

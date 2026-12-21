@@ -17,9 +17,11 @@ public partial class ModelCardPageViewModel
             if (Math.Abs(_minLambert - value) < 0.001f) return;
             _minLambert = value;
             Raise();
+            Raise(nameof(MinLambertValueText));
             _ = SaveSettingAsync("Render.MinLambert", value.ToString("F2", CultureInfo.InvariantCulture));
         }
     }
+    public string MinLambertValueText => _minLambert.ToString("F2", CultureInfo.InvariantCulture);
 
     private bool _wireframeMode;
     public bool WireframeMode

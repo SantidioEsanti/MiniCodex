@@ -1,9 +1,0 @@
-﻿[2026-11-14 18:10:43] Patch 0.5.3b.4 started
-[2026-11-14 18:10:43] Pre-flight OK.
-[2026-11-14 18:10:43] Backed up: src\MiniCodex.App\Views\LibraryView.axaml
-[2026-11-14 18:10:43] Backed up: CHANGELOG.md
-[2026-11-14 18:10:43]   replaced: KeyBindings for Rename dialog
-[2026-11-14 18:10:43] Updated: D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml
-[2026-11-14 18:10:43] CHANGELOG.md updated.
-[2026-11-14 18:10:43] Patch 0.5.3b.4 done.
-[2026-11-14 18:10:43] Backup at: D:\AI\MiniCodex\backups\0.5.3b.4_20261114_181043

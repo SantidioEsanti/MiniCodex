@@ -1,8 +1,0 @@
-﻿[17:20:42] STEP 1: Backup
-[17:20:42]   backup: D:\AI\MiniCodex\CHANGELOG.md
-[17:20:42] STEP 2: tools/Test-Patch.ps1
-[17:20:42]   written: D:\AI\MiniCodex\tools\Test-Patch.ps1 (4900 chars)
-[17:20:42] STEP 3: CHANGELOG
-[17:20:42]   CHANGELOG updated
-[17:20:42] === Patch 0.6.0a.1 applied ===
-[17:20:42] Backup: D:\AI\MiniCodex\backups\0.6.0a.1_20261121_172042

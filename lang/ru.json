@@ -57,7 +57,17 @@
                                           "Browse":  "Обзор…",
                                           "Clear":  "Очистить",
                                           "ClearAll":  "Очистить всё"
-                                      }
+                                      },
+                     "Appearance":  {
+                         "SectionHeader":  "Внешний вид",
+                         "BackgroundImage":  "Фоновое изображение",
+                         "NoImage":  "Нет изображения (градиент)",
+                         "Choose":  "Выбрать...",
+                         "Clear":  "Очистить",
+                         "BlurRadius":  "Радиус размытия",
+                         "DimLight":  "Затемнение (светлая)",
+                         "DimDark":  "Затемнение (тёмная)"
+                     }
                  },
     "Library":  {
                     "Title":  "Библиотека",
@@ -297,7 +307,10 @@
                                  },
                  "Scale":  {
                                "InvalidManual":  "Неверный формат масштаба",
-                               "AppliedFormat":  "Применено: 1:{0}"
+                               "AppliedFormat":  "Применено: 1:{0}",
+                               "ModeLabel":  "Режим ввода масштаба",
+                               "ModeFromRealHeight":  "По реальной высоте",
+                               "ModeFromModelHeight":  "По высоте модели"
                            }
              },
     "About":  {

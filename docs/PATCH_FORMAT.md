@@ -125,6 +125,17 @@
 | **R31** | For sync/state patches, use **convergent-set** (desired state, minimal ops) instead of stateful-replace. Be idempotent, no-op if already there. Precedent: 0.8.19 (4 fails on stateful, fixed with convergent). | manual |
 | **R32** | Never use nested triple backticks inside a `.ps1` that will be pasted via chat. Use 4-space indentation for Markdown code blocks. Precedent: 0.8.19 release notes script failed parsing. | manual |
 | **R33** | `dotnet build` inside `.ps1` must use `-p:NuGetAudit=false` to prevent ~150s timeouts if NuGet API is unreachable. Precedent: 0.8.21 hung for 158s. | manual |
+| **R34** | PowerShell trap: `return if (...) { ... } else { ... }` - `if` is statement not expression; PS parses `return` (bare) + command `if` -> "if : not recognized". Fix: `if ($cond) { return ... } return ...`. See also A19. Precedent: 0.8.31a.1. | manual |
+| **R35** | PowerShell trap: `Write-Host "..." -f (...)` parses `-f` as `-ForegroundColor` (not format operator). Wrap expression: `Write-Host ("..." -f (...))`. Precedent: 0.8.29a.1. | manual |
+| **R36** | PowerShell trap: `$path:` in double-quoted string is scoped-var parse error. Use `${path}:` or single quotes. Precedent: 0.8.29a.1. | manual |
+| **R37** | Mixed line endings (CRLF/LF/CR) in large files break `-split "\r\n"`. Use `[System.IO.File]::ReadAllLines()` (any EOL) or normalise first. Precedent: 0.8.30a CHANGELOG rebuild. | manual |
+| **R38** | Never `-f` on template with literal `{...}` (XAML/JSON/code). `{DynamicResource ...}` is parsed as placeholder -> FormatException. Use `.Replace(__TS__, $value)`. Precedent: 0.8.31c STEP 7. | manual |
+| **R39** | Never regex on JSON keys/values (e.g. "AppliedFormat": with backslash-s-star). Fragile with alignment padding (NBSP) - returns 0 matches despite visible text. Use IndexOf/Substring + ConvertFrom-Json validation before save. Precedent: 0.8.31a.3 -> .4. | manual |
+| **R40** | Save-Text immediately after each replace - not batched at end of STEP. Precedent: 0.8.31a.1 STEP 3 save was in-memory only, lost on STEP 4 crash. | manual |
+| **R41** | Never run patch .ps1 directly; always via accept-patch.ps1. Direct run can zero files (0 bytes). Keep backups: they are the recovery lifeline - never delete them. Precedent: 0.8.31a.2 zeroed en/ru; recovered in .5 from .1/.2 backups. | manual |
+| **R42** | On partial-apply recovery, run diagnostic (state-detect: file sizes, marker counts, backup list) BEFORE writing fix patch. Precedent: 0.8.31a.3 diagnostic identified missing radio props + clean XAML/JSON. | manual |
+| **R43** | Post-verify asserts MUST be unique-anchored (context prefix/suffix) OR explicit-count (`Assert-Count`). Bare pattern on generic text hits unrelated occurrences. Precedent: 4 false-positives in one session: 0.8.31i.1 (`BackgroundImageSource` = 3: prop+ctor+handler), 0.8.31k.1 (`OnBrowseBackgroundRequested` = 3: attach+detach+def), 0.8.31m.1 (`<StackPanel Orientation="Horizontal" Spacing="8">` = 2: top-bar + Scale tab), 0.8.31m.2 (`elevated` = 6 not 5). | manual |
+| **R44** | CHANGELOG.patches.md markers are ASCII-only. No Cyrillic, no em-dash (U+2014). Use English or `(ru)` marker for Russian phrases. Precedent: 3 rejections: 0.8.31a.4 (em-dash in comment), 0.8.31c.1 (Russian error text), 0.8.31k.1 (Russian tab header). | manual, accept-patch STEP 3c |
 
 ## 10. Anti-patterns added in v1.2
 
@@ -137,6 +148,16 @@
 | A20 | Cyrillic characters in a .ps1 that edits PATCH_FORMAT.md | accept-patch STEP 3c blocks: "N non-ASCII chars" | Use `[char]` codes or XML entities |
 | A21 | `AppendAllText(path, x)` followed by `WriteAllText(path, oldContent)` on the same file | Append is silently lost (WriteAllText overwrites with stale in-memory copy) | Read once, modify in memory (`$fmt = $fmt + $addition`), single `WriteAllText` |
 | A22 | `Remove-Block` between two unique anchors without verifying what members live between them | Silent member removal (e.g. 0.7.0g STEP 3 removed `_notes`+`Notes` between `StatusPaintedLabel` and `FileRows`; STEP 4 removed `BackButtonText` between `SaveButtonText` and `SaveCommand`). C# compiler catches CS0103 only if symbol is referenced by name - if only `nameof(X)` exists, it still errors; but if symbol is truly unused it compiles silently (latent bug). | Before multi-anchor Remove-Block, run `grep -n "private|public|internal|protected" <file>` and verify the range covers exactly the target domain. Or use per-member Remove-Block. |
+| A23 | `return if (...) { ... } else { ... }` | `if : not recognized as cmdlet` | `if ($cond) { return ... } return ...` (see R34, A19) |
+| A24 | `Write-Host "..." -f (...)` | `-f` treated as `-ForegroundColor` (no format output) | `Write-Host ("..." -f (...))` (see R35) |
+| A25 | `$path:` in double-quoted string | scoped-var parse error | `${path}:` (see R36) |
+| A26 | `$raw -split "\r\n"` on mixed-EOL file | wrong line split (some lines merged/split) | `[System.IO.File]::ReadAllLines()` or normalise first (see R37) |
+| A27 | `$template -f $tsLog` where template contains `{DynamicResource ...}` | FormatException: input string was not in a correct format | `.Replace(__TS__, $value)` (see R38) |
+| A28 | `[regex]::Matches($json, ...)` on keys/values | 0 matches despite visible text (padding/NBSP) | `IndexOf` + `Substring` + `ConvertFrom-Json` check (see R39) |
+| A29 | Batched `Save-Text` at end of STEP | changes lost on crash before save | `Save-Text` immediately after each replace (see R40) |
+| A30 | Direct patch .ps1 run without accept-patch | can zero files (0 bytes) | always via `accept-patch.ps1` (see R41) |
+| A31 | Skipping diagnostic on partial-apply | wastes iterations, patch fixes wrong state | state-detect first (see R42) |
+| A32 | Bare post-verify regex on common patterns (e.g. `Classes="elevated"`, `BackgroundImageSource`, event handler names) | count=N (expected 1) -> post-verify fails, code already applied | Use unique prefix anchor (`private async Task<string?> On...`) or explicit `Assert-Count(N)` (see R43) |
 
 ## 11. Tool status (v1.2)
 

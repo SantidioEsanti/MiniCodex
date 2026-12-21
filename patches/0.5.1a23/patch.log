@@ -1,8 +1,0 @@
-﻿[2026-11-13 16:51:02] Starting patch 0.5.1a23 - Fix WrapPanel layout and UI thread updates
-[2026-11-13 16:51:02] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml to D:\AI\MiniCodex\backups\0.5.1a23_20261113_165102\LibraryView.axaml
-[2026-11-13 16:51:02] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a23_20261113_165102\LibraryViewModel.cs
-[2026-11-13 16:51:02] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a23_20261113_165102\CHANGELOG.md
-[2026-11-13 16:51:02] LibraryView.axaml updated (removed ClipToBounds).
-[2026-11-13 16:51:02] LibraryViewModel.cs updated (UI thread updates).
-[2026-11-13 16:51:02] CHANGELOG.md updated.
-[2026-11-13 16:51:02] Patch 0.5.1a23 completed successfully.

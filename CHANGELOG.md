@@ -1,5 +1,3 @@
-<!-- patch 0.8.30a-changelog-rebuild.2 applied -->
-
 # Changelog
 
 All notable changes to this project will be documented in this file.
@@ -8,6 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.3.8] - 2026-12-20
+
+Photo background, glassmorphism polish, and Settings/ModelCard UX.
+
+### Added
+- **Photo background**: custom background image via theme.json `Background` section (Image, BlurRadius, DimLight, DimDark). Gaussian blur preprocessing + cache (max 1920, `{name}.blurred{radius}.jpg`, mtime-based invalidation); blur runs once on load, no runtime BlurEffect.
+- **Settings UI** (tabbed): Integrations / Appearance tabs. Appearance contains background picker (jpg/png/webp/bmp), blur slider (0..100), dim sliders light/dark (0..1). Autosave (debounced 500ms); picked file copied to `data/backgrounds/bg-{timestamp}.{ext}`.
+- **Glassmorphism**: new `Border.glass` style; rich background gradient + rim-light border; glass panels on Settings, About, ModelCardView (top bar, slicer row, info panel, tabs panel).
+- **Scale input mode**: radio buttons "From real height" / "From model height" with disabled derived field.
+- **Settings link**: "No editors configured (Settings)" and "No slicers configured (Settings)" are now clickable buttons that open Settings.
+- **Numeric value** next to Shadow softness slider (F2 format).
+
+### Changed
+- **3D viewer**: LOD disabled during drag/zoom - always full resolution + SS=2.
+- **Settings / About**: glass plates for readability on photo background; Settings rewritten with tabbed layout.
+- **ModelCardView**: top action bar + slicer/editor row wrapped in glass; info panel + tabs panel switched from `elevated` to `glass`; TabControl background transparent.
+- **AppBackgroundBrush**: 4-stop rich gradient -> 3-stop muted.
+
+### Fixed
+- **Scale**: `ModelHeightMmText` setter now calls `ScheduleSave()`; `OnScaleChanged` is mode-aware.
+
+### Internal
+- PATCH_FORMAT.md: added rules **R34-R44** and anti-patterns **A23-A32**.
+- Default theme.json ships with `Background.Image = "backgrounds/bg.jpg"` (art from `docs/bg.jpg`).
 
 ## [0.3.7] - 2026-12-19
 

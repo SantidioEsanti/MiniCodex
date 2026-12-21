@@ -1,8 +1,0 @@
-﻿[2026-11-13 13:48:27] Starting patch 0.5.0a18 - Add margin for shadow space
-[2026-11-13 13:48:27] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\ModelCardTile.axaml to D:\AI\MiniCodex\backups\0.5.0a18_20261113_134827\ModelCardTile.axaml
-[2026-11-13 13:48:27] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml to D:\AI\MiniCodex\backups\0.5.0a18_20261113_134827\LibraryView.axaml
-[2026-11-13 13:48:27] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.0a18_20261113_134827\CHANGELOG.md
-[2026-11-13 13:48:27] ModelCardTile.axaml updated with margin and no clipping.
-[2026-11-13 13:48:27] LibraryView.axaml updated to disable clipping.
-[2026-11-13 13:48:27] CHANGELOG.md updated.
-[2026-11-13 13:48:27] Patch 0.5.0a18 completed successfully.

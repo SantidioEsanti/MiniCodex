@@ -1,7 +1,0 @@
-﻿[2026-11-13 12:52:32] Starting patch 0.5.0a7 - Fix Button hover/pressed colors in Dark theme
-[2026-11-13 12:52:32] Backed up D:\AI\MiniCodex\src\MiniCodex.App\App.axaml to D:\AI\MiniCodex\backups\0.5.0a7_20261113_125232\App.axaml
-[2026-11-13 12:52:32] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.0a7_20261113_125232\CHANGELOG.md
-[2026-11-13 12:52:32] Patching App.axaml with theme-aware button states...
-[2026-11-13 12:52:32] App.axaml updated.
-[2026-11-13 12:52:32] CHANGELOG.md updated.
-[2026-11-13 12:52:32] Patch 0.5.0a7 completed successfully.

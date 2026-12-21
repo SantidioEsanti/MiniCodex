@@ -1,9 +1,0 @@
-﻿[2026-11-14 18:01:09] Patch 0.5.3b.2 started
-[2026-11-14 18:01:09] Pre-flight OK.
-[2026-11-14 18:01:09] Backed up: src\MiniCodex.App\Views\LibraryView.axaml
-[2026-11-14 18:01:09] Backed up: CHANGELOG.md
-[2026-11-14 18:01:09]   replaced: replace TreeViewItem style with PART_HeaderPresenter
-[2026-11-14 18:01:09] Updated: D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml
-[2026-11-14 18:01:09] CHANGELOG.md updated.
-[2026-11-14 18:01:09] Patch 0.5.3b.2 done.
-[2026-11-14 18:01:09] Backup at: D:\AI\MiniCodex\backups\0.5.3b.2_20261114_180109

@@ -416,3 +416,632 @@ The canonical per-patch logs are in `patches/*/patch_*.log`.
 - HANDOFF.md: Companion doc bumped to rules R1-R33.
 
 <!-- patch 0.8.30b-session-close applied -->
+
+
+
+### 0.8.31a-scale-ux.5 - 2026-12-19 22:24:06
+
+Restore + finalize 4.1 after direct .2 apply zeroed en/ru.
+
+What happened:
+- .1 FAIL: assert regex `\bFromRealHeight\b` matched 2x
+- .2 PARTIAL (direct manual run, bypassed accept-patch): applied OnScaleChanged mode-aware + XAML radio + Scale.cs ScheduleSave, but zeroed en.json/ru.json at 21:57:09 (0 bytes)
+- .3 PARTIAL: STEP 3 (radio props) saved -> fixes CS0103 at Scale.cs:107; then STEP 4 failed (regex on AppliedFormat on 0-byte file)
+- .4 FAIL: preflight Assert-MatchOnce AppliedFormat -> 0 matches (0-byte file)
+- .5 (this patch): restore en/ru from .1 backup + insert keys via IndexOf + build verify
+
+State before .5:
+- Scale.cs: complete (radio props + mode-aware OnScaleChanged + ScheduleSave x3)
+- XAML: complete (radio group x2 + IsEnabled bindings x2)
+- en.json: 0 bytes
+- ru.json: 0 bytes
+- build: unverified since .3 STEP 3
+
+.5 does:
+- STEP 3: restore en.json from patches/0.8.31a-scale-ux.1/backup-*/en.json (16232 bytes pristine pre-4.1), insert 3 keys via IndexOf
+- STEP 4: same for ru.json (Cyrillic via Convert-UnicodeEscapes)
+- STEP 5: build verify (first build since .3 STEP 3)
+- STEP 6: marker
+
+After .5: 4.1 complete. Functionally identical to original 0.8.31a-scale-ux intent.
+
+Lessons for PATCH_FORMAT.md:
+- Direct manual runs of patch scripts can zero files (JSON manipulation bugs) - always go through accept-patch.ps1.
+- Backups are the recovery lifeline. Without .1/.2 backup, en/ru content would have been permanently lost.
+- Pre-flight should verify file size > 0 and JSON validity before editing.
+- Save-Text for JSON must always be preceded by ConvertFrom-Json check.
+
+### 0.8.31b-settings-link - 2026-12-19 22:34:54
+
+Iteration 4.2: Settings link in Editor/Slicer row of ModelCardView.
+
+Changes:
+- ModelCardPageViewModel: ctor param `Action? onOpenSettings = null` (backward-compat), field _onOpenSettings, ICommand OpenSettingsCommand (RelayCommand invokes _onOpenSettings)
+- MainWindowViewModel: extract OpenSettings() private method (was inline lambda in ShowSettingsCommand); pass onOpenSettings: OpenSettings to card ctor
+- ModelCardView.axaml: NoSlicer/NoEditor TextBlock -> Button (link style: transparent bg, no border, padding 0, indigo #5B5BD6, hand cursor); both bind Command=OpenSettingsCommand, keep existing IsVisible bindings
+- Localization: no new keys (existing NoSlicerText/NoEditorText keep wording "... (Settings)")
+
+Behavior:
+- Click "No editors configured (Settings)" -> Settings page opens
+- Click "No slicers configured (Settings)" -> Settings page opens
+- Navigation: OpenSettingsCommand -> MainWindowVM.OpenSettings -> CurrentPage = new SettingsViewModel + LoadAsync
+- Back from Settings: current onBack of card still points to Library, no conflict (card VM is discarded when CurrentPage changes)
+
+### 0.8.31c-slider-value - 2026-12-19 22:39:18
+
+Iteration 4.3: numeric value next to Shadow softness slider. FINAL patch chain (.c -> .c.1).
+
+Code changes (applied by .c, saved):
+- ModelCardPageViewModel.ThreeDViewer.cs:
+  - Added MinLambertValueText => _minLambert.ToString("F2", InvariantCulture)
+  - MinLambertValue setter now raises MinLambertValueText
+- ModelCardPageViewModel.cs:
+  - LoadAsync raises MinLambertValueText after MinLambertValue
+- ModelCardView.axaml:
+  - After Shadow softness Slider, added TextBlock bound to MinLambertValueText
+  - Width=32, TextAlignment=Right, FontFamily="Cascadia Mono,Consolas,monospace" FontSize=12
+  - Foreground uses Theme Brush.TextMuted
+
+Build: exit 0 (STEP 6 of .c, before the STEP 7 crash).
+Marker in .c was NOT written (see .c.1 for crash details).
+
+No localization keys added (number, not text).
+No change to WireframeMode (checkbox, not slider).
+
+### 0.8.31c-slider-value.1 - 2026-12-19 22:39:18
+
+Fix: FormatException at .c STEP 7 marker.
+
+What happened:
+- .c applied STEP 3-6 successfully (ThreeDViewer getter + raise, LoadAsync raise, XAML TextBlock, build OK exit 0)
+- .c STEP 7 crashed: `$markerText = $markerTemplate -f $tsLog` with template containing
+  `Foreground={DynamicResource Brush.TextMuted}`. The `{DynamicResource ...}` was parsed as a
+  format placeholder by -f, causing FormatException (input string was not in a correct format).
+- Result: code fully applied, build OK, only marker missing in CHANGELOG.patches.md.
+
+Fix (.c.1):
+- Pre-flight R31: verify .c code changes applied (4 anchors) + .c marker absent
+- STEP 3: append .c marker with .Replace(2026-12-19 22:39:18) (no -f, no format placeholder parsing)
+- STEP 4: append .c.1 marker (this one)
+
+Lesson for PATCH_FORMAT.md:
+- Never use `-f` on templates that may contain literal `{` `}` (XAML bindings, JSON, code snippets).
+- Use .Replace('2026-12-19 22:39:18', $value) or -replace for single-shot substitution in mixed content.
+- Corollary of the `Write-Host -f` trap from earlier sessions: any `-f` on a string that is not
+  strictly a format template is a landmine.
+
+### 0.8.31d-patch-format-lessons - 2026-12-19 22:50:10
+
+B4: add lessons from sessions 2026-12-19 (iter 2-3 + iter 4.1-4.3) to PATCH_FORMAT.md.
+
+Added rules (R34-R42) to section 9, anti-patterns (A23-A31) to section 10:
+- R34/A23: `return if (...)` trap (if is statement, not expression)
+- R35/A24: `Write-Host "..." -f (...)` trap (-f parsed as -ForegroundColor)
+- R36/A25: `$path:` in double quotes (scoped-var parse error)
+- R37/A26: mixed line endings break `-split "\r\n"` -> use ReadAllLines
+- R38/A27: `-f` on template with literal `{}` (XAML/JSON/code) -> FormatException
+- R39/A28: regex on JSON keys/values (fragile with padding/NBSP) -> use IndexOf + ConvertFrom-Json
+- R40/A29: Save-Text immediately after each replace (not batched at end of STEP)
+- R41/A30: never run patch .ps1 directly + keep backups (recovery lifeline)
+- R42/A31: diagnostic first on partial-apply recovery
+
+Precedents: 0.8.29a.1 (R35/R36), 0.8.30a CHANGELOG rebuild (R37),
+0.8.31a.1 (R34/R40), 0.8.31a.2 (R41), 0.8.31a.3 (R39/R42),
+0.8.31c STEP 7 (R38).
+
+Meta: this patch uses `.Replace(2026-12-19 22:50:10, ...)` for the marker (R38 compliance).
+No `-f` anywhere on the template.
+
+### 0.8.31e-disable-drag-lod - 2026-12-19 22:56:24
+
+B0: disable LOD during drag/zoom on 3D viewer (user request).
+
+Before:
+- RenderLoop had internal drag optimization: during _isDragging render at
+  half resolution (renderWidth/2 x renderHeight/2, min 96x96) + supersample=1
+  (4x faster, blurred). After release -> full res + SS=2.
+- User reported wanting full quality during rotation/wheel too.
+
+After:
+- Removed the `if (_isDragging)` block in RenderLoop; always `w=_renderWidth`,
+  `h=_renderHeight`, `ss=2`.
+- `_isDragging` field still set in OnPointerMoved, still cleared in
+  OnPointerReleased (the release-triggered RequestRender is kept, harmless).
+- Wheel zoom path (OnPointerWheelChanged) was already always full-res + SS=2
+  (only _isDragging gated the LOD), so no change there.
+
+Trade-off: heavy models will now re-render at full res during drag (slower
+per-frame latency). Trade is intentional per user request; user values
+sharpness over framerate.
+
+Files: src/MiniCodex.App/Views/ThreeDViewer.axaml.cs (only)
+
+### 0.8.31f-glass-tune - 2026-12-19 23:11:12
+
+B2 (part 1): tune glass resources in App.axaml - real glassmorphism look.
+
+Context: LibraryView sidebar, top bar, multi-selection bar, and MainWindow nav
+bar already had GlassPanel* attributes. But values were:
+- Light bg: #E6FFFFFF (alpha 90%, near-solid white)
+- Dark bg:  #CC252525 (alpha 80%, barely translucent)
+- GlassPanelShadow: 0 8 24 0 #1A000000 (alpha 10%, nearly invisible)
+- Dark border: #33FFFFFF (alpha 20%, weak edge)
+
+Result: panels looked flat/solid, not "floating glass".
+
+Changes (App.axaml, Light and Dark theme dictionaries):
+- Light GlassPanelBackgroundBrush: SolidColorBrush #E6FFFFFF ->
+  LinearGradientBrush vertical 0%,0%->0%,100%
+  stops #CCFFFFFF (80%) -> #9EFFFFFF (62%)
+- Dark GlassPanelBackgroundBrush: SolidColorBrush #CC252525 ->
+  LinearGradientBrush vertical 0%,0%->0%,100%
+  stops #B3252525 (70%) -> #8C252525 (55%)
+- Light GlassPanelShadow: 0 8 24 0 #1A000000 -> 0 8 28 0 #24000000
+- Dark GlassPanelShadow: 0 8 24 0 #1A000000 -> 0 8 28 0 #30000000
+- Dark GlassPanelBorderBrush: #33FFFFFF -> #40FFFFFF
+
+Effect (all glass surfaces consistently):
+- MainWindow top nav bar
+- LibraryView left sidebar (tags/collections)
+- LibraryView top bar (search/filters)
+- LibraryView multi-selection bar
+- Lightbox info panel (bottom)
+- Lightbox controls (arrow buttons)
+
+Visual: gradient + lower alpha lets the AppBackgroundBrush (cream->lavender
+in light, gray-purple->near-black in dark) show through the panels = "floating
+glass over gradient" per VISUAL_STYLE_GUIDE.md.
+
+Not touched: ModelCardView (Border Classes="elevated" - content-heavy panels,
+solid + shadow is correct), ModelCardTile (thumbnail content), SettingsView,
+AboutView - all pending "result review" per user instruction.
+
+### 0.8.31g-glass-rich - 2026-12-19 23:23:23
+
+B2 (part 2): A + E. Rich background + stronger glass panels.
+
+Problem (from user): after 0.8.31f glass was barely visible. Cause:
+- Background itself was near-uniform (light: cream->lavender smooth; dark: mid->dark smooth)
+- Glass panel alpha still high (light 80/62%, dark 70/55%)
+- No top highlight / rim light
+- Weak shadow
+
+Solution A - AppBackgroundBrush 4-stop gradient (direction 0,0% -> 100%,100%):
+- Light: #FFFDF8 (0.00) -> #F2E4D8 (0.35) -> #D5C0EB (0.70) -> #B89CE0 (1.00)
+  (cream -> warm beige -> lavender -> deeper lavender)
+- Dark:  #352363 (0.00) -> #221540 (0.35) -> #140A2A (0.70) -> #08040F (1.00)
+  (bright purple -> violet -> deep violet -> near-black, per reference_01)
+
+Solution E - Glass panels:
+- Light GlassPanelBackgroundBrush: #CCFFFFFF/#9EFFFFFF (80/62%) -> #99FFFFFF/#66FFFFFF (60/40%)
+- Dark  GlassPanelBackgroundBrush: #B3252525/#8C252525 (70/55%) -> #99252525/#59252525 (60/35%)
+- Light GlassPanelBorderBrush: solid #80FFFFFF -> vertical gradient #B3FFFFFF (top, 70%) -> #4DFFFFFF (bottom, 30%)
+- Dark  GlassPanelBorderBrush: solid #40FFFFFF -> vertical gradient #66FFFFFF (top, 40%) -> #1AFFFFFF (bottom, 10%)
+  (rim light effect: bright top edge, dim bottom edge = glass edge catching light)
+- Light GlassPanelShadow: 0 8 28 0 #24000000 -> 0 12 32 0 #28000000
+- Dark  GlassPanelShadow: 0 8 28 0 #30000000 -> 0 12 32 0 #45000000
+
+Affected surfaces (all via shared GlassPanel* resources):
+- MainWindow nav bar
+- LibraryView sidebar (tags/collections)
+- LibraryView top bar (search/filters)
+- LibraryView multi-selection bar
+- Lightbox info panel + control buttons
+
+Not touched: ModelCardView (elevated borders), ModelCardTile, SettingsView, AboutView.
+
+Files: src/MiniCodex.App/App.axaml only.
+
+### 0.8.31h-bg-soften - 2026-12-19 23:27:54
+
+B2 (part 3): soften AppBackgroundBrush (4-stop saturated -> 3-stop muted).
+
+Feedback on 0.8.31g: "beautiful, but a bit too colorful - decorative effect
+overpowers functionality. Keep transparency settings, background less
+contrast, closer to original; then move on to C (photo background)."
+
+Changes (App.axaml):
+- Light AppBackgroundBrush:
+  before: #FFFDF8 (0.00) -> #F2E4D8 (0.35) -> #D5C0EB (0.70) -> #B89CE0 (1.00)
+  after:  #FEFCF8 (0.00) -> #F1EAF5 (0.50) -> #D9CCEC (1.00)
+  (dropped warm beige; softer lavender end; closer to original #FFFDF8 -> #C8BFF0)
+- Dark AppBackgroundBrush:
+  before: #352363 (0.00) -> #221540 (0.35) -> #140A2A (0.70) -> #08040F (1.00)
+  after:  #443D52 (0.00) -> #2A2335 (0.50) -> #131019 (1.00)
+  (muted purple-gray, close to original #4A454E -> #0F0D12; hint of violet kept)
+
+Not touched (preserved from 0.8.31g = E effects):
+- Light/Dark GlassPanelBackgroundBrush alpha (60/40 and 60/35)
+- Light/Dark GlassPanelBorderBrush vertical gradients (rim light)
+- Light/Dark GlassPanelShadow stronger (0 12 32 0 #28000000 / #45000000)
+
+Result: glass panels still readable (alpha + rim light + shadow), background
+softer / less colorful. Moving on to C (photo background) next.
+
+### 0.8.31i-photo-bg-core.2 - 2026-12-19 23:48:44
+
+C: photo background feature - COMPLETED (chain .i -> .1 -> .2).
+
+Chain history:
+- .i  FAIL at STEP 1 pre-flight: `""Background"":` matched the pre-existing
+       light-theme color key `"Background": "#FFFFFF"` (that is the theme color,
+       not the new Background section). False positive. Nothing written.
+- .1  PARTIAL: STEPs 1-12 completed. All 4 files written + code asserts passed.
+       STEP 13 post-write verify FAILED at `post:mvm-prop` assert:
+       BackgroundImageSource count = 3, expected 1 (case-sensitive regex - the
+       name appears in property decl + ctor assign + handler assign).
+       Build not run, marker not written.
+- .2  FINAL: pre-flight verifies state from .1 (all patterns now use unique
+       anchors or correct counts), build, marker. No new file edits.
+
+Feature summary (C - photo background, minimum: theme.json only, no UI):
+
+theme.json new section (auto-added by EnsureDefaultThemeFile to existing files):
+  "Background": {
+    "Image": "",
+    "DimLight": 0.4,
+    "DimDark": 0.65
+  }
+
+Files modified (by .1 STEPs 3-12):
+- App.axaml: BackgroundDimBrush SolidColorBrush x2 (Light #66000000, Dark #A6000000)
+- ThemeService.cs:
+  - using Avalonia.Media.Imaging
+  - CurrentBackgroundImage property (Bitmap?), BackgroundImageChanged event
+  - LoadCustomColors: skip "Background" root key from main loop (continue);
+    read Background section:
+    - Image -> resolve absolute or relative-to-dataDir path -> new Bitmap(path)
+    - DimLight/DimDark -> override ThemeDictionaries["BackgroundDimBrush"]
+    - fire BackgroundImageChanged if bitmap reference changed
+  - EnsureDefaultThemeFile: defaultJson adds Background section
+- MainWindowViewModel.cs:
+  - using Avalonia.Media.Imaging
+  - BackgroundImageSource (Bitmap?), HasBackgroundImage (bool)
+  - ctor reads App.Theme.CurrentBackgroundImage + subscribes to event
+  - OnBackgroundImageChanged handler updates BackgroundImageSource
+- MainWindow.axaml:
+  - <Image Grid.RowSpan="2" Source="{Binding BackgroundImageSource}" Stretch="UniformToFill" IsVisible="{Binding HasBackgroundImage}"/>
+  - <Border Grid.RowSpan="2" Background="{DynamicResource BackgroundDimBrush}" IsVisible="{Binding HasBackgroundImage}"/>
+  (inserted before the nav bar Border = behind glass panels)
+
+How to use:
+1. Copy photo: D:\AI\MiniCodex\data\backgrounds\bg.jpg
+2. Edit D:\AI\MiniCodex\data\theme.json -> "Background": { "Image": "backgrounds/bg.jpg", ... }
+3. Restart app -> photo behind glass panels
+4. Dark theme: dim = 0.65 (stronger than light 0.4 by +25% per user request)
+5. Empty Image ("" or "") -> fallback to AppBackgroundBrush gradient
+
+Design decisions (user-confirmed):
+- Blur: NOT applied (only opacity via dim)
+- Storage: relative to dataDir (portable - photo travels with app)
+- One photo shared between themes; dark dims +25%
+- Dim: 0.4 light / 0.65 dark defaults
+
+Lessons:
+- Post-write verify regex on generic names (BackgroundImageSource) hits
+  multiple legitimate occurrences. Use unique anchors (e.g. property decl with
+  "public Bitmap?" prefix) or explicit expected count (Assert-Count).
+- Pre-flight detecting "new section absent" should use UNIQUE NEW markers
+  (e.g. ""DimLight"") not common existing keys (e.g. "Background":).
+
+Next: 0.8.31j-photo-bg-settings (UI: file picker + dim sliders).
+
+### 0.8.31j-photo-bg-blur-cache - 2026-12-20 00:19:22
+
+C: Gaussian blur preprocessing + cache (preload blur once, no runtime BlurEffect).
+
+Rationale (user idea, endorsed):
+- Runtime BlurEffect in Avalonia re-runs on every frame / resize = expensive
+- Preprocess the background image ONCE (on first load or after source change) ->
+  cache blurred JPG on disk -> runtime just shows a plain Bitmap (0 cost)
+- Images normalized to max 1920 (single standard for any source size)
+- Result: real "frosted glass" look because background is already blurred,
+  panels (glass) provide depth via their own alpha + rim light + shadow
+
+New file: src/MiniCodex.App/Services/BackgroundImageProcessor.cs
+  - static Bitmap? LoadOrCreateBlurred(string sourcePath, int blurRadius)
+  - Cache: {name}.blurred{blurRadius}.jpg in same dir as source
+  - Cache invalidation: cache mtime >= source mtime -> use cache
+  - Otherwise: SKBitmap.Decode -> resize max 1920 (preserve aspect) ->
+    Gaussian blur (SKImageFilter.CreateBlur, sigma = radius/2) with 3*sigma
+    padding for edge correctness (2-stage: padded surface then crop center) ->
+    encode JPG 90% -> save cache -> load via Avalonia Bitmap
+  - blurRadius = 0: skip blur (just resize)
+  - Missing source -> return null -> fallback gradient (per user choice b)
+
+Modified: src/MiniCodex.App/Services/ThemeService.cs
+  - defaultJson: Background section adds ""BlurRadius"": 20
+  - LoadCustomColors:
+    - read Background.BlurRadius (default 20 if missing, clamp 0..100)
+    - replace `new Bitmap(absPath)` with
+      `BackgroundImageProcessor.LoadOrCreateBlurred(absPath, bgBlurRadius)`
+
+Technical notes:
+- SkiaSharp 2.88.8 available transitively via ProjectReference to
+  MiniCodex.Render.csproj (which has PackageReference SkiaSharp + NativeAssets.Win32)
+- Cache filename includes blurRadius so changing radius creates a new file
+  (old cache files accumulate; can be manually cleaned; acceptable)
+- MaxDimension = 1920 (per user; 2560 UI option deferred to future iteration)
+
+User decisions (2026-12-20):
+- BlurRadius default 20 (single value shared between light/dark)
+- MaxDimension 1920 (2560 option deferred to UI iteration)
+- One blur radius for both themes (dim split light/dark, blur shared)
+- Gaussian (SKImageFilter.CreateBlur)
+- Source missing -> fallback to gradient (do not use stale cache)
+
+Smoke after restart:
+1. theme.json auto-gets "BlurRadius": 20 (EnsureDefaultThemeFile merge)
+2. First run: log shows "[BackgroundImageProcessor] Generated cache: ..."
+   and bg.blurred20.jpg appears in data/backgrounds/
+3. Background visually blurred; panels stay glass (over frosted bg)
+4. Second run: cache used silently (no generation log)
+5. Change BlurRadius to 30 -> new cache bg.blurred30.jpg, blurred harder
+6. Delete source -> fallback gradient (log: BackgroundImage not found)
+
+### 0.8.31k-photo-bg-settings.1 - 2026-12-20 17:19:32
+
+C: photo background Settings UI - COMPLETED (chain .k -> .k.1).
+
+Chain history:
+- .k  PARTIAL: STEPs 3-13 applied (ThemeService.SaveBackgroundSettingsFile,
+      SettingsViewModel Appearance props/commands/event/methods, SettingsView.axaml.cs
+      file picker + subscribe/unsubscribe, SettingsView.axaml Appearance section,
+      en.json + ru.json Appearance object inserted). STEP 14 post-verify FAILED at
+      scs-handler assert: OnBrowseBackgroundRequested count = 3, expected 1
+      (attach + detach + definition). Build not run, marker not written.
+- .k.1 FINAL: pre-flight verifies .k state (unique anchors + explicit counts
+      for OnBrowseBackgroundRequested=3, Appearance=2), build, marker.
+      No new file edits.
+
+Feature summary (C - photo background Settings UI):
+
+Appearance section in Settings (new, at bottom, after Integrations):
+  - Header: "Appearance" (en) / localized ru
+  - Row 1: background image path display (or "No image (gradient)") + Choose + Clear buttons
+  - Row 2: Blur radius slider 0..100 + value TextBlock
+  - Row 3: Dim (light) slider 0..1 + value TextBlock
+  - Row 4: Dim (dark) slider 0..1 + value TextBlock
+
+Behavior:
+- Open Settings -> LoadAsync reads theme.json Background section -> properties
+- Choose -> IStorageProvider.OpenFilePickerAsync (jpg/jpeg/png/webp/bmp) ->
+  File.Copy source to data/backgrounds/bg-{yyyyMMdd-HHmmss}{ext} ->
+  save theme.json -> LoadCustomColors -> new image visible immediately
+- Blur slider change -> 500ms debounce -> SaveBackgroundSettingsFile ->
+  LoadCustomColors -> BackgroundImageProcessor regenerates cache for new radius
+- Dim sliders -> 500ms debounce -> SaveBackgroundSettingsFile -> LoadCustomColors
+  -> BackgroundDimBrush overrides in light/dark dictionaries
+- Clear -> Image = "" -> save -> LoadCustomColors -> gradient fallback
+  (files in data/backgrounds/ stay on disk, user can re-pick or delete manually)
+
+Files modified (by .k STEPs 3-13):
+- ThemeService.cs: + SaveBackgroundSettingsFile (JSON I/O via JsonNode)
+- SettingsViewModel.cs: + Appearance labels/state/commands/event/methods; usings Globalization+Logging
+- SettingsView.axaml.cs: + OnBrowseBackgroundRequested + subscribe/unsubscribe
+- SettingsView.axaml: + Appearance section (4 rows)
+- lang/en.json + ru.json: + Settings.Appearance.* (8 keys each, sibling of Integrations)
+
+Lessons (add to PATCH_FORMAT.md in next session):
+- Post-write verify regex on handler names hits multiple occurrences
+  (event-attach + event-detach + definition = 3). Use unique prefix
+  (e.g. `private async Task<string?> OnXxx`) or explicit Assert-Count(3).
+- Same trap repeated from .i.1 (BackgroundImageSource) - 2 occurrences in 1 day.
+  R43 candidate: "post-verify asserts must be unique-anchor or explicit-count."
+
+R38 compliance: marker uses .Replace(2026-12-20 17:19:32) not -f.
+
+Testing:
+- Open Settings -> Appearance section present with current theme.json values
+- Choose -> picker -> image copied, background updates live
+- Sliders -> change values, save on debounce, cache regen (blur) or dim update
+- Clear -> gradient returns
+- Language switch -> labels update
+- Restart -> values persisted
+
+### 0.8.31l-settings-about-glass-tabs - 2026-12-20 17:40:11
+
+GUI fixes after photo background was added:
+- Settings and About views lost readability on photo background (no glass plate)
+- Appearance section was hidden under long integrations list (no discoverability)
+
+SettingsView.axaml (full rewrite):
+- Outer Border with glass resources (GlassPanelBackgroundBrush/Border/Shadow/CornerRadiusLarge, Margin=8)
+- Inside: Grid RowDefinitions=Auto,* with page title (HeaderText) + TabControl
+- TabControl has two TabItems:
+  - Header={Binding IntegrationsHeader} - Hint + Detect/Clear buttons + Slicers + Editors
+  - Header={Binding AppearanceHeader} - Image row + Blur + DimLight + DimDark sliders
+- Each tab has its own ScrollViewer
+- TabControl Background=Transparent so tabs sit on the glass plate
+
+AboutView.axaml (full rewrite):
+- Outer Border with glass resources (same, Margin=8, Padding=0)
+- Existing ScrollViewer + StackPanel kept inside (Margin=32, content unchanged)
+
+No VM changes: IntegrationsHeader and AppearanceHeader already existed in SettingsViewModel
+(from previous settings work; now used as TabItem.Header instead of section TextBlock).
+
+No localization changes: tab headers reuse Settings.Integrations.SectionHeader / Settings.Appearance.SectionHeader.
+
+Behavior:
+- Open Settings: glass panel with 2 tabs (Integrations / Appearance)
+- Appearance tab content is now one click away (was scroll-to-bottom)
+- Open About: glass panel behind content
+
+R38 compliance: marker uses .Replace(2026-12-20 17:40:11) not -f.
+R7 compliance: marker ASCII only.
+
+### 0.8.31m-modelcard-glass.2 - 2026-12-20 17:51:59
+
+ModelCardView glass-ification - COMPLETED (chain .m -> .m.1 -> .m.2).
+
+Chain history:
+- .m   PARTIAL: STEP 3 (Style Border.glass in App.axaml) saved. STEP 4 post-verify
+       FAILED at assert: <StackPanel Orientation="Horizontal" Spacing="8"> count = 2
+       (also exists in Scale tab - Manual/Apply row). ModelCardView.axaml NOT saved.
+- .m.1 FAIL at STEP 1 pre-flight: elevated-count assert 5, actual 6.
+       Counted wrong (3D viewer + info + tabs + Reference + Photo + Other = 6
+       elevated in pre-.m state). Nothing written.
+- .m.2 FINAL: pre-flight uses count 6. ModelCardView edits applied with
+       anchored assert (Border glass Row=0 + inner StackPanel), saved, built,
+       marker written.
+
+Final state:
+- App.axaml: Style Border.glass present (from .m STEP 3)
+- ModelCardView.axaml:
+  - Classes="glass" = 4 (top bar, slicer row, info panel, tabs panel)
+  - Classes="elevated" = 4 (3D viewer + Reference + Photo + Other)
+  - TabControl Background="Transparent"
+
+Lessons (R43 candidate, now 4th instance in session):
+- post-verify / pre-flight count assertions must be verified against ACTUAL
+  file contents, not from memory. Elevated in ModelCardView.axaml was 6 (not 5).
+- When touching multiple panels in one file, do a full count audit first:
+  Select-String -Path <file> -Pattern 'Classes="elevated"' | Measure-Object
+
+R38 compliance: marker .Replace(2026-12-20 17:51:59), no -f.
+R7 compliance: marker ASCII only.
+
+Smoke:
+- Card view: all 4 panels glass; inner Reference/Photo/Other + 3D viewer solid
+- Both light and dark themes consistent
+
+### 0.8.31n-release-038-core - 2026-12-20 18:46:49
+
+Release 0.3.8 core changes.
+
+Changes:
+- csproj version bump 0.3.7 -> 0.3.8 (Version, AssemblyVersion, FileVersion, InformationalVersion)
+- ThemeService defaultJson Background.Image: "" -> "backgrounds/bg.jpg"
+  (mountain art from docs/bg.jpg)
+- docs/bg.jpg copied to data/backgrounds/bg.jpg (dev convenience, for testing default)
+- CHANGELOG.md: added [0.3.8] - 2026-12-20 section under [Unreleased]
+
+Notes:
+- Current data/theme.json (user's photo bg-xxx.jpg, custom dims/blur) NOT modified.
+  Merge (EnsureDefaultThemeFile) preserves user's values.
+- To see the mountain default: delete data/theme.json + restart, or
+  manually set Background.Image = "backgrounds/bg.jpg" in theme.json
+- Release prepare script (0.8.31p) will copy bg.jpg into dist (and NOT copy
+  theme.json - first-run creates fresh default with Image="backgrounds/bg.jpg")
+
+Binary verify: FileVersion = 0.3.8.0, ProductVersion = 0.3.8
+
+Smoke: app still runs, version in About shows 0.3.8.
+
+### 0.8.31o-release-038-docs - 2026-12-20 18:50:48
+
+Release 0.3.8 docs: PATCH_FORMAT (R43/R44/A32), HANDOFF (header + 2.4), README.
+
+PATCH_FORMAT.md:
+- Added R43: post-verify asserts must be anchored/unique or count-explicit
+  (4 false positives in one session: .i.1, .k.1, .m.1, .m.2)
+- Added R44: CHANGELOG.patches.md marker ASCII-only
+  (3 rejections: .31a.4 em-dash, .31c.1 Cyrillic, .31k.1 Cyrillic)
+- Added A32: bare post-verify regex on common patterns anti-pattern
+
+HANDOFF.md:
+- Header: v0.3.7 -> v0.3.8, Date 2026-12-19 -> 2026-12-20,
+  Companion doc rules R1-R33 -> R1-R44
+- Added section 2.4: Session 2026-12-20 (0.3.8 release) - summary of
+  Iteration 4 + backlog + photo bg + glass + all patches 0.8.31a..n
+- Preserved section 2.3 (historical) and section 3 (lessons)
+
+README.md:
+- Status line: v0.1.0-alpha -> v0.3.8
+- Screenshots block: 5 old -> 4 new (SCR01-04.png, correct captions):
+  SCR01 Library light, SCR02 Library dark, SCR03 Settings Appearance, SCR04 Model card Scale
+- Features: + Photo background, + Glassmorphism bullets
+- Portable: + data/backgrounds/ bullet
+- Installation: download link v0.1.0-alpha -> v0.3.8
+- Build portable zip: output version line v0.1.0-alpha -> v0.3.8
+- Development status: "Latest release: v0.3.8 (2026-12-20)"
+
+NOT touched (noted for future):
+- README "Build from source" section has `dotnet build src/MiniCodex.sln` -
+  stale (no .sln), R19. Left as-is, out of release scope.
+- README "Build portable zip" references `build-release.ps1` (stale);
+  actual scripts = prepare_release_038.ps1 + pack_release_038.ps1 (next patch).
+- PATCH_FORMAT section 9/10 headers still say "v1.2" (cosmetic).
+
+R44 compliance: marker ASCII-only.
+R38 compliance: marker .Replace(2026-12-20 18:50:48), no -f.
+
+Binary still 0.3.8 (from .n). Build OK after docs edits.
+
+### 0.8.31p-release-038-scripts - 2026-12-20 20:10:44
+
+Release 0.3.8 packaging scripts (adapted from 037).
+
+New files:
+- tools/prepare_release_038.ps1 - build portable win-x64 self-contained
+  - version 0.3.8
+  - publishDir dist/MiniCodex-v0.3.8-win-x64/
+  - copies lang/*.json
+  - copies docs/bg.jpg -> data/backgrounds/bg.jpg (default background image)
+  - SKIPS theme.json copy (unlike 037): fresh app creates default theme.json
+    with Image="backgrounds/bg.jpg" on first run
+  - README.txt updated: data/backgrounds/ entry, Settings -> Appearance note,
+    default bg mention
+- tools/pack_release_038.ps1 - zip + SHA256 + SHA256SUMS.txt
+  - version 0.3.8
+  - same flow as pack_release_037
+
+Preserved: tools/prepare_release_037.ps1, tools/pack_release_037.ps1 (history)
+
+Post-write: both new .ps1 parse-checked with [Parser]::ParseFile (0 errors)
+
+Next: run prepare_release_038.ps1 then pack_release_038.ps1, then GitHub release.
+
+R44: marker ASCII-only.
+R38: marker .Replace(2026-12-20 20:10:44).
+R43: post-verify asserts use unique anchors.
+
+### 0.8.32a-repo-hygiene.1 - 2026-12-21 13:39:36
+
+Repo hygiene after external audit - COMPLETED (chain .32a -> .32a.1).
+
+Chain history:
+- .32a PARTIAL: STEP 3 rewrote .gitignore (clean rules saved on disk).
+       Then assert `(?m)^patches/$` FAILED: count = 0.
+       Root cause: CRLF file has `patches/\r\n`. In .NET regex, `$` matches
+       before `\n` only, not before `\r\n`. So `patches/$` does not match
+       `patches/\r\n`. Classic CRLF trap in anchored regex.
+       CHANGELOG.md NOT cleaned (STEP 4 never ran).
+- .32a.1 FINAL: pre-flight verifies .gitignore is new (via -split + -contains,
+       CRLF-safe) and CHANGELOG still has HTML markers. STEP 3 cleans CHANGELOG.
+       STEP 4 verify (CRLF-safe -contains). STEP 5 build. STEP 6 marker.
+
+Final state after .32a.1:
+- .gitignore: clean rules (patches/, backups/, !docs/bg.jpg, user data etc.)
+- CHANGELOG.md: HTML patch markers removed, [0.3.8] / [0.3.7] / [Unreleased] preserved
+- Build: exit 0
+
+Next manual git operations (user):
+  cd D:\AI\MiniCodex
+  # Clean safety-net marker for .32a.1 (accept-patch adds one)
+  $p = 'D:\AI\MiniCodex\CHANGELOG.md'
+  $t = [System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8)
+  $t = [regex]::Replace($t, '(?m)^\s*<!-- patch 0\.8\.32a-repo-hygiene\.1 applied -->\r?\n', '')
+  [System.IO.File]::WriteAllText($p, $t, (New-Object System.Text.UTF8Encoding($false)))
+
+  git rm -r --cached patches/ backups/
+  git add -A
+  git commit -m "Release 0.3.8: photo background, glassmorphism, Settings tabs; repo hygiene"
+  git tag v0.3.8
+  git push origin main --tags
+
+Expected GitHub effects:
+- primary language: PowerShell -> C#
+- clone size: ~1700 files -> ~260 files
+- Release 0.3.8 visible + README v0.3.8 + CHANGELOG [0.3.8]
+
+Lessons (R45 candidate, new in this session):
+- R45: regex `^...$` anchored to end-of-line FAILS on CRLF files because
+  `$` matches before `\n` only, not `\r\n`. Use `\r?$` OR split-by-lines
+  (`-split "\r?\n"` + `-contains`). Same class as R37 (mixed EOL).
+  Precedent: 0.8.32a STEP 3 `(?m)^patches/$` matched 0 in CRLF .gitignore.
+
+R43: post-verify uses -contains (count-explicit, CRLF-safe).
+R44: marker ASCII-only.
+R38: marker .Replace(2026-12-21 13:39:36), no -f.

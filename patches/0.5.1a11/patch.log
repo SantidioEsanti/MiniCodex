@@ -1,6 +1,0 @@
-﻿[2026-11-13 14:51:53] Starting patch 0.5.1a11 - Reset tag on view attach
-[2026-11-13 14:51:53] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml.cs to D:\AI\MiniCodex\backups\0.5.1a11_20261113_145153\LibraryView.axaml.cs
-[2026-11-13 14:51:53] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a11_20261113_145153\CHANGELOG.md
-[2026-11-13 14:51:53] LibraryView.axaml.cs already has OnAttachedToVisualTree. Skipping.
-[2026-11-13 14:51:53] CHANGELOG.md updated.
-[2026-11-13 14:51:53] Patch 0.5.1a11 completed successfully.

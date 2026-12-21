@@ -1,9 +1,9 @@
-# HANDOFF - MiniCodex v0.3.7
+# HANDOFF - MiniCodex v0.3.8
 
-Date: 2026-12-19
-Project version: 0.3.7 (released on GitHub)
+Date: 2026-12-20
+Project version: 0.3.8 (released on GitHub)
 Status: 60/60 tests passed; latest patch build OK (App.csproj -c Debug, R22)
-Companion doc: docs/PATCH_FORMAT.md v1.3 (rules R1-R33)
+Companion doc: docs/PATCH_FORMAT.md v1.3 (rules R1-R44)
 
 ---
 
@@ -123,6 +123,52 @@ Next (from this session, not yet done):
 - Theme.json reflection (enabled + strength) as user-editable toggles (like ShadowEnabled).
 - Glassmorphism extension (clarify scope: cards, background, etc.).
 - Full locale-aware pluralization across all counters (currently only polygons/files).
+
+## 2.4. Session 2026-12-20 (0.3.8 release)
+
+Goal: Iteration 4 (model card UX) + backlog (B4/B0/B2) + photo background (C) + glassmorphism extension.
+
+Patches: 20+ chain across 0.8.31a..0.8.31n:
+- 0.8.31a-scale-ux (.1->.5) - Scale radio (From real/model height), disabled derived field
+- 0.8.31b-settings-link - clickable Settings link in Editor/Slicer row
+- 0.8.31c-slider-value (.c->.c.1) - numeric value next to Shadow softness slider
+- 0.8.31d-patch-format-lessons - PATCH_FORMAT R34-R42 + A23-A31
+- 0.8.31e-disable-drag-lod - B0: LOD off during 3D viewer drag/zoom
+- 0.8.31f/g/h - B2: glass tuning (rich bg 4-stop -> muted 3-stop; panel alpha lower; rim light border; stronger shadow)
+- 0.8.31i (.i->.i.2) - C core: photo background (theme.json Background section)
+- 0.8.31j - C: Gaussian blur preprocessing + cache (max 1920, {name}.blurred{radius}.jpg)
+- 0.8.31k (.k->.k.1) - C: Settings UI (Appearance tab: picker + blur/dim sliders)
+- 0.8.31l - Settings/About glass plates; Settings tabbed (Integrations / Appearance)
+- 0.8.31m (.m->.m.2) - ModelCardView glass (top bar, slicer row, info panel, tabs panel); Border.glass style
+- 0.8.31n-release-038-core - version bump 0.3.7->0.3.8, default bg = docs/bg.jpg, CHANGELOG 0.3.8
+
+Delivered:
+- Iteration 4.1: Scale radio with disabled derived field
+- Iteration 4.2: clickable Settings link in Editor/Slicer row
+- Iteration 4.3: numeric value next to Shadow softness
+- B4: PATCH_FORMAT R34-R42 + A23-A31
+- B0: LOD disabled during 3D viewer drag/zoom
+- B2: glassmorphism polish - Border.glass style, rich then muted bg gradient, Settings/About/ModelCardView glass panels
+- C: photo background - theme.json Background section (Image, BlurRadius, DimLight, DimDark),
+  BackgroundImageProcessor with Gaussian blur + cache, Settings Appearance tab (picker + sliders),
+  default bg = docs/bg.jpg -> data/backgrounds/bg.jpg
+- B1 (reflection in theme.json) declined by user - leaving as is
+- B2 (glass) partially delivered - further extension deferred
+
+Version: 0.3.7 -> 0.3.8.
+
+Fix-rate: 12/20, including chains 0.8.31a (.1->.5 = 4 fix iterations),
+0.8.31i (.i->.i.2 = 2 fix), 0.8.31k (.k->.k.1 = 1 fix), 0.8.31m (.m->.m.2 = 2 fix).
+Recurring lesson: post-verify asserts on generic patterns -> false positives (4 instances) -> R43.
+Recurring lesson: Cyrillic in marker -> rejected (3 instances) -> R44.
+
+Next (deferred to 0.3.9+):
+- 0.8.31p-release-038-scripts: prepare_release_038.ps1 + pack_release_038.ps1
+- ModelCardTile badges: status dot, file count, file extension, tag color strip, hover popup glass
+  (Tier 1 + 2.1 + 2.2 from session notes)
+- B5-compact-assets-layout: Reference/Photo thumbnails clipped in compact windows
+- B3: full locale-aware pluralization (deferred)
+- B1: reflection in theme.json (declined by user, keep as-is)
 
 ## 3. Key lessons (for next session)
 

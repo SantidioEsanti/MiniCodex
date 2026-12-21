@@ -1,7 +1,0 @@
-﻿[2026-11-10 21:02:47] [INFO] Патч 0.3.0a стартует.
-[2026-11-10 21:02:47] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.3.0a_20261110_210247
-[2026-11-10 21:02:47] [INFO] created: patches\0.3.0a\README.md
-[2026-11-10 21:02:47] [INFO] Backup: src\MiniCodex.Tests\Services\PreviewGeneratorTests.cs -> D:\AI\MiniCodex\backups\0.3.0a_20261110_210247\src\MiniCodex.Tests\Services\PreviewGeneratorTests.cs
-[2026-11-10 21:02:47] [INFO] updated: src\MiniCodex.Tests\Services\PreviewGeneratorTests.cs (StubRenderer.Render +zoom)
-[2026-11-10 21:02:47] [INFO] CHANGELOG.md: добавлена запись 0.3.0a.
-[2026-11-10 21:02:47] [INFO] Патч 0.3.0a успешно завершён.

@@ -31,6 +31,7 @@ public partial class ModelCardPageViewModel : INotifyPropertyChanged
     private readonly IModelRepository _models;
     private readonly IModelFileRepository _files;
     private readonly Action _onBack;
+    private readonly Action _onOpenSettings;
     public Model Model { get; }
 
     private string _title = string.Empty;
@@ -90,6 +91,7 @@ public partial class ModelCardPageViewModel : INotifyPropertyChanged
 
     public ICommand SaveCommand { get; }
     public ICommand GoBackCommand { get; }
+    public ICommand OpenSettingsCommand { get; }
     public ICommand SetPrimaryCommand { get; }
     public ICommand AutoLinkCommand { get; }
     public ICommand AddTagCommand { get; }
@@ -111,12 +113,14 @@ public partial class ModelCardPageViewModel : INotifyPropertyChanged
         Model model,
         IModelRepository models,
         IModelFileRepository files,
-        Action onBack)
+        Action onBack,
+        Action? onOpenSettings = null)
     {
         Model = model;
         _models = models;
         _files = files;
         _onBack = onBack;
+        _onOpenSettings = onOpenSettings ?? (() => { });
 
         _title = model.Title;
         _author = model.Author ?? string.Empty;
@@ -139,6 +143,7 @@ public partial class ModelCardPageViewModel : INotifyPropertyChanged
 
         SaveCommand = new RelayCommand(async () => await SaveAsync());
         GoBackCommand = new RelayCommand(() => _onBack());
+        OpenSettingsCommand = new RelayCommand(() => _onOpenSettings());
         SetPrimaryCommand = new RelayCommand(async p => await SetPrimaryAsync(p as ModelFileRowViewModel));
         AutoLinkCommand = new RelayCommand(async () => await AutoLinkAsync());
         AddTagCommand = new RelayCommand(async () => await AddTagAsync());
@@ -217,6 +222,7 @@ public partial class ModelCardPageViewModel : INotifyPropertyChanged
             {
                 _minLambert = Math.Clamp(f, 0f, 1f);
                 Raise(nameof(MinLambertValue));
+                Raise(nameof(MinLambertValueText));
             }
         }
 

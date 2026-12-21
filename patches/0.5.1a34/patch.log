@@ -1,6 +1,0 @@
-﻿[2026-11-13 17:39:36] Starting patch 0.5.1a34 - Fix ModelFileRepository Map for missing columns
-[2026-11-13 17:39:36] Backed up D:\AI\MiniCodex\src\MiniCodex.Data\Repositories\ModelFileRepository.cs to D:\AI\MiniCodex\backups\0.5.1a34_20261113_173936\ModelFileRepository.cs
-[2026-11-13 17:39:36] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a34_20261113_173936\CHANGELOG.md
-[2026-11-13 17:39:36] ModelFileRepository.cs: Fixed Map to safely check FieldCount.
-[2026-11-13 17:39:36] CHANGELOG.md updated.
-[2026-11-13 17:39:36] Patch 0.5.1a34 completed successfully.

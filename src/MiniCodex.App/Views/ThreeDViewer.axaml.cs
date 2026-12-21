@@ -180,15 +180,8 @@ public partial class ThreeDViewer : UserControl
                 var style = BuildStyle();
                 if (geo == null) break;
 
-                // Internal drag optimization (not exposed to user): during drag render at
-                // half resolution + SS=1 (4x faster), after release render at full res + SS=2.
+                // B0: always full resolution + SS=2 (Drag LOD disabled by user request).
                 int w = _renderWidth, h = _renderHeight, ss = 2;
-                if (_isDragging)
-                {
-                    w = Math.Max(96, _renderWidth / 2);
-                    h = Math.Max(96, _renderHeight / 2);
-                    ss = 1;
-                }
 
                 byte[]? png = null;
                 try

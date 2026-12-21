@@ -4,6 +4,7 @@ using System.Text.Json;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using MiniCodex.Core.Logging;
 
@@ -14,6 +15,10 @@ public class ThemeService
     private readonly Application _app;
 
     public ThemeService(Application app) => _app = app;
+
+    private Bitmap? _currentBackgroundImage;
+    public Bitmap? CurrentBackgroundImage => _currentBackgroundImage;
+    public event EventHandler? BackgroundImageChanged;
 
     public void Apply(string theme)
     {
@@ -48,6 +53,12 @@ public class ThemeService
     ""FloorStop1"": ""#00000000"", ""FloorStop2"": ""#00000000"", ""FloorStop3"": ""#66000000"", ""FloorStop4"": ""#22000000"", ""FloorStop5"": ""#00000000"",
     ""FloorOffset1"": 0.00, ""FloorOffset2"": 0.20, ""FloorOffset3"": 0.45, ""FloorOffset4"": 0.85, ""FloorOffset5"": 1.00,
     ""ShadowEnabled"": true
+  },
+  ""Background"": {
+    ""Image"": ""backgrounds/bg.jpg"",
+    ""BlurRadius"": 20,
+    ""DimLight"": 0.4,
+    ""DimDark"": 0.65
   }
 }";
         try
@@ -104,6 +115,7 @@ public class ThemeService
             using var doc = JsonDocument.Parse(json);
             foreach (var themeProp in doc.RootElement.EnumerateObject())
             {
+                if (themeProp.Name == "Background") continue;
                 var variant = themeProp.Name == "Light" ? ThemeVariant.Light : ThemeVariant.Dark;
                 if (_app.Resources.ThemeDictionaries.TryGetValue(variant, out var dict) && dict is ResourceDictionary rd)
                 {
@@ -131,11 +143,99 @@ public class ThemeService
                     }
                 }
             }
+
+            string? bgImageRelative = null;
+            int bgBlurRadius = 20;
+            if (doc.RootElement.TryGetProperty("Background", out var bgSection) && bgSection.ValueKind == JsonValueKind.Object)
+            {
+                if (bgSection.TryGetProperty("Image", out var imgProp) && imgProp.ValueKind == JsonValueKind.String)
+                    bgImageRelative = imgProp.GetString();
+                if (bgSection.TryGetProperty("BlurRadius", out var brProp) && brProp.ValueKind == JsonValueKind.Number)
+                    bgBlurRadius = Math.Clamp((int)Math.Round(brProp.GetDouble()), 0, 100);
+                if (bgSection.TryGetProperty("DimLight", out var dlProp) && dlProp.ValueKind == JsonValueKind.Number)
+                {
+                    var dim = Math.Clamp(dlProp.GetDouble(), 0.0, 1.0);
+                    var alpha = (byte)Math.Round(dim * 255);
+                    if (_app.Resources.ThemeDictionaries.TryGetValue(ThemeVariant.Light, out var lightDict) && lightDict is ResourceDictionary lrd)
+                        lrd["BackgroundDimBrush"] = new SolidColorBrush(Color.FromArgb(alpha, 0, 0, 0));
+                }
+                if (bgSection.TryGetProperty("DimDark", out var ddProp) && ddProp.ValueKind == JsonValueKind.Number)
+                {
+                    var dim = Math.Clamp(ddProp.GetDouble(), 0.0, 1.0);
+                    var alpha = (byte)Math.Round(dim * 255);
+                    if (_app.Resources.ThemeDictionaries.TryGetValue(ThemeVariant.Dark, out var darkDict) && darkDict is ResourceDictionary drd)
+                        drd["BackgroundDimBrush"] = new SolidColorBrush(Color.FromArgb(alpha, 0, 0, 0));
+                }
+            }
+
+            Bitmap? newBitmap = null;
+            if (!string.IsNullOrWhiteSpace(bgImageRelative))
+            {
+                try
+                {
+                    var absPath = Path.IsPathRooted(bgImageRelative)
+                        ? bgImageRelative
+                        : Path.Combine(dataDir, bgImageRelative);
+                    if (File.Exists(absPath))
+                        newBitmap = BackgroundImageProcessor.LoadOrCreateBlurred(absPath, bgBlurRadius);
+                    else
+                        Log.Warn("[ThemeService] BackgroundImage not found: " + absPath);
+                }
+                catch (Exception ex)
+                {
+                    Log.Exception("[ThemeService] Failed to load BackgroundImage", ex);
+                }
+            }
+
+            if (!ReferenceEquals(_currentBackgroundImage, newBitmap))
+            {
+                _currentBackgroundImage = newBitmap;
+                BackgroundImageChanged?.Invoke(this, EventArgs.Empty);
+            }
+
             Log.Info("[ThemeService] Custom colors and settings loaded.");
         }
         catch (Exception ex)
         {
             Log.Exception("[ThemeService] Failed to load theme.json", ex);
+        }
+    }
+
+    public void SaveBackgroundSettingsFile(string dataDir, string? imageRelative, int blurRadius, double dimLight, double dimDark)
+    {
+        var path = Path.Combine(dataDir, "theme.json");
+        try
+        {
+            System.Text.Json.Nodes.JsonObject root;
+            if (File.Exists(path))
+            {
+                var text = File.ReadAllText(path);
+                var parsed = System.Text.Json.Nodes.JsonNode.Parse(text);
+                if (parsed is not System.Text.Json.Nodes.JsonObject obj) return;
+                root = obj;
+            }
+            else
+            {
+                root = new System.Text.Json.Nodes.JsonObject();
+            }
+
+            if (root["Background"] is not System.Text.Json.Nodes.JsonObject bg)
+            {
+                bg = new System.Text.Json.Nodes.JsonObject();
+                root["Background"] = bg;
+            }
+            bg["Image"] = imageRelative ?? "";
+            bg["BlurRadius"] = blurRadius;
+            bg["DimLight"] = dimLight;
+            bg["DimDark"] = dimDark;
+
+            var opts = new JsonSerializerOptions { WriteIndented = true };
+            File.WriteAllText(path, root.ToJsonString(opts));
+            Log.Info("[ThemeService] Background settings saved.");
+        }
+        catch (Exception ex)
+        {
+            Log.Exception("[ThemeService] Failed to save Background settings", ex);
         }
     }
 }

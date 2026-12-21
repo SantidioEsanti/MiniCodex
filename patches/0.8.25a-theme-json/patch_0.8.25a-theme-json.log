@@ -1,6 +1,0 @@
-﻿[2026-12-11 21:34:27] STEP 1: pre-flight
-[2026-12-11 21:34:27]   pre-flight OK
-[2026-12-11 21:34:27] STEP 2: backup
-[2026-12-11 21:34:27]   backed up
-[2026-12-11 21:34:27] STEP 3: ThemeService.cs -- add JSON loader
-[2026-12-11 21:34:27] ASSERT FAILED: ThemeService.body anchor count = 0 (must be 1)

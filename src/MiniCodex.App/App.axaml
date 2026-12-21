@@ -43,18 +43,26 @@
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
             <BoxShadows x:Key="CardShadow">0 8 20 0 #2E000000</BoxShadows>
-            <BoxShadows x:Key="GlassPanelShadow">0 8 24 0 #1A000000</BoxShadows>
-            <LinearGradientBrush x:Key="AppBackgroundBrush" StartPoint="100%,0%" EndPoint="0%,100%">
-                <GradientStop Color="#FFFDF8" Offset="0.0" />
-                <GradientStop Color="#C8BFF0" Offset="1.0" />
+            <BoxShadows x:Key="GlassPanelShadow">0 12 32 0 #28000000</BoxShadows>
+            <LinearGradientBrush x:Key="AppBackgroundBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#FEFCF8" Offset="0.0" />
+                <GradientStop Color="#F1EAF5" Offset="0.50" />
+                <GradientStop Color="#D9CCEC" Offset="1.0" />
             </LinearGradientBrush>
             <SolidColorBrush x:Key="ButtonForegroundBrush" Color="#000000" />
             <SolidColorBrush x:Key="ButtonHoverBrush" Color="#E2E8F0" />
             <SolidColorBrush x:Key="ButtonPressedBrush" Color="#CBD5E1" />
             <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="GlassPanelBackgroundBrush" Color="#E6FFFFFF" />
-            <SolidColorBrush x:Key="GlassPanelBorderBrush" Color="#80FFFFFF" />
+            <LinearGradientBrush x:Key="GlassPanelBackgroundBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Color="#99FFFFFF" Offset="0.0" />
+                <GradientStop Color="#66FFFFFF" Offset="1.0" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GlassPanelBorderBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Color="#B3FFFFFF" Offset="0.0" />
+                <GradientStop Color="#4DFFFFFF" Offset="1.0" />
+            </LinearGradientBrush>
             <SolidColorBrush x:Key="SoftBorderBrush" Color="#E2E8F0" />
+            <SolidColorBrush x:Key="BackgroundDimBrush" Color="#66000000" />
                     <Color x:Key="SystemAccentColor">#E67E22</Color>
                     <Color x:Key="SystemAccentColorLight1">#EB9548</Color>
                     <Color x:Key="SystemAccentColorLight2">#F0AB6F</Color>
@@ -67,18 +75,26 @@
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
             <BoxShadows x:Key="CardShadow">0 8 24 0 #CC000000</BoxShadows>
-            <BoxShadows x:Key="GlassPanelShadow">0 8 24 0 #1A000000</BoxShadows>
-            <LinearGradientBrush x:Key="AppBackgroundBrush" StartPoint="100%,0%" EndPoint="0%,100%">
-                <GradientStop Color="#4A454E" Offset="0.0" />
-                <GradientStop Color="#0F0D12" Offset="1.0" />
+            <BoxShadows x:Key="GlassPanelShadow">0 12 32 0 #45000000</BoxShadows>
+            <LinearGradientBrush x:Key="AppBackgroundBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#443D52" Offset="0.0" />
+                <GradientStop Color="#2A2335" Offset="0.50" />
+                <GradientStop Color="#131019" Offset="1.0" />
             </LinearGradientBrush>
             <SolidColorBrush x:Key="ButtonForegroundBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="ButtonHoverBrush" Color="#3A3A3A" />
             <SolidColorBrush x:Key="ButtonPressedBrush" Color="#4A4A4A" />
             <SolidColorBrush x:Key="CardBackgroundBrush" Color="#383838" />
-            <SolidColorBrush x:Key="GlassPanelBackgroundBrush" Color="#CC252525" />
-            <SolidColorBrush x:Key="GlassPanelBorderBrush" Color="#33FFFFFF" />
+            <LinearGradientBrush x:Key="GlassPanelBackgroundBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Color="#99252525" Offset="0.0" />
+                <GradientStop Color="#59252525" Offset="1.0" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GlassPanelBorderBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Color="#66FFFFFF" Offset="0.0" />
+                <GradientStop Color="#1AFFFFFF" Offset="1.0" />
+            </LinearGradientBrush>
             <SolidColorBrush x:Key="SoftBorderBrush" Color="#3A3A3A" />
+            <SolidColorBrush x:Key="BackgroundDimBrush" Color="#A6000000" />
                     <Color x:Key="SystemAccentColor">#E67E22</Color>
                     <Color x:Key="SystemAccentColorLight1">#EB9548</Color>
                     <Color x:Key="SystemAccentColorLight2">#F0AB6F</Color>
@@ -157,6 +173,13 @@
             <Setter Property="CornerRadius" Value="8"/>
             <Setter Property="BoxShadow" Value="0 2 8 0 #18000000"/>
             <Setter Property="ClipToBounds" Value="True"/>
+        </Style>
+        <Style Selector="Border.glass">
+            <Setter Property="Background" Value="{DynamicResource GlassPanelBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource GlassPanelBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource CornerRadiusLarge}"/>
+            <Setter Property="BoxShadow" Value="{DynamicResource GlassPanelShadow}"/>
         </Style>
         <Style Selector="Border.card">
             <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>

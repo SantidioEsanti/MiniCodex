@@ -1,8 +1,0 @@
-﻿[2026-11-10 21:14:11] [INFO] Патч 0.3.0b.1 стартует.
-[2026-11-10 21:14:11] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.3.0b.1_20261110_211411
-[2026-11-10 21:14:11] [INFO] Backup: src\MiniCodex.App\Views\ModelCardView.axaml -> D:\AI\MiniCodex\backups\0.3.0b.1_20261110_211411\src\MiniCodex.App\Views\ModelCardView.axaml
-[2026-11-10 21:14:11] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.3.0b.1_20261110_211411\CHANGELOG.md
-[2026-11-10 21:14:11] [INFO] created: patches\0.3.0b.1\README.md
-[2026-11-10 21:14:11] [INFO] updated: src\MiniCodex.App\Views\ModelCardView.axaml (xmlns:vm на корне, x:DataType, ListBox parent)
-[2026-11-10 21:14:11] [INFO] CHANGELOG.md: добавлена запись 0.3.0b.1.
-[2026-11-10 21:14:11] [INFO] Патч 0.3.0b.1 успешно завершён.

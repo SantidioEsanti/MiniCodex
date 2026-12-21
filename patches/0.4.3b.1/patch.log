@@ -1,7 +1,0 @@
-﻿[2026-11-12 10:51:06] [INFO] Patch 0.4.3b.1 starting.
-[2026-11-12 10:51:06] [INFO] Backup dir: D:\AI\MiniCodex\backups\0.4.3b.1_20261112_105106
-[2026-11-12 10:51:06] [INFO] Backup: src\MiniCodex.App\MiniCodex.App.csproj
-[2026-11-12 10:51:06] [INFO] Backup: CHANGELOG.md
-[2026-11-12 10:51:06] [INFO] updated: src\MiniCodex.App\MiniCodex.App.csproj (Avalonia.Fonts.Inter)
-[2026-11-12 10:51:06] [INFO] CHANGELOG.md updated.
-[2026-11-12 10:51:06] [INFO] Patch 0.4.3b.1 complete.

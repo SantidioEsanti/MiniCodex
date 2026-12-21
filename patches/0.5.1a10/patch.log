@@ -1,6 +1,0 @@
-﻿[2026-11-13 14:49:45] Starting patch 0.5.1a10 - Reset tag filter on library load
-[2026-11-13 14:49:45] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\LibraryViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a10_20261113_144945\LibraryViewModel.cs
-[2026-11-13 14:49:45] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a10_20261113_144945\CHANGELOG.md
-[2026-11-13 14:49:45] Added _selectedTag = null in LoadAsync.
-[2026-11-13 14:49:45] CHANGELOG.md updated.
-[2026-11-13 14:49:45] Patch 0.5.1a10 completed successfully.

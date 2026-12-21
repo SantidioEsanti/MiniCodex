@@ -17,6 +17,7 @@ public partial class SettingsView : UserControl
         if (DataContext is SettingsViewModel vm)
         {
             vm.BrowseRequested += OnBrowseRequested;
+            vm.BrowseBackgroundRequested += OnBrowseBackgroundRequested;
             await vm.LoadAsync();
         }
     }
@@ -24,7 +25,10 @@ public partial class SettingsView : UserControl
     protected override void OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
     {
         if (DataContext is SettingsViewModel vm)
+        {
             vm.BrowseRequested -= OnBrowseRequested;
+            vm.BrowseBackgroundRequested -= OnBrowseBackgroundRequested;
+        }
         base.OnDetachedFromVisualTree(e);
     }
 
@@ -40,6 +44,23 @@ public partial class SettingsView : UserControl
             FileTypeFilter = new[]
             {
                 new FilePickerFileType("Executable") { Patterns = new[] { "*.exe" } },
+            }
+        });
+        if (files.Count == 0) return null;
+        return files[0].TryGetLocalPath();
+    }
+
+    private async Task<string?> OnBrowseBackgroundRequested()
+    {
+        var top = TopLevel.GetTopLevel(this);
+        if (top?.StorageProvider is null) return null;
+        var files = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = "Select background image",
+            AllowMultiple = false,
+            FileTypeFilter = new[]
+            {
+                new FilePickerFileType("Images") { Patterns = new[] { "*.jpg", "*.jpeg", "*.png", "*.webp", "*.bmp" } },
             }
         });
         if (files.Count == 0) return null;

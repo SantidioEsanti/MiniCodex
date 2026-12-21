@@ -1,9 +1,0 @@
-﻿[2026-11-13 17:12:00] Starting patch 0.5.1a28 - Optimize card grid density
-[2026-11-13 17:12:00] Backed up D:\AI\MiniCodex\src\MiniCodex.App\App.axaml to D:\AI\MiniCodex\backups\0.5.1a28_20261113_171200\App.axaml
-[2026-11-13 17:12:00] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\ModelCardTile.axaml to D:\AI\MiniCodex\backups\0.5.1a28_20261113_171200\ModelCardTile.axaml
-[2026-11-13 17:12:00] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a28_20261113_171200\CHANGELOG.md
-[2026-11-13 17:12:00] App.axaml: CardShadow reduced (blur 32->20/24, offset 12->8).
-[2026-11-13 17:12:00] ModelCardTile.axaml: Margin reduced from 8,8,8,28 to 6,6,6,20.
-[2026-11-13 17:12:00] ModelCardTile.axaml updated.
-[2026-11-13 17:12:00] CHANGELOG.md updated.
-[2026-11-13 17:12:00] Patch 0.5.1a28 completed successfully.

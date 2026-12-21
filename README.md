@@ -2,7 +2,7 @@
 
 **Portable 3D model library for artists, collectors, and 3D printing enthusiasts.**
 
-Status: pre-release (v0.1.0-alpha) | Platform: Windows x64 | License: MIT
+Status: v0.3.8 | Platform: Windows x64 | License: MIT
 
 MiniCodex is a portable Windows desktop application for cataloging 3D models
 (STL, OBJ, 3MF, PLY) with a unified model card, associations (references,
@@ -11,20 +11,17 @@ renders, photos of finished work, print profiles), tags, search, built-in
 
 ## Screenshots
 
-### Library (light theme)
-![Library light](docs/screenshots/01-library-light.png)
+### Library (light theme, photo background)
+![Library light](docs/screenshots/SCR01.png)
 
-### Library (dark theme, hover panel with metadata and rotation)
-![Library dark](docs/screenshots/02-library-dark-hover.png)
+### Library (dark theme, photo background)
+![Library dark](docs/screenshots/SCR02.png)
 
-### Model card - Associations (Reference + Photo)
-![Card associations](docs/screenshots/03-card-associations.png)
+### Settings - Appearance (photo background + blur + dim)
+![Settings appearance](docs/screenshots/SCR03.png)
 
 ### Model card - Scale converter
-![Card scale](docs/screenshots/04-card-scale.png)
-
-### Settings - Integrations (slicers and 3D editors)
-![Settings integrations](docs/screenshots/05-settings-integrations.png)
+![Card scale](docs/screenshots/SCR04.png)
 
 ## Features
 
@@ -46,6 +43,8 @@ renders, photos of finished work, print profiles), tags, search, built-in
   Slicer Next, Blender, ZBrush, 3D-Coat, Meshmixer) - auto-detect via Registry
   plus manual override
 - **Themes** light / dark / auto with amber accent
+- **Photo background** - custom background image (Gaussian blur preprocessing + cache; adjustable blur radius and light/dark dim)
+- **Glassmorphism** - frosted-glass panels (Settings, About, Model Card, sidebar, top bar) with rim-light border
 - **Localization** Russian + English, autodetect by system locale
 
 ## Supported formats
@@ -63,12 +62,13 @@ All data is stored next to the executable in `./data/`:
 - `data/cache/previews/` - preview cache (PNG)
 - `data/cache/asset-thumbs/` - association thumbnails
 - `data/assets/` - associated files (hybrid storage)
+- `data/backgrounds/` - photo background images + blurred caches
 
 First run creates `data/` automatically.
 
 ## Installation
 
-1. Download `MiniCodex-v0.1.0-alpha-win-x64.zip` from the
+1. Download `MiniCodex-v0.3.8-win-x64.zip` from the
    [Releases](https://github.com/SantidioEsanti/MiniCodex/releases) page.
 2. Extract to any folder (for example `D:\Apps\MiniCodex\`).
 3. Run `MiniCodex.exe`.
@@ -101,7 +101,7 @@ dotnet test src/MiniCodex.sln
 powershell -ExecutionPolicy Bypass -File ".\build-release.ps1"
 ```
 
-Output: `dist/MiniCodex-v0.1.0-alpha-win-x64.zip`.
+Output: `dist/MiniCodex-v0.3.8-win-x64.zip`.
 
 ## Documentation
 
@@ -114,7 +114,7 @@ Output: `dist/MiniCodex-v0.1.0-alpha-win-x64.zip`.
 
 ## Development status
 
-MVP is complete. v0.1.0-alpha is the first pre-release.
+MVP is complete. Latest release: v0.3.8 (2026-12-20).
 See [ROADMAP](docs/ROADMAP.md) for the list of deferred features (v1.1+).
 
 Solo development. Feedback welcome via GitHub Issues.

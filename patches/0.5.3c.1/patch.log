@@ -1,7 +1,0 @@
-﻿[2026-11-14 18:14:20] Patch 0.5.3c.1 started
-[2026-11-14 18:14:20] Backed up: lang\en.json
-[2026-11-14 18:14:20] Backed up: lang\ru.json
-[2026-11-14 18:14:20] Backed up: CHANGELOG.md
-[2026-11-14 18:14:20]   replaced: remove bad CustomColor from Common
-[2026-11-14 18:14:20]   replaced: add CustomColor to TagContextMenu
-[2026-11-14 18:14:20] en.json fixed and valid.

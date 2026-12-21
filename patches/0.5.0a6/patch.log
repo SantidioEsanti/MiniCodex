@@ -1,9 +1,0 @@
-﻿[2026-11-13 12:48:18] Starting patch 0.5.0a6 - Sanitize and Fix ThemeDictionaries
-[2026-11-13 12:48:18] Backed up D:\AI\MiniCodex\src\MiniCodex.App\App.axaml to D:\AI\MiniCodex\backups\0.5.0a6_20261113_124818\App.axaml
-[2026-11-13 12:48:18] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.0a6_20261113_124818\CHANGELOG.md
-[2026-11-13 12:48:18] Injected Light theme tokens.
-[2026-11-13 12:48:18] Injected Dark theme tokens.
-[2026-11-13 12:48:18] Injected base tokens after ThemeDictionaries.
-[2026-11-13 12:48:18] App.axaml sanitized and updated.
-[2026-11-13 12:48:18] CHANGELOG.md updated.
-[2026-11-13 12:48:18] Patch 0.5.0a6 completed successfully.

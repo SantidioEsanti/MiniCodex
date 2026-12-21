@@ -9,6 +9,37 @@ namespace MiniCodex.App.ViewModels;
 public partial class ModelCardPageViewModel
 {
     // ---------- Scale ----------
+    // ---------- Scale input mode (Iteration 4.1) ----------
+    private bool _fromRealHeight = true;
+    public bool FromRealHeight
+    {
+        get => _fromRealHeight;
+        set
+        {
+            if (_fromRealHeight == value) return;
+            _fromRealHeight = value;
+            Raise();
+            Raise(nameof(FromModelHeight));
+            Raise(nameof(IsRealHeightInputEnabled));
+            Raise(nameof(IsModelHeightInputEnabled));
+        }
+    }
+    public bool FromModelHeight
+    {
+        get => !_fromRealHeight;
+        set
+        {
+            if (_fromRealHeight == !value) return;
+            FromRealHeight = !value;
+        }
+    }
+    public bool IsRealHeightInputEnabled => _fromRealHeight;
+    public bool IsModelHeightInputEnabled => !_fromRealHeight;
+
+    public string ScaleModeLabel => Loc("Card.Scale.ModeLabel", "Scale input mode");
+    public string ScaleModeFromRealHeightLabel => Loc("Card.Scale.ModeFromRealHeight", "From real height");
+    public string ScaleModeFromModelHeightLabel => Loc("Card.Scale.ModeFromModelHeight", "From model height");
+
     private string _prototypeType = "any";
     public string PrototypeType
     {
@@ -78,6 +109,7 @@ public partial class ModelCardPageViewModel
                 var ph = ScaleCatalog.CalculatePrototypeHeightMm(mm, d);
                 if (ph != null) SetHeightsInternal(ph.Value, null);
             }
+            ScheduleSave();
         }
     }
 
@@ -103,11 +135,23 @@ public partial class ModelCardPageViewModel
     private void OnScaleChanged()
     {
         if (_updatingHeights) return;
-        if (float.TryParse(_realHeightMmText, NumberStyles.Float, CultureInfo.InvariantCulture, out var realMm)
-            && realMm > 0 && TryGetDenom(out var d))
+        if (_fromRealHeight)
         {
-            var mh = ScaleCatalog.CalculateModelHeightMm(realMm, d);
-            if (mh != null) SetHeightsInternal(null, mh.Value);
+            if (float.TryParse(_realHeightMmText, NumberStyles.Float, CultureInfo.InvariantCulture, out var realMm)
+                && realMm > 0 && TryGetDenom(out var d))
+            {
+                var mh = ScaleCatalog.CalculateModelHeightMm(realMm, d);
+                if (mh != null) SetHeightsInternal(null, mh.Value);
+            }
+        }
+        else
+        {
+            if (float.TryParse(_modelHeightMmText, NumberStyles.Float, CultureInfo.InvariantCulture, out var modelMm)
+                && modelMm > 0 && TryGetDenom(out var d))
+            {
+                var ph = ScaleCatalog.CalculatePrototypeHeightMm(modelMm, d);
+                if (ph != null) SetHeightsInternal(ph.Value, null);
+            }
         }
         ScheduleSave();
     }

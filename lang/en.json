@@ -57,7 +57,17 @@
                                           "Browse":  "Browse…",
                                           "Clear":  "Clear",
                                           "ClearAll":  "Clear all"
-                                      }
+                                      },
+                     "Appearance":  {
+                         "SectionHeader":  "Appearance",
+                         "BackgroundImage":  "Background image",
+                         "NoImage":  "No image (gradient)",
+                         "Choose":  "Choose...",
+                         "Clear":  "Clear",
+                         "BlurRadius":  "Blur radius",
+                         "DimLight":  "Dim (light)",
+                         "DimDark":  "Dim (dark)"
+                     }
                  },
     "Library":  {
                     "Title":  "Library",
@@ -297,7 +307,10 @@
                                  },
                  "Scale":  {
                                "InvalidManual":  "Invalid scale format",
-                               "AppliedFormat":  "Applied: 1:{0}"
+                               "AppliedFormat":  "Applied: 1:{0}",
+                               "ModeLabel":  "Scale input mode",
+                               "ModeFromRealHeight":  "From real height",
+                               "ModeFromModelHeight":  "From model height"
                            }
              },
     "About":  {

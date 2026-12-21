@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Linq;
 using MiniCodex.Core.Models;
 using MiniCodex.Core.Logging;
+using Avalonia.Media.Imaging;
 
 namespace MiniCodex.App.ViewModels;
 
@@ -71,6 +72,14 @@ public class MainWindowViewModel : INotifyPropertyChanged
 
     public LibraryViewModel Library { get; }
 
+    private Bitmap? _backgroundImageSource;
+    public Bitmap? BackgroundImageSource
+    {
+        get => _backgroundImageSource;
+        private set { _backgroundImageSource = value; Raise(); Raise(nameof(HasBackgroundImage)); }
+    }
+    public bool HasBackgroundImage => _backgroundImageSource != null;
+
     private object? _currentPage;
     public object? CurrentPage
     {
@@ -101,6 +110,11 @@ public class MainWindowViewModel : INotifyPropertyChanged
         catch { }
         _theme = initialTheme;
         App.Theme?.Apply(initialTheme);
+        if (App.Theme != null)
+        {
+            BackgroundImageSource = App.Theme.CurrentBackgroundImage;
+            App.Theme.BackgroundImageChanged += OnBackgroundImageChanged;
+        }
 
         Library = new LibraryViewModel(
             AppServices.Models,
@@ -133,16 +147,18 @@ public class MainWindowViewModel : INotifyPropertyChanged
             _ = Library.ForceShowAllAsync();
             CurrentPage = Library;
         });
-        ShowSettingsCommand = new RelayCommand(() =>
-        {
-            var vm = new SettingsViewModel();
-            CurrentPage = vm;
-            _ = vm.LoadAsync();
-        });
+        ShowSettingsCommand = new RelayCommand(OpenSettings);
         ShowAboutCommand = new RelayCommand(() =>
         {
             CurrentPage = new AboutViewModel();
         });
+    }
+
+    private void OpenSettings()
+    {
+        var vm = new SettingsViewModel();
+        CurrentPage = vm;
+        _ = vm.LoadAsync();
     }
 
     private void OnOpenCard(object? sender, Model model) => OpenCardInternal(model, 0);
@@ -157,7 +173,8 @@ public class MainWindowViewModel : INotifyPropertyChanged
                 Log.Info("[MainVM-v18] onBack fired");
                 _ = Library.ForceShowAllAsync();
                 CurrentPage = Library;
-            })
+            },
+            onOpenSettings: OpenSettings)
         {
             SelectedTabIndex = tabIndex
         };
@@ -169,6 +186,11 @@ public class MainWindowViewModel : INotifyPropertyChanged
     private async void OnPreviewsRegenerated(object? sender, string modelId)
     {
         await Library.OnPreviewsRegeneratedAsync(modelId);
+    }
+
+    private void OnBackgroundImageChanged(object? sender, EventArgs e)
+    {
+        BackgroundImageSource = App.Theme?.CurrentBackgroundImage;
     }
 
     private bool Set<T>(ref T field, T value, [CallerMemberName] string? name = null)

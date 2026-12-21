@@ -1,8 +1,0 @@
-﻿[2026-11-13 13:32:30] Starting patch 0.5.0a14 - Fix gradient visibility and deepen colors
-[2026-11-13 13:32:30] Backed up D:\AI\MiniCodex\src\MiniCodex.App\App.axaml to D:\AI\MiniCodex\backups\0.5.0a14_20261113_133230\App.axaml
-[2026-11-13 13:32:30] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Views\LibraryView.axaml to D:\AI\MiniCodex\backups\0.5.0a14_20261113_133230\LibraryView.axaml
-[2026-11-13 13:32:30] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.0a14_20261113_133230\CHANGELOG.md
-[2026-11-13 13:32:30] App.axaml updated with deeper gradients.
-[2026-11-13 13:32:30] LibraryView.axaml updated (ScrollViewer transparent).
-[2026-11-13 13:32:30] CHANGELOG.md updated.
-[2026-11-13 13:32:30] Patch 0.5.0a14 completed successfully.

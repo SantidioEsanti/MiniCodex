@@ -1,7 +1,0 @@
-﻿[2026-11-13 14:02:04] Starting patch 0.5.1a3 - Single Instance Lock
-[2026-11-13 14:02:04] Backed up D:\AI\MiniCodex\src\MiniCodex.App\Program.cs to D:\AI\MiniCodex\backups\0.5.1a3_20261113_140204\Program.cs
-[2026-11-13 14:02:04] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a3_20261113_140204\CHANGELOG.md
-[2026-11-13 14:02:04] Patching Program.cs with Mutex logic...
-[2026-11-13 14:02:04] Program.cs updated with Mutex logic.
-[2026-11-13 14:02:04] CHANGELOG.md updated.
-[2026-11-13 14:02:04] Patch 0.5.1a3 completed successfully.

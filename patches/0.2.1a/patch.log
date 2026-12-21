@@ -1,8 +1,0 @@
-﻿[2026-11-10 20:15:43] [INFO] Патч 0.2.1a стартует.
-[2026-11-10 20:15:43] [INFO] Бэкап-каталог: D:\AI\MiniCodex\backups\0.2.1a_20261110_201543
-[2026-11-10 20:15:43] [INFO] created: patches\0.2.1a\README.md
-[2026-11-10 20:15:43] [INFO] Backup: src\MiniCodex.Tests\Services\ScannerServiceTests.cs -> D:\AI\MiniCodex\backups\0.2.1a_20261110_201543\src\MiniCodex.Tests\Services\ScannerServiceTests.cs
-[2026-11-10 20:15:43] [INFO] Backup: CHANGELOG.md -> D:\AI\MiniCodex\backups\0.2.1a_20261110_201543\CHANGELOG.md
-[2026-11-10 20:15:43] [INFO] updated: src\MiniCodex.Tests\Services\ScannerServiceTests.cs (using MiniCodex.Core.Repositories)
-[2026-11-10 20:15:43] [INFO] CHANGELOG.md: добавлена запись 0.2.1a.
-[2026-11-10 20:15:43] [INFO] Патч 0.2.1a успешно завершён.

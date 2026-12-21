@@ -1,6 +1,0 @@
-﻿[2026-11-13 15:23:50] Starting patch 0.5.1a19 - Add missing Log using directive
-[2026-11-13 15:23:50] Backed up D:\AI\MiniCodex\src\MiniCodex.App\ViewModels\MainWindowViewModel.cs to D:\AI\MiniCodex\backups\0.5.1a19_20261113_152350\MainWindowViewModel.cs
-[2026-11-13 15:23:50] Backed up D:\AI\MiniCodex\CHANGELOG.md to D:\AI\MiniCodex\backups\0.5.1a19_20261113_152350\CHANGELOG.md
-[2026-11-13 15:23:50] Added 'using MiniCodex.Core.Logging;' to MainWindowViewModel.cs
-[2026-11-13 15:23:50] CHANGELOG.md updated.
-[2026-11-13 15:23:50] Patch 0.5.1a19 completed successfully.
