@@ -50,21 +50,30 @@ public partial class ModelCardPageViewModel
     public ObservableCollection<string> PrototypeTypeChoices { get; } = new() { "any", "figure", "vehicle", "building", "ship" };
     public ObservableCollection<ScalePreset> ScaleChoices { get; } = new();
 
+    private static readonly ScalePreset _customPreset = new ScalePreset("custom", "Custom", 0f);
     private ScalePreset? _selectedScale;
     public ScalePreset? SelectedScale
     {
-        get => _selectedScale;
+        get => _selectedScale ?? _customPreset;
         set
         {
-            if (Equals(_selectedScale, value)) return;
-            _selectedScale = value;
+            var effectiveCurrent = _selectedScale ?? _customPreset;
+            if (Equals(effectiveCurrent, value)) return;
+            _selectedScale = (value != null && value.Denominator > 0) ? value : null;
+            if (_selectedScale != null && _manualScaleText.Length > 0)
+            {
+                _manualScaleText = string.Empty;
+                Raise(nameof(ManualScaleText));
+                ScaleStatus = string.Empty;
+            }
             Raise();
             Raise(nameof(SelectedScaleLabel));
             OnScaleChanged();
         }
     }
 
-    public string SelectedScaleLabel => _selectedScale?.Label ?? "";
+    public string SelectedScaleLabel => SelectedScale?.Label ?? "";
+    public string ApplyManualScaleTooltip => Loc("Card.Scale.ApplyTooltip", "Apply manual scale (recalculate heights)");
 
     private string _manualScaleText = string.Empty;
     public string ManualScaleText
@@ -125,9 +134,10 @@ public partial class ModelCardPageViewModel
         var current = _selectedScale?.Label;
         ScaleChoices.Clear();
         foreach (var s in ScaleCatalog.ForPrototype(_prototypeType)) ScaleChoices.Add(s);
+        ScaleChoices.Add(_customPreset);
         _selectedScale = current != null
             ? ScaleChoices.FirstOrDefault(s => s.Label == current)
-            : ScaleChoices.FirstOrDefault();
+            : (string.IsNullOrWhiteSpace(_manualScaleText) ? ScaleChoices.FirstOrDefault() : null);
         Raise(nameof(SelectedScale));
         Raise(nameof(SelectedScaleLabel));
     }
@@ -169,7 +179,7 @@ public partial class ModelCardPageViewModel
 
     private bool TryGetDenom(out float denom)
     {
-        if (_selectedScale != null) { denom = _selectedScale.Denominator; return true; }
+        if (_selectedScale != null && _selectedScale.Denominator > 0) { denom = _selectedScale.Denominator; return true; }
         var m = ScaleCatalog.ParseManual(_manualScaleText);
         if (m.HasValue) { denom = m.Value; return true; }
         denom = 0; return false;

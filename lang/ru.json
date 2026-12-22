@@ -310,7 +310,8 @@
                                "AppliedFormat":  "Применено: 1:{0}",
                                "ModeLabel":  "Режим ввода масштаба",
                                "ModeFromRealHeight":  "По реальной высоте",
-                               "ModeFromModelHeight":  "По высоте модели"
+                               "ModeFromModelHeight":  "По высоте модели",
+                               "ApplyTooltip":  "Применить ручной масштаб (пересчитать высоты)"
                            }
              },
     "About":  {

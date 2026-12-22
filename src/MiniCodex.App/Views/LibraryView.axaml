@@ -143,7 +143,7 @@
             <WrapPanel Orientation="Horizontal">
                     <TextBox x:Name="SearchBox" Text="{Binding SearchQuery}"
                              Watermark="{Binding SearchPlaceholder}" Width="250" VerticalAlignment="Center" Margin="0,0,8,8"/>
-                    <Button Content="{Binding ScanButtonText}" Click="OnScanClick" Margin="0,0,8,8"/>
+                    <Button Content="{Binding ScanButtonText}" Click="OnScanClick" Classes="primary" Margin="0,0,8,8"/>
                     <Button Content="{Binding DuplicatesButtonText}" Command="{Binding ToggleDuplicatesCommand}" Margin="0,0,8,8"/>
                     <Button Content="{Binding SaveFilterButtonText}" Command="{Binding SaveCurrentFilterAsCollectionCommand}" Margin="0,0,8,8"/>
                     <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="250" Margin="0,0,8,8"

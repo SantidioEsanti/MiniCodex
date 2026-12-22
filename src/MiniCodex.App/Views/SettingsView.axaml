@@ -18,7 +18,7 @@
                             <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
                                 <TextBlock Text="{Binding HintText}" VerticalAlignment="Center"
                                            Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
-                                <Button Content="{Binding DetectButtonText}" Command="{Binding DetectCommand}" Classes="accent"/>
+                                <Button Content="{Binding DetectButtonText}" Command="{Binding DetectCommand}" Classes="primary"/>
                                 <Button Content="{Binding ClearAllButtonText}" Command="{Binding ClearAllCommand}"/>
                             </StackPanel>
 

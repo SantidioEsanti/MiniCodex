@@ -1143,3 +1143,150 @@ R43: explicit counts + unique anchors.
 R44: marker ASCII-only.
 R38: marker .Replace(2026-12-21 14:03:37).
 R45: no regex $ anchors.
+
+### 0.8.32c-scale-single-source - 2026-12-22 16:08:36
+
+Scale: single source of truth (audit item).
+
+Problem before:
+- Dropdown showed preset (e.g. "1:48") + Manual field "1:24" + Apply button.
+- What wins on Apply? Unclear from UI.
+- Manual input did not visibly change dropdown (still showed a preset).
+- Ctor load: if model.ScaleRatio not in presets, manual text set but
+  _selectedScale stayed on first preset (bug: dropdown showed 1:6, manual
+  "1:17" ignored in TryGetDenom).
+
+Changes:
+- Scale.cs:
+  - Added static readonly ScalePreset _customPreset("custom", "Custom", 0)
+  - SelectedScale getter: _selectedScale ?? _customPreset (never null ->
+    dropdown always shows a value; "Custom" when manual)
+  - SelectedScale setter:
+    - effectiveCurrent comparison via Equals(effectiveCurrent, value)
+    - _selectedScale = (value && Denom > 0) ? value : null (Custom = null)
+    - if real preset selected AND manual text non-empty -> clear manual,
+      raise ManualScaleText, clear ScaleStatus
+  - SelectedScaleLabel: SelectedScale?.Label ?? "" (getter never null now)
+  - Added ApplyManualScaleTooltip: Loc("Card.Scale.ApplyTooltip",
+      "Apply manual scale (recalculate heights)")
+  - RefreshScaleChoices: append _customPreset to list; preserve custom state
+    (manual non-empty -> stay null/custom; manual empty -> first preset,
+    which preserves old fresh-model default)
+  - TryGetDenom: guard `_selectedScale != null && _selectedScale.Denominator > 0`
+    (custom preset has Denom=0 -> falls through to manual parse)
+- ModelCardPageViewModel.cs:
+  - ctor: else branch now also sets _selectedScale = null (manual-only model
+    starts with Custom dropdown, not first preset)
+  - RefreshLocalized: added Raise for ScaleModeLabel, ScaleModeFromRealHeightLabel,
+    ScaleModeFromModelHeightLabel, SelectedScaleLabel, ApplyManualScaleTooltip
+    (the ScaleMode* were added in .32a.1 but forgotten from RefreshLocalized -
+    language switch did not update them)
+- ModelCardView.axaml: Apply button ToolTip.Tip="{Binding ApplyManualScaleTooltip}"
+- lang/en.json + ru.json: Card.Scale.ApplyTooltip key
+
+Behavior after:
+- Pick real preset (e.g. 1:24) -> manual cleared, dropdown = "1:24", heights recalc
+- Type manual (e.g. 1:17) -> press Apply -> dropdown = "Custom", manual "1:17",
+  ScaleStatus = "Applied: 1:17", heights recalc
+- Model loaded with manual ScaleRatio (e.g. "1:17") -> dropdown = "Custom",
+  manual "1:17" (not first preset anymore)
+- Model loaded with preset ScaleRatio (e.g. "1:48") -> dropdown = "1:48", manual empty
+- Fresh model -> first preset (default, preserved) - matches old behavior
+- PrototypeType change: custom state preserved if manual non-empty;
+  preset state kept if preset still in filtered list; otherwise -> Custom
+- Save: unchanged behavior (Save.cs uses _selectedScale?.Denominator? no -
+  actually Save.cs does `if (_selectedScale != null) Model.ScaleRatio = ...`
+  and since custom = null, falls to ParseManual branch -> works)
+
+Hmm - wait Save.cs concern:
+  Save.cs checks `if (_selectedScale != null) Model.ScaleRatio = _selectedScale.Label;`
+  If _selectedScale is null (custom) -> falls to ParseManual. OK.
+  Our setter ensures _selectedScale = null for custom. So Save.cs works without changes.
+  (Confirmed by inspection of prior session Save.cs.)
+
+Not touched:
+- ManualScaleText setter auto-recalc (Apply stays explicit commit)
+- ScaleCatalog preset list (no new presets)
+- Layout / styling of Scale tab
+
+R44: marker ASCII-only.
+R43: explicit asserts.
+R38: marker .Replace(2026-12-22 16:08:36).
+R39: JSON insertion via IndexOf/Substring (Add-JsonScalarKey), no regex on keys.
+R45: no `$`-anchored regex.
+
+Testing:
+- Card -> Scale tab -> pick 1:24 -> manual cleared, heights recalculated
+- Type 1:17 -> Apply -> dropdown shows "Custom", heights recalculated
+- Re-open same model -> still shows Custom + 1:17
+- Fresh model -> shows 1:6 (first preset default preserved)
+- Model with saved manual 1:17 -> opens with Custom + 1:17
+- Model with saved preset 1:48 -> opens with 1:48
+- Language switch (ru<->en) -> Apply tooltip and Scale input mode labels update
+- PrototypeType change with manual set -> Custom preserved
+
+### 0.8.32d-dark-buttons.1 - 2026-12-22 16:33:45
+
+Dark button affordance + primary/secondary hierarchy + amber link (audit #2) - COMPLETED (chain .32d -> .32d.1).
+
+Chain history:
+- .32d PARTIAL: STEP 3-6 modified $app.Norm in memory (tokens + Button base style
+       swapped to Button.Surface/Button.Rim; hover/pressed tokens).
+       STEP 7 anchor FAILED: `app:add-primary-link-styles : anchor not found`.
+       My anchor had 4-space indent before <Style Selector="ToggleButton:checked...">
+       but actual file has 8-space (nested inside Application.Styles).
+       Write-Norm was only at end of STEP 7 -> disk untouched (clean pre-.32d state).
+       STEP 8-14 not run.
+- .32d.1 FINAL: redo all steps. STEP 7 now uses position-based insert
+       (find ToggleButton marker -> detect line indent -> insert Button.primary
+       and Button.link styles BEFORE it). Indent-agnostic.
+
+Changes (same as intended .32d):
+- App.axaml theme tokens (Light + Dark):
+  Light: Button.Surface #FFFFFF, Button.Rim #E2E8F0,
+         Button.HoverSurface #E2E8F0, Button.HoverRim #CBD5E1,
+         Button.PressedSurface #CBD5E1, Button.PressedRim #94A3B8,
+         Accent.LinkBrush #E67E22, Accent.LinkHoverBrush #CC6E1C
+  Dark:  Button.Surface #12FFFFFF, Button.Rim #1FFFFFFF,
+         Button.HoverSurface #1FFFFFFF, Button.HoverRim #2EFFFFFF,
+         Button.PressedSurface #26FFFFFF, Button.PressedRim #38FFFFFF,
+         Accent.LinkBrush #E67E22, Accent.LinkHoverBrush #CC6E1C
+- App.axaml base Button style: Background/ BorderBrush -> Button.Surface/Button.Rim
+- App.axaml hover/pressed styles -> Button.HoverSurface/Button.PressedSurface
+- App.axaml new Button.primary class (amber bg #E67E22 + white fg,
+  hover #CC6E1C, pressed #B25F18, disabled #66E67E22)
+- App.axaml new Button.link class (transparent bg, Accent.LinkBrush fg, Cursor Hand)
+- LibraryView: Scan folder button -> Classes="primary"
+- ModelCardView: OpenInSlicer/Editor -> Classes="primary"
+- ModelCardView: NoSlicer/NoEditor -> Classes="link" (removed inline #5B5BD6 styles)
+- SettingsView: Detect accent -> primary (accent was never defined -> was no-op)
+
+Not touched:
+- ToggleButton:checked still uses ButtonPressedBrush (unchanged)
+- ButtonHoverBrush / ButtonPressedBrush tokens still exist (used elsewhere)
+- Palette (violet in dark bg) - per user: keep as-is
+- Bbox on card - per user: skip
+- Cards / Border.elevated - unchanged
+
+Lessons:
+- R46 candidate: XAML Style blocks are indented inside Application.Styles
+  (8 spaces for <Style>, 12 for <Setter>), not 4/8. When anchoring on Style
+  blocks, ALWAYS verify exact indent via Select-String BEFORE writing anchor
+  OR use position-based insert (IndexOf + detect line indent).
+  Precedent: 0.8.32d STEP 7 4-space anchor on 8-space block failed.
+- R40 confirmed: my .32d modified $app.Norm in memory across STEP 3-6 but saved
+  at end of STEP 7 -> lost all work when STEP 7 failed. Fix .32d.1 redoes all.
+  Rule: save per-file within the same STEP, or at least at end of each logical
+  unit (per Style block), not batched at file end.
+- R43: explicit counts.
+- R44: marker ASCII-only.
+- R38: marker .Replace(2026-12-22 16:33:45).
+- R45: no $ anchors in regex.
+
+Testing:
+- Light theme: buttons unchanged look (white pills with grey rim)
+- Dark theme: buttons visible (translucent white overlay + rim)
+- Scan folder (Library) amber primary
+- Open in slicer/editor (ModelCard, if configured) amber primary
+- Detect (Settings) amber primary
+- NoSlicer/NoEditor link buttons amber (was indigo #5B5BD6)

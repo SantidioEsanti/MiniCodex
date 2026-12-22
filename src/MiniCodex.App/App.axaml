@@ -71,6 +71,14 @@
                     <Color x:Key="SystemAccentColorDark2">#B25F18</Color>
                     <Color x:Key="SystemAccentColorDark3">#995013</Color>
                     <SolidColorBrush x:Key="SystemAccentColorBrush" Color="#E67E22"/>
+                    <SolidColorBrush x:Key="Button.Surface" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="Button.Rim" Color="#E2E8F0" />
+                    <SolidColorBrush x:Key="Button.HoverSurface" Color="#E2E8F0" />
+                    <SolidColorBrush x:Key="Button.HoverRim" Color="#CBD5E1" />
+                    <SolidColorBrush x:Key="Button.PressedSurface" Color="#CBD5E1" />
+                    <SolidColorBrush x:Key="Button.PressedRim" Color="#94A3B8" />
+                    <SolidColorBrush x:Key="Accent.LinkBrush" Color="#E67E22" />
+                    <SolidColorBrush x:Key="Accent.LinkHoverBrush" Color="#CC6E1C" />
                     <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F2F2F2"/>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
@@ -103,6 +111,14 @@
                     <Color x:Key="SystemAccentColorDark2">#B25F18</Color>
                     <Color x:Key="SystemAccentColorDark3">#995013</Color>
                     <SolidColorBrush x:Key="SystemAccentColorBrush" Color="#E67E22"/>
+                    <SolidColorBrush x:Key="Button.Surface" Color="#12FFFFFF" />
+                    <SolidColorBrush x:Key="Button.Rim" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="Button.HoverSurface" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="Button.HoverRim" Color="#2EFFFFFF" />
+                    <SolidColorBrush x:Key="Button.PressedSurface" Color="#26FFFFFF" />
+                    <SolidColorBrush x:Key="Button.PressedRim" Color="#38FFFFFF" />
+                    <SolidColorBrush x:Key="Accent.LinkBrush" Color="#E67E22" />
+                    <SolidColorBrush x:Key="Accent.LinkHoverBrush" Color="#CC6E1C" />
                     <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#1A1A1A"/>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
@@ -241,19 +257,19 @@
             <Style Selector="Button">
             <Setter Property="CornerRadius" Value="{DynamicResource CornerRadiusMedium}"/>
             <Setter Property="Padding" Value="12,6"/>
-            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource SoftBorderBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource Button.Surface}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Button.Rim}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundBrush}"/>
         </Style>
         
         <Style Selector="Button:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource Button.HoverSurface}"/>
             <Setter Property="TextElement.Foreground" Value="{DynamicResource ButtonForegroundBrush}"/>
         </Style>
         
         <Style Selector="Button:pressed /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource Button.PressedSurface}"/>
             <Setter Property="TextElement.Foreground" Value="{DynamicResource ButtonForegroundBrush}"/>
         </Style>
 
@@ -262,6 +278,38 @@
             <Setter Property="TextElement.Foreground" Value="{DynamicResource ButtonForegroundBrush}"/>
         </Style>
 
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#E67E22"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CC6E1C"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#CC6E1C"/>
+            <Setter Property="TextElement.Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#B25F18"/>
+            <Setter Property="TextElement.Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.primary:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="#66E67E22"/>
+            <Setter Property="TextElement.Foreground" Value="#CCFFFFFF"/>
+        </Style>
+        <Style Selector="Button.link">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Foreground" Value="{DynamicResource Accent.LinkBrush}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource Accent.LinkHoverBrush}"/>
+        </Style>
+        <Style Selector="Button.link:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource Accent.LinkHoverBrush}"/>
+        </Style>
         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>
             <Setter Property="TextElement.Foreground" Value="{DynamicResource ButtonForegroundBrush}"/>

@@ -310,7 +310,8 @@
                                "AppliedFormat":  "Applied: 1:{0}",
                                "ModeLabel":  "Scale input mode",
                                "ModeFromRealHeight":  "From real height",
-                               "ModeFromModelHeight":  "From model height"
+                               "ModeFromModelHeight":  "From model height",
+                               "ApplyTooltip":  "Apply manual scale (recalculate heights)"
                            }
              },
     "About":  {

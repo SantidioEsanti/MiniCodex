@@ -136,7 +136,7 @@ public partial class ModelCardPageViewModel : INotifyPropertyChanged
         {
             var match = ScaleChoices.FirstOrDefault(s => s.Label == model.ScaleRatio);
             if (match != null) _selectedScale = match;
-            else _manualScaleText = model.ScaleRatio!;
+            else { _manualScaleText = model.ScaleRatio!; _selectedScale = null; }
         }
         _realHeightMmText = model.RealHeightMm.HasValue ? model.RealHeightMm.Value.ToString("F2", CultureInfo.InvariantCulture) : string.Empty;
         _modelHeightMmText = model.ModelHeightMm.HasValue ? model.ModelHeightMm.Value.ToString("F2", CultureInfo.InvariantCulture) : string.Empty;
@@ -268,6 +268,11 @@ public partial class ModelCardPageViewModel : INotifyPropertyChanged
         Raise(nameof(OpenInEditorText));
         Raise(nameof(NoSlicerText));
         Raise(nameof(NoEditorText));
+        Raise(nameof(ScaleModeLabel));
+        Raise(nameof(ScaleModeFromRealHeightLabel));
+        Raise(nameof(ScaleModeFromModelHeightLabel));
+        Raise(nameof(SelectedScaleLabel));
+        Raise(nameof(ApplyManualScaleTooltip));
         Raise(nameof(ThreeDStatusText));
         Raise(nameof(SaveStatusText));
         Raise(nameof(OtherColumnHeader));

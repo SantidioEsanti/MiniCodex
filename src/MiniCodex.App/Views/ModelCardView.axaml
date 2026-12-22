@@ -37,40 +37,24 @@
                 <ComboBox ItemsSource="{Binding AvailableSlicers}" SelectedItem="{Binding SelectedSlicer}"
                           DisplayMemberBinding="{Binding DisplayName}" Width="180" IsVisible="{Binding HasSlicers}"/>
                 <Button Content="{Binding OpenInSlicerText}" Command="{Binding LaunchInSlicerCommand}"
-                        IsEnabled="{Binding CanLaunchSlicer}" IsVisible="{Binding HasSlicers}"/>
+                        IsEnabled="{Binding CanLaunchSlicer}" IsVisible="{Binding HasSlicers}"
+                        Classes="primary"/>
                 <Button Content="{Binding NoSlicerText}"
                         Command="{Binding OpenSettingsCommand}"
                         IsVisible="{Binding !HasSlicers}"
-                        VerticalAlignment="Center">
-                    <Button.Styles>
-                        <Style Selector="Button">
-                            <Setter Property="Background" Value="Transparent"/>
-                            <Setter Property="BorderThickness" Value="0"/>
-                            <Setter Property="Padding" Value="0"/>
-                            <Setter Property="Foreground" Value="#5B5BD6"/>
-                            <Setter Property="Cursor" Value="Hand"/>
-                        </Style>
-                    </Button.Styles>
-                </Button>
+                        VerticalAlignment="Center"
+                        Classes="link"/>
                 <TextBlock Text="{Binding EditorLabel}" VerticalAlignment="Center" Margin="16,0,0,0"/>
                 <ComboBox ItemsSource="{Binding AvailableEditors}" SelectedItem="{Binding SelectedEditor}"
                           DisplayMemberBinding="{Binding DisplayName}" Width="180" IsVisible="{Binding HasEditors}"/>
                 <Button Content="{Binding OpenInEditorText}" Command="{Binding LaunchInEditorCommand}"
-                        IsEnabled="{Binding CanLaunchEditor}" IsVisible="{Binding HasEditors}"/>
+                        IsEnabled="{Binding CanLaunchEditor}" IsVisible="{Binding HasEditors}"
+                        Classes="primary"/>
                 <Button Content="{Binding NoEditorText}"
                         Command="{Binding OpenSettingsCommand}"
                         IsVisible="{Binding !HasEditors}"
-                        VerticalAlignment="Center">
-                    <Button.Styles>
-                        <Style Selector="Button">
-                            <Setter Property="Background" Value="Transparent"/>
-                            <Setter Property="BorderThickness" Value="0"/>
-                            <Setter Property="Padding" Value="0"/>
-                            <Setter Property="Foreground" Value="#5B5BD6"/>
-                            <Setter Property="Cursor" Value="Hand"/>
-                        </Style>
-                    </Button.Styles>
-                </Button>
+                        VerticalAlignment="Center"
+                        Classes="link"/>
                 </StackPanel>
             </Border>
 
@@ -423,7 +407,7 @@
                                                   DisplayMemberBinding="{Binding Label}" Width="200"/>
                                         <TextBlock Text="Manual:" VerticalAlignment="Center"/>
                                         <TextBox Text="{Binding ManualScaleText}" Width="80" Watermark="1:24"/>
-                                        <Button Content="Apply" Command="{Binding ApplyManualScaleCommand}"/>
+                                        <Button Content="Apply" Command="{Binding ApplyManualScaleCommand}" ToolTip.Tip="{Binding ApplyManualScaleTooltip}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,8,0,4">
                                         <TextBlock Text="{Binding ScaleModeLabel}" VerticalAlignment="Center"/>
