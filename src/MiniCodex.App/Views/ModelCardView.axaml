@@ -138,7 +138,7 @@
                                                         Click="OnAddReferenceClick" Padding="10,4"/>
                                             </Grid>
                                             <Border Grid.Row="1" Margin="8,0,8,8" MinHeight="100"
-                                                    Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                                                    Background="Transparent"
                                                     CornerRadius="6" ClipToBounds="True"
                                                     DragDrop.AllowDrop="True"
                                                     DragDrop.DragOver="OnDragOver"
@@ -151,8 +151,8 @@
                                                             </ItemsControl.ItemsPanel>
                                                             <ItemsControl.ItemTemplate>
                                                                 <DataTemplate>
-                                                                    <Border Width="256" Height="256" Margin="4"
-                                                                            Background="{DynamicResource CardBackgroundBrush}"
+                                                                    <Border Classes="tile" Width="256" Height="256" Margin="4"
+                                                                            Background="{DynamicResource Card.ImageBackground}"
                                                                             CornerRadius="6" ClipToBounds="True"
                                                                             ToolTip.Tip="{Binding PathText}"
                                                                             PointerPressed="OnThumbnailPointerPressed">
@@ -179,7 +179,7 @@
                                                                             <Border CornerRadius="6" ClipToBounds="True">
                                                                                 <Image Source="{Binding Thumbnail}" Stretch="Uniform"/>
                                                                             </Border>
-                                                                            <Button Content="&#x00D7;"
+                                                                            <Button Classes="removeX" Content="&#x00D7;"
                                                                                     Command="{Binding RemoveCommand}"
                                                                                     HorizontalAlignment="Right" VerticalAlignment="Top"
                                                                                     Margin="4" Padding="6,0" MinWidth="26" MinHeight="26"
@@ -190,10 +190,20 @@
                                                             </ItemsControl.ItemTemplate>
                                                         </ItemsControl>
                                                     </ScrollViewer>
-                                                    <TextBlock Text="{Binding DropReferenceHintText}"
-                                                               IsVisible="{Binding !HasReferenceAssets}"
-                                                               HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                    <Button Classes="dropTile" Click="OnAddReferenceClick"
+                                                                        IsVisible="{Binding !HasReferenceAssets}">
+                                                                    <Grid>
+                                                                        <Rectangle Stretch="Fill" Stroke="#66FFFFFF" StrokeThickness="2"
+                                                                                   StrokeDashArray="4,4" RadiusX="6" RadiusY="6"
+                                                                                   Fill="Transparent"/>
+                                                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8">
+                                                                            <TextBlock Text="+" FontSize="32" FontWeight="Bold"
+                                                                                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                                            <TextBlock Text="{Binding AddFileButtonText}" FontSize="13"
+                                                                                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                                        </StackPanel>
+                                                                    </Grid>
+                                                                </Button>
                                                 </Grid>
                                             </Border>
                                         </Grid>
@@ -209,7 +219,7 @@
                                                         Click="OnAddPhotoClick" Padding="10,4"/>
                                             </Grid>
                                             <Border Grid.Row="1" Margin="8,0,8,8" MinHeight="100"
-                                                    Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                                                    Background="Transparent"
                                                     CornerRadius="6" ClipToBounds="True"
                                                     DragDrop.AllowDrop="True"
                                                     DragDrop.DragOver="OnDragOver"
@@ -222,8 +232,8 @@
                                                             </ItemsControl.ItemsPanel>
                                                             <ItemsControl.ItemTemplate>
                                                                 <DataTemplate>
-                                                                    <Border Width="256" Height="256" Margin="4"
-                                                                            Background="{DynamicResource CardBackgroundBrush}"
+                                                                    <Border Classes="tile" Width="256" Height="256" Margin="4"
+                                                                            Background="{DynamicResource Card.ImageBackground}"
                                                                             CornerRadius="6" ClipToBounds="True"
                                                                             ToolTip.Tip="{Binding PathText}"
                                                                             PointerPressed="OnThumbnailPointerPressed">
@@ -250,7 +260,7 @@
                                                                             <Border CornerRadius="6" ClipToBounds="True">
                                                                                 <Image Source="{Binding Thumbnail}" Stretch="Uniform"/>
                                                                             </Border>
-                                                                            <Button Content="&#x00D7;"
+                                                                            <Button Classes="removeX" Content="&#x00D7;"
                                                                                     Command="{Binding RemoveCommand}"
                                                                                     HorizontalAlignment="Right" VerticalAlignment="Top"
                                                                                     Margin="4" Padding="6,0" MinWidth="26" MinHeight="26"
@@ -261,10 +271,20 @@
                                                             </ItemsControl.ItemTemplate>
                                                         </ItemsControl>
                                                     </ScrollViewer>
-                                                    <TextBlock Text="{Binding DropPhotoHintText}"
-                                                               IsVisible="{Binding !HasPhotoAssets}"
-                                                               HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                    <Button Classes="dropTile" Click="OnAddPhotoClick"
+                                                                        IsVisible="{Binding !HasPhotoAssets}">
+                                                                    <Grid>
+                                                                        <Rectangle Stretch="Fill" Stroke="#66FFFFFF" StrokeThickness="2"
+                                                                                   StrokeDashArray="4,4" RadiusX="6" RadiusY="6"
+                                                                                   Fill="Transparent"/>
+                                                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8">
+                                                                            <TextBlock Text="+" FontSize="32" FontWeight="Bold"
+                                                                                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                                            <TextBlock Text="{Binding AddFileButtonText}" FontSize="13"
+                                                                                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                                        </StackPanel>
+                                                                    </Grid>
+                                                                </Button>
                                                 </Grid>
                                             </Border>
                                         </Grid>
@@ -279,7 +299,7 @@
                                                            FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
                                             </Grid>
                                             <Border Grid.Row="1" Margin="8,0,8,8" MinHeight="60"
-                                                    Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                                                    Background="Transparent"
                                                     CornerRadius="6" ClipToBounds="True">
                                                 <ScrollViewer MaxHeight="400">
                                                     <ItemsControl ItemsSource="{Binding OtherAssets}" Margin="4">
@@ -288,8 +308,8 @@
                                                         </ItemsControl.ItemsPanel>
                                                         <ItemsControl.ItemTemplate>
                                                             <DataTemplate>
-                                                                <Border Width="128" Height="128" Margin="4"
-                                                                        Background="{DynamicResource CardBackgroundBrush}"
+                                                                <Border Classes="tile" Width="128" Height="128" Margin="4"
+                                                                        Background="{DynamicResource Card.ImageBackground}"
                                                                         CornerRadius="6" ClipToBounds="True"
                                                                         ToolTip.Tip="{Binding PathText}"
                                                                         PointerPressed="OnThumbnailPointerPressed">
@@ -328,7 +348,7 @@
                                                                                    FontSize="10"
                                                                                    Background="#80000000" Foreground="White"
                                                                                    TextTrimming="CharacterEllipsis"/>
-                                                                        <Button Content="&#x00D7;"
+                                                                        <Button Classes="removeX" Content="&#x00D7;"
                                                                                 Command="{Binding RemoveCommand}"
                                                                                 HorizontalAlignment="Right" VerticalAlignment="Top"
                                                                                 Margin="2" Padding="4,0" MinWidth="22" MinHeight="22"

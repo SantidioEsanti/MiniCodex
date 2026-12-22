@@ -1290,3 +1290,65 @@ Testing:
 - Open in slicer/editor (ModelCard, if configured) amber primary
 - Detect (Settings) amber primary
 - NoSlicer/NoEditor link buttons amber (was indigo #5B5BD6)
+
+### 0.8.32e-gallery.5 - 2026-12-22 16:57:20
+
+Gallery polish (audit #2 item 5) - COMPLETED (chain .32e -> .32e.1 -> .32e.2 -> .32e.3 -> .32e.4 -> .32e.5).
+
+Chain history:
+- .32e   FAIL pre-flight: SystemControlBackgroundBaseLowBrush 4 vs 3 (missed tag chip bg)
+- .32e.1 FAIL pre-flight: Content="&#x00D7;" 5 vs 4 (missed tag chip x-button)
+- .32e.2 FAIL pre-flight: cx:1-tag-chip-x 0 vs 1 (tag chip Content+Command on same line)
+- .32e.3 FAIL pre-flight: cx:AddFileButtonText 0 vs 1 (Text= vs Content=)
+- .32e.4 PARTIAL: all STEPs 1-9 passed. App.axaml styles + ModelCardView rewrites
+         written to disk. STEP 10 build FAILED with AVLN1000:
+         "The input string '4 4' was not in a correct format" x2 (line 197, 278).
+         Marker NOT written (STEP 11 not reached).
+- .32e.5 FINAL: replace StrokeDashArray="4 4" -> "4,4" (2x). Build OK. Marker.
+
+Root cause of .32e.4 fail: Avalonia DoubleCollection parses comma-separated
+("4,4"), NOT space-separated ("4 4") like WPF. I copied WPF syntax from
+memory. Lesson: Avalonia XAML != WPF XAML for collection-typed values.
+
+Changes (full .32e scope, applied across .32e.4 + .32e.5):
+A. App.axaml - 2 new style groups (position-based insert before ToggleButton):
+   - Border.tile Button.removeX -> IsVisible=False; :pointerover -> True
+   - Button.dropTile -> transparent, no border, padding 0, cursor Hand, Stretch x4;
+     :pointerover/:pressed /template/ ContentPresenter -> Background Transparent
+B. ModelCardView.axaml:
+   - 3x container bg -> Transparent (context CornerRadius="6")
+   - 3x tile bg -> Card.ImageBackground (studio gradient)
+   - 3x tile Border: Classes="tile"
+   - 3x tile x-Button: Classes="removeX" (context HorizontalAlignment="Right")
+   - 2x empty hint TextBlock -> Button Classes="dropTile" with:
+     * Rectangle Stretch="Fill" Stroke="#66FFFFFF" StrokeThickness="2"
+       StrokeDashArray="4,4" RadiusX="6" RadiusY="6" Fill="Transparent"
+     * StackPanel "+" FontSize=32 + TextBlock AddFileButtonText
+     * Click=OnAddReference/PhotoClick + IsVisible=!HasReference/PhotoAssets
+
+Preserved (verified):
+- Tag chip bg + x-button (Tags tab)
+- Fullscreen close x
+- 5 x-buttons total
+- AddFileButtonText Content= count 2 (original Add buttons) + Text= 2 (dropTiles)
+- Other section unchanged
+- 256x256 tile size unchanged
+- Drag-drop handlers unchanged
+
+Lessons (cumulative):
+- R47: grep -Context before count-based pre-flight (missed tag chip 4x)
+- R48: context-anchored regex for global replace (CornerRadius=6/12 etc)
+- R49: match exact whitespace shape (same-line vs newline for Content/Command)
+- R50: Content= vs Text= - check control type before asserting
+- R51 (META): after 2 pre-flight fails on same file, run full Select-String
+  audit before writing next fix patch
+- NEW R52: Avalonia XAML collection values use COMMA ("4,4"), not SPACE ("4 4")
+  (WPF convention). StrokeDashArray, Thickness (actually Thickness uses spaces!),
+  DoubleCollection, etc. - check per property.
+  Precedent: .32e.4 build AVLN1000 "4 4".
+
+Testing:
+- Empty Reference -> dashed drop tile (comma-separated dash) + click / drag-drop
+- Has tiles -> studio gradient letterbox, hover shows x only
+- Tags tab -> tag chip unchanged
+- Dark theme -> same

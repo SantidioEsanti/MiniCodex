@@ -310,6 +310,28 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="TextElement.Foreground" Value="{DynamicResource Accent.LinkHoverBrush}"/>
         </Style>
+        <Style Selector="Border.tile Button.removeX">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+        <Style Selector="Border.tile:pointerover Button.removeX">
+            <Setter Property="IsVisible" Value="True"/>
+        </Style>
+        <Style Selector="Button.dropTile">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="Button.dropTile:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.dropTile:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>
             <Setter Property="TextElement.Foreground" Value="{DynamicResource ButtonForegroundBrush}"/>

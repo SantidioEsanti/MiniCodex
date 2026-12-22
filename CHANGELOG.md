@@ -147,3 +147,5 @@ Initial release.
 <!-- patch 0.8.32c-scale-single-source applied -->
 
 <!-- patch 0.8.32d-dark-buttons.1 applied -->
+
+<!-- patch 0.8.32e-gallery.5 applied -->
