@@ -209,8 +209,8 @@ grepping file with -Context before asserting counts. See R47-R52.
 Lessons (added to PATCH_FORMAT): R45-R52 + A33-A35.
 
 Next (deferred to 0.3.9+):
-- 0.8.32f-typography: typo scale, tabular digits, RU label, light contrast
-- 0.8.32g-elevation: e1/e2/e3 tokens, popup shadow
+- 0.8.32g-typography: typo scale, tabular digits, RU label, light contrast
+- 0.8.32h-elevation: e1/e2/e3 tokens, popup shadow
 - ModelCardTile badges (audit #1): status dot, file count, file extension,
   tag color strip, hover popup glass (Tier 1 + 2.1 + 2.2)
 - Status legend + sidebar filter + counters (audit #1)
