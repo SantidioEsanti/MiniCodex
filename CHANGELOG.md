@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Gallery drop tile**: dashed drop zone for empty Reference/Photo sections
+  (click or drag-drop).
+
+### Changed
+- **Dark theme buttons**: visible surface + rim (was near-invisible on glass).
+- **Button hierarchy**: primary amber class (Scan folder, Open in slicer/editor,
+  Detect); secondary default; link class for "No editors configured (Settings)"
+  (amber, was indigo #5B5BD6).
+- **Gallery tiles**: studio gradient background, remove-x hover-only.
+- **Light theme**: sidebar selection amber (was blue), mono readouts darker.
+- **Scale**: dropdown shows "Custom" for manual input; selecting preset clears
+  manual field; preserves manual on non-preset ScaleRatio load; language switch
+  updates Scale mode labels.
+
+### Fixed
+- **Scale**: ctor loads manual ScaleRatio correctly (was showing first preset).
+
 ## [0.3.8] - 2026-12-20
 
 Photo background, glassmorphism polish, and Settings/ModelCard UX.
@@ -149,3 +167,5 @@ Initial release.
 <!-- patch 0.8.32d-dark-buttons.1 applied -->
 
 <!-- patch 0.8.32e-gallery.5 applied -->
+
+<!-- patch 0.8.32f-docs-session-close applied -->

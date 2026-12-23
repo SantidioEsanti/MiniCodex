@@ -1,9 +1,9 @@
 # HANDOFF - MiniCodex v0.3.8
 
-Date: 2026-12-20
+Date: 2026-12-22
 Project version: 0.3.8 (released on GitHub)
 Status: 60/60 tests passed; latest patch build OK (App.csproj -c Debug, R22)
-Companion doc: docs/PATCH_FORMAT.md v1.3 (rules R1-R44)
+Companion doc: docs/PATCH_FORMAT.md v1.3 (rules R1-R52)
 
 ---
 
@@ -169,6 +169,57 @@ Next (deferred to 0.3.9+):
 - B5-compact-assets-layout: Reference/Photo thumbnails clipped in compact windows
 - B3: full locale-aware pluralization (deferred)
 - B1: reflection in theme.json (declined by user, keep as-is)
+
+## 2.5. Session 2026-12-22 (Phase A: UI System Polish)
+
+Goal: UI polish from external audit #2 - dark buttons, gallery, typography, elevation.
+
+Patches: chains 0.8.32a..0.8.32e (with fix iterations):
+- 0.8.32a-repo-hygiene (.32a -> .32a.1): fix broken .gitignore (was PowerShell
+  script - git ignored nothing), clean CHANGELOG HTML markers, untrack patches/
+  + backups/, git commit
+- 0.8.32b-light-theme-fix (.32b -> .32b.1 -> .32b.2): light sidebar amber
+  (was blue), mono readouts darker
+- 0.8.32c-scale-single-source: Scale "Custom" for manual, preset clears
+  manual, ctor fix for non-preset ScaleRatio, RefreshLocalized for ScaleMode
+- 0.8.32d-dark-buttons (.32d -> .32d.1): theme tokens Button.Surface/Rim/
+  Hover/Pressed + Accent.LinkBrush; Button.primary + Button.link classes;
+  Scan folder / Open in Slicer/Editor / Detect -> primary; link #5B5BD6 -> amber
+- 0.8.32e-gallery (.32e -> .32e.1 -> .32e.2 -> .32e.3 -> .32e.4 -> .32e.5):
+  transparent containers, studio gradient tiles, hover-only remove-x,
+  dashed drop-tile for empty Reference/Photo, Avalonia comma dash format
+
+Delivered (audit #2 items):
+- #1 Dark button affordance + primary/secondary hierarchy
+- #2 Link color amber (was indigo #5B5BD6)
+- #5 Gallery: transparent containers, studio gradient tiles, hover-x, drop tile
+
+Not done (deferred to next session):
+- #4 Typography flat + tabular digits
+- #6 Iconography mixed (low priority)
+- #7 Light contrast on glass
+- #8 RU label clipping ("Slozhnost pokra...")
+- #9 Elevation tokens e1/e2/e3 + popup shadow
+
+Version: 0.3.8 (no new release; all work in [Unreleased] CHANGELOG)
+
+Fix-rate: 0.8.32e chain = 6 patches, 4 pre-flight fails. Root cause: not
+grepping file with -Context before asserting counts. See R47-R52.
+
+Lessons (added to PATCH_FORMAT): R45-R52 + A33-A35.
+
+Next (deferred to 0.3.9+):
+- 0.8.32f-typography: typo scale, tabular digits, RU label, light contrast
+- 0.8.32g-elevation: e1/e2/e3 tokens, popup shadow
+- ModelCardTile badges (audit #1): status dot, file count, file extension,
+  tag color strip, hover popup glass (Tier 1 + 2.1 + 2.2)
+- Status legend + sidebar filter + counters (audit #1)
+- B5-compact-assets-layout: Reference/Photo thumbnails clipped in compact windows
+- B3: full locale-aware pluralization (deferred)
+- B1: reflection in theme.json (declined by user, keep as-is)
+- Distribution prep: GIF, badges, Ko-fi (user: "distribution later")
+- Data reliability: export/import JSON, DB backup, update check, portable update docs
+- Features (v0.4): archives, fits-on-bed, open-in-slicer+scale, watch folder
 
 ## 3. Key lessons (for next session)
 

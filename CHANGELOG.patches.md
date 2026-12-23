@@ -1352,3 +1352,63 @@ Testing:
 - Has tiles -> studio gradient letterbox, hover shows x only
 - Tags tab -> tag chip unchanged
 - Dark theme -> same
+
+### 0.8.32f-docs-session-close - 2026-12-23 16:55:50
+
+Session close (2026-12-22): docs updated for transfer to new dialog.
+
+Changes:
+- docs/HANDOFF.md:
+  * Header: Date 2026-12-20 -> 2026-12-22; Companion doc R1-R44 -> R1-R52
+  * New section 2.5 (Session 2026-12-22, Phase A: UI System Polish) -
+    full summary of 5 chains (repo-hygiene / light-theme-fix / scale-single-
+    source / dark-buttons / gallery), audit #2 progress, next session items
+- docs/PATCH_FORMAT.md:
+  * Section 9: added R45-R52 (CRLF + $, XAML position-based insert,
+    grep -Context before count, context-anchored regex, whitespace shape,
+    Content vs Text, META audit after 2 fails, Avalonia comma dash)
+  * Section 10: added A33-A35 (global replace / count without grep /
+    one-missed-count per patch)
+- CHANGELOG.md: [Unreleased] populated with post-0.3.8 user-facing changes
+  (gallery drop tile, dark buttons, button hierarchy, gallery tiles,
+  light theme fixes, scale single source)
+
+No code changes. Binary still 0.3.8 (from .32n).
+
+Session summary (for future reference):
+- 0.8.32a-repo-hygiene (.32a/.32a.1): fixed .gitignore (was PowerShell),
+  cleaned CHANGELOG HTML markers, untracked patches/ + backups/
+- 0.8.32b-light-theme-fix (.32b/.32b.1/.32b.2): sidebar amber, mono readouts
+- 0.8.32c-scale-single-source: Scale "Custom" dropdown, single source of truth
+- 0.8.32d-dark-buttons (.32d/.32d.1): dark affordance + primary/link classes
+- 0.8.32e-gallery (.32e/.32e.1/.32e.2/.32e.3/.32e.4/.32e.5): transparent
+  containers, studio gradient tiles, hover-x, dashed drop-tile
+
+Fix-rate: chains with fixes: .32a (1), .32b (2), .32d (1), .32e (5).
+Worst chain: .32e - 4 pre-flight fails on same file (ModelCardView.axaml)
+before success. Root cause: not grepping actual file for exact markup
+(tag chip bg/x-button, whitespace, Content= vs Text=, Avalonia comma).
+Lesson: R51 (META audit after 2 pre-flight fails).
+
+Git log this session:
+- bbe1536 UX: light theme fixes, scale single source, dark buttons + primary/link
+- (pending) UX: scale single source, dark buttons, gallery polish (.32c/e chains)
+- d2379ad UX fixes: repo hygiene + light theme (0.8.32a/b chains)
+- 3b520d4 Revise README description for clarity and detail (remote web edit)
+- c436438 (tag: v0.3.8) Release 0.3.8
+
+Next session:
+- 0.8.32f-typography: typo scale, tabular digits, RU clip, light contrast
+- 0.8.32g-elevation: e1/e2/e3 tokens, popup shadow
+- ModelCardTile badges (audit #1): status dot, file count, extension, tag strip
+- Status legend + sidebar filter + counters
+- B5-compact-assets-layout, B3 pluralization (deferred), B1 reflection (declined)
+- Distribution (GIF, badges, Ko-fi) - deferred by user
+- Data reliability: export/import JSON, DB backup, update check
+- Features (v0.4): archives, fits-on-bed, open-in-slicer+scale, watch folder
+
+R44: marker ASCII-only.
+R38: marker .Replace(2026-12-23 16:55:50), no -f.
+R43: explicit asserts / counts.
+R45: no $ anchors (grep-free).
+R47: doc structure verified by anchors before replace (no count-first).

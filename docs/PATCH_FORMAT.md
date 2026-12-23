@@ -136,6 +136,14 @@
 | **R42** | On partial-apply recovery, run diagnostic (state-detect: file sizes, marker counts, backup list) BEFORE writing fix patch. Precedent: 0.8.31a.3 diagnostic identified missing radio props + clean XAML/JSON. | manual |
 | **R43** | Post-verify asserts MUST be unique-anchored (context prefix/suffix) OR explicit-count (`Assert-Count`). Bare pattern on generic text hits unrelated occurrences. Precedent: 4 false-positives in one session: 0.8.31i.1 (`BackgroundImageSource` = 3: prop+ctor+handler), 0.8.31k.1 (`OnBrowseBackgroundRequested` = 3: attach+detach+def), 0.8.31m.1 (`<StackPanel Orientation="Horizontal" Spacing="8">` = 2: top-bar + Scale tab), 0.8.31m.2 (`elevated` = 6 not 5). | manual |
 | **R44** | CHANGELOG.patches.md markers are ASCII-only. No Cyrillic, no em-dash (U+2014). Use English or `(ru)` marker for Russian phrases. Precedent: 3 rejections: 0.8.31a.4 (em-dash in comment), 0.8.31c.1 (Russian error text), 0.8.31k.1 (Russian tab header). | manual, accept-patch STEP 3c |
+| **R45** | Regex `$` anchored to end-of-line FAILS on CRLF files: `$` matches before `\n` only, not `\r\n`. Use `\r?$` OR split-by-lines (`-split "\r?\n"` + `-contains`). Precedent: 0.8.32a.1 STEP 3 `(?m)^patches/$` matched 0 on CRLF .gitignore. | manual |
+| **R46** | XAML `<Style>` blocks inside `<Application.Styles>` are indented (8 spaces for `<Style>`, 12 for `<Setter>`). Anchoring on Style text with guessed indent fails. Use position-based insert: locate marker (`<Style Selector="X">`), detect line indent, insert before. Precedent: 0.8.32d.1 STEP 7 (4-space anchor on 8-space block). | manual |
+| **R47** | Count-based pre-flight on generic pattern (brush name, content string) misses occurrences in OTHER tabs/sections. Always `Select-String -Context 2,2` BEFORE writing count assertion. Precedent: 0.8.32e/.32e.1 both missed tag chip (bg + x-button). | manual |
+| **R48** | Global `string.Replace()` or regex on common pattern hits unrelated controls. Use context-anchored regex (e.g. `CornerRadius="6"` vs `"12"`, `HorizontalAlignment="Right"` vs `Padding=`). Precedent: 0.8.32e tag chip vs containers. | manual |
+| **R49** | Pre-flight structural assert must match EXACT whitespace (same-line vs newline). `Content="X" Command="Y"` on one line != newline-separated. Precedent: 0.8.32e.2 (tag chip Content+Command on same line). | manual |
+| **R50** | `Button.Content` vs `TextBlock.Text` - both can hold `"{Binding X}"` strings. Check control type before asserting. Precedent: 0.8.32e.3 (AddFileButtonText was Content=, I asserted Text=). | manual |
+| **R51** | META: after 2 pre-flight fails on same file, STOP writing one-shot fixes and run full `Select-String -Context` audit of ALL tokens to be checked/modified. Precedent: 0.8.32e chain - 4 pre-flight fails (.32e/.32e.1/.32e.2/.32e.3) before success = 6 patches total where 2 would suffice. | manual |
+| **R52** | Avalonia `DoubleCollection` parses COMMA-separated (`"4,4"`), not SPACE (`"4 4"`) like WPF. Affects `StrokeDashArray` and other collection-typed XAML values. Precedent: 0.8.32e.4 build AVLN1000 "4 4 not in correct format". | manual |
 
 ## 10. Anti-patterns added in v1.2
 
@@ -158,6 +166,9 @@
 | A30 | Direct patch .ps1 run without accept-patch | can zero files (0 bytes) | always via `accept-patch.ps1` (see R41) |
 | A31 | Skipping diagnostic on partial-apply | wastes iterations, patch fixes wrong state | state-detect first (see R42) |
 | A32 | Bare post-verify regex on common patterns (e.g. `Classes="elevated"`, `BackgroundImageSource`, event handler names) | count=N (expected 1) -> post-verify fails, code already applied | Use unique prefix anchor (`private async Task<string?> On...`) or explicit `Assert-Count(N)` (see R43) |
+| A33 | Global `string.Replace()` / regex on shared brush or content name | Unintended control modified (e.g. tag chip gets same change) | Context-anchored regex (see R48) |
+| A34 | Count-based pre-flight without `Select-String -Context` first | Missing occurrence in other tab -> fix-patch cascade | grep -Context before assert (see R47) |
+| A35 | Iterating one missed count per fix-patch on same file | 4+ fails deep on one file (6 patches where 2 suffice) | After 2 pre-flight fails: audit whole file (see R51) |
 
 ## 11. Tool status (v1.2)
 
